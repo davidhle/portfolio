@@ -10,12 +10,38 @@ affiliations: "Ex)Situ, Université Paris-Saclay & Bauhaus-Universität Weimar"
 location: "Paris, France & Weimar, Germany"
 year: "2023–2025"
 coverImage: "hero.png"
-status: "under-construction"
 ---
 
 {/* NOTE: title/subtitle above are carried over from the earlier structural
 pull of the live Framer page — they weren't in this latest paste, so
 confirm the wording still matches what you want. */}
+
+## Overview
+
+The final artifact of this thesis was a high-fidelity Figma prototype: an
+interactive spiral timeline that lets a dance practitioner document and
+visualize their own career trajectory — highlighting the themes running through it,
+the communities it moved through, and how all of that changed shape over
+time. 
+
+Additionally, through an evaluation of the prototype with female dance practitioners, 
+I also suggested considerations for the further development of such a tool regarding 
+its features and interaction design. 
+
+Three themes emerged that point toward future work
+in this space:
+
+- Desire for connection/community features
+- Customizability of the visualization and the space it exists in
+- Flexibility of expression (i.e., mobile versus desktop, and the amount
+  of effort required to create their timeline and its visual aesthetic)
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/WQcZZ50GZfs3ZVdrpWmorS/ChoreoMapper?page-id=0%3A1&node-id=3347-20&viewport=195%2C389%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Timeline prototype, populated with real events" />
+
+The rest of this case study walks through how the project got there —
+from its origins in a cross-community dance research collaboration,
+through interviews, co-design workshops, and several prototype
+iterations, to this final design and what I learned testing it.
 
 This project addressed the lack of tools available for dance practitioners
 to adequately document and archive their complex and often non-linear
@@ -242,31 +268,36 @@ they could do when adding an event to their timeline:
 The timeline prototype was populated with events from my own dance
 career's trajectory.
 
-<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/WQcZZ50GZfs3ZVdrpWmorS/ChoreoMapper?page-id=0%3A1&node-id=3347-20&viewport=195%2C389%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Timeline prototype, populated with real events" />
+*(See the interactive prototype at the top of this page.)*
 
 ## User Testing, Analysis & Future Work
 
 ### User Test with a Notion Page
+<Columns>
+  <p>
+  To evaluate the prototype's design and its alignment on female dancers'
+  perception of their career trajectories, I created a hybrid probe using a
+  Notion page with questionnaires and the interactive prototype embedded
+  into the page.
 
-To evaluate the prototype's design and its alignment on female dancers'
-perception of their career trajectories, I created a hybrid probe using a
-Notion page with questionnaires and the interactive prototype embedded
-into the page.
+  What I probed for:
 
-What I probed for:
+  - First impressions of the visualization
+  - What parts of their dance journey they'd want to document
+  - Thoughts on having all dance documentation in one place
+  - Reactions to the timeline's design, aesthetics, symbolism
+  - Suggestions on improving the tool
+  - Whether or not they'd use it in their own archival practice
+  </p>
+  <Figure
+    src="probe-previews-mobile.png"
+    alt="Three phone screenshots of the Notion probe in dark mode: a 'Getting to know you' form with a data consent checkbox, the embedded spiral timeline prototype, and a 'Prototype Feedback & Insights' form asking for first impressions."
+    label="The hybrid probe on mobile"
+  />
+  
+</Columns>
 
-- First impressions of the visualization
-- What parts of their dance journey they'd want to document
-- Thoughts on having all dance documentation in one place
-- Reactions to the timeline's design, aesthetics, symbolism
-- Suggestions on improving the tool
-- Whether or not they'd use it in their own archival practice
-
-<Figure
-  src="probe-previews-mobile.png"
-  alt="Three phone screenshots of the Notion probe in dark mode: a 'Getting to know you' form with a data consent checkbox, the embedded spiral timeline prototype, and a 'Prototype Feedback & Insights' form asking for first impressions."
-  label="The hybrid probe on mobile"
-/>
+<NotionEmbed src="https://davidle.notion.site/ebd/193269cdfa4680809f68d89e71a8cc10" label="Hybrid probe — Notion page" />
 
 ### Insights from the Hybrid Probe
 
@@ -294,4 +325,3 @@ for future work for personal data visualization for dance practitioners:
 - More participatory methods with dancers on further design iterations
 - A mobile-first design for the web-app (e.g., a PWA app)
 
-<NotionEmbed src="https://davidle.notion.site/ebd/193269cdfa4680809f68d89e71a8cc10" label="Hybrid probe — Notion page" />

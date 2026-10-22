@@ -36,7 +36,7 @@ export function CV() {
       </ul>
 
       <p className="cv__credit">
-        Header typeface: Patriot by Hoàng Lê, via{' '}
+        Title typeface: Patriot by Hoàng Lê, via{' '}
         <a href="https://republi.sh/" target="_blank" rel="noopener noreferrer">
           Republish
         </a>

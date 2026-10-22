@@ -506,6 +506,31 @@
   margin: 0;
 }
 
+/* Columns: media blocks side by side, stacking in a narrow column */
+.columns {
+  container-type: inline-size;
+  margin: var(--flow-block) 0;
+}
+
+.columns__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@container (min-width: 600px) {
+  .columns__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* Each block's own figure margin would double the grid's spacing */
+.columns__grid > .mdx-figure {
+  margin: 0;
+}
+
 /* ZoomableImage */
 .zoomable__trigger {
   position: relative;

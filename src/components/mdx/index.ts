@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types';
+import { Columns } from './Columns';
 import { FigmaEmbed, LiveAppEmbed, MiroEmbed, NotionEmbed, VideoEmbed } from './Embeds';
 import { Figure } from './Figure';
 import { ImagePlaceholder } from './ImagePlaceholder';
@@ -22,5 +23,6 @@ export const mdxComponents: MDXComponents = {
   ImageSlideshow,
   Figure,
   MediaSplit,
+  Columns,
   ZoomableImage,
 };
