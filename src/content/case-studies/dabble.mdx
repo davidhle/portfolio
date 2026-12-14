@@ -13,16 +13,12 @@ status: "under-construction"
 
 {/* NOTE: revised from the Claude Code outline using the design history of the
 project. Please check:
-- the tags (I swapped "Human-in-the-loop" for "Input Visualization" and
-  "Personal Informatics" to match the framing; swap back if you prefer)
-- the extended Guiding Question (adds the "looking back later" half)
 - "40+ entries" in the intro: update to the current count before publishing
 - the "Limits so far" section is deliberately candid; trim if too much
 - "Working with AI" is optional; delete the whole section if you'd rather not
 - feature descriptions in "Turning Points" are from our design discussions;
   double-check against the live app (e.g. exact interactions)
-- Orbit section mentions a health-related category only generically. I left
-  out the specific condition and any reflection text on purpose.
+
 There's deliberately no coverImage: the Work card uses the themed thumbnails
 set in src/data/projects.ts. */}
 
@@ -63,34 +59,40 @@ in a spiral.
 
 The final artifact was a high-fidelity prototype, which meant the idea had
 never been lived with. Dabble is my continuation: the same idea as a real
-app that I use on my own data, and that anyone else can try.
+app that I use on my own data, and that anyone else can explore or even try 
+out with their own practice(s).
 
 ### Personal Motivation
 
 I'm a dancer, and my practice doesn't sit in one box. It has run from
-C-walking in YouTube comment sections as a teenager, through shuffle dance,
+C-walking in YouTube Asian-diaspora communities as a teenager, through shuffle dance,
 house, pole, ballet, and yoga, alongside a research career in dance and HCI.
-Existing trackers ask me to pick one activity and log sessions. What I
-wanted was to see how the styles, people, places, and non-dance life events
-sit around each other, and to find out what I'd learn from that about my own
-trajectory.
+Existing tools to share and archive my practice such as Instagram allow me as
+practitioner to document and archive moments from different practices, but lacked
+a variety in its visualization and exploration.
+
+A primary motivation I have in this work is to explore how moments in my personal
+dance and movement practices can be displayed non-linearly and how these moments can
+be visualized to highlight the interconnectedness of my different activities. I am 
+also curious about how the documentation itself and the intertwining of various movement 
+archives in turn influence me, the user in my own personal reflections and growth.
 
 ### The Visualization Is Also the Input
 
 Most personal-data tools separate the place where you enter data from the
-place where you see it. Dabble treats them as one. You add, edit, and
+place where you see it. Dabble treats them as one. One can add, edit, and
 reflect on entries from inside the visualizations themselves, so the picture
 of your practice is also the way you write to it. This follows the idea of
 *input visualization* (Bressa et al., CHI 2024): visualizations that support
 the act of capturing data, not only reading it afterwards. It matters here
 because the entries are memories, and a memory is easier to place when you
-can see what's around it.
+can see what's situated around it.
 
 ## Designing for Imperfect Memories
 
 Logging a hobby after the fact rarely fits a neat form. A lot of the design
 work went into a data model that accepts entries the way people remember
-them.
+them: imperfect and/or imprecise.
 
 ### Flexible Date Precision
 
@@ -103,8 +105,8 @@ placed on a timeline without pretending to be precise.
 ### Partial Locations
 
 Locations are structured as country, city, and place, and every part is
-optional. "Somewhere in Paris" is a valid answer, and so is "a club whose
-name I've forgotten."
+optional. "Somewhere in Paris" is a valid answer, and so is "a house club 
+not too far from where I lived."
 
 ### Dynamic Categories
 
