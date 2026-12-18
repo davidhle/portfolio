@@ -5,6 +5,7 @@ import { CaseStudyIdContext, caseStudyAssetUrl } from '../content/case-studies/a
 import { type CaseStudyModule, isUnderConstruction } from '../content/case-studies/types';
 import { useT } from '../i18n';
 import { pageTurnName } from '../router';
+import { AtAGlance } from './AtAGlance';
 import { CaseStudyPager } from './CaseStudyPager';
 import './CaseStudy.css';
 
@@ -83,6 +84,7 @@ export function CaseStudyPage({ id, study, outlineOpen }: CaseStudyPageProps) {
       </GlassCard>
 
       <GlassCard as="article" className="case-study__body">
+        {meta.summary && <AtAGlance summary={meta.summary} />}
         <CaseStudyIdContext value={id}>
           <Content components={mdxComponents} />
         </CaseStudyIdContext>

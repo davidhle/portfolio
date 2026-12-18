@@ -23,6 +23,16 @@ export interface CaseStudyMeta {
    * "published". (Distinct from a project's `comingSoon`, which means no page at all.)
    */
   status?: CaseStudyStatus;
+  /** "At a glance" block at the top of the page: 1–2 sentences per field */
+  summary?: CaseStudySummary;
+}
+
+export interface CaseStudySummary {
+  problem: string;
+  role: string;
+  methods: string;
+  decisions: string;
+  outcome: string;
 }
 
 export type CaseStudyStatus = 'published' | 'under-construction';

@@ -146,6 +146,14 @@ export const de: Dictionary = {
     },
     underConstructionTitle: 'In Arbeit',
     underConstructionText: 'An dieser Fallstudie arbeite ich noch, der Inhalt kann sich also ändern.',
+    glance: {
+      heading: 'Auf einen Blick',
+      problem: 'Problem',
+      role: 'Meine Rolle',
+      methods: 'Methoden',
+      decisions: 'Zentrale Entscheidungen',
+      outcome: 'Ergebnis',
+    },
     outline: {
       label: 'Inhalt der Fallstudie',
       show: 'Inhaltsverzeichnis einblenden',

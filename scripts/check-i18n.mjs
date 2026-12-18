@@ -73,9 +73,13 @@ async function inspect(file) {
   return { h2, frontmatter: front ? (parse(front[1]) ?? {}) : {} };
 }
 
+/** Fields that may legitimately exist in one language only */
+const PER_LANGUAGE_KEYS = new Set(['titleLang']);
+
 /** Frontmatter keys, one level into objects (summary.problem etc.) */
 function keysOf(frontmatter) {
   return Object.entries(frontmatter)
+    .filter(([key]) => !PER_LANGUAGE_KEYS.has(key))
     .flatMap(([key, value]) =>
       value && typeof value === 'object' && !Array.isArray(value) ? [key, ...Object.keys(value).map((k) => `${key}.${k}`)] : [key],
     )

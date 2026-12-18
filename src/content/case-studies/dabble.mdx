@@ -9,7 +9,16 @@ tags:
 affiliations: "Personal project, continuing my master's thesis (ChoreoMapper)"
 period: "Sep 2026 – present"
 status: "under-construction"
+summary:
+  problem: "Tools like Instagram let me archive moments from my practices, but not explore how they connect over time, or how my view of them changes in hindsight."
+  role: "Solo project. I made all UX, data-model and architecture decisions, and built the web app by directing Claude Code, reviewing and debugging its output."
+  methods: "Autobiographical design on my own dance history, iterative prototyping in React and D3.js, and input visualization (Bressa et al., CHI 2024)."
+  decisions: "A data model for imperfect memories (fuzzy dates, partial locations), reflections as separate dated notes instead of edits, and filters that dim entries rather than hide them."
+  outcome: "A working web app with three linked views (constellation, linear and spiral timeline), live at davidhle.github.io/dabble with my own history as its data."
 ---
+
+{/* TODO(David): summary.outcome: add the current entry count (see the
+"40+" note below) and anything you've learned from using it so far. */}
 
 {/* NOTE: revised from the Claude Code outline using the design history of the
 project. Please check:
@@ -57,25 +66,24 @@ tool for dancers to trace their careers. It used moments in the dancers'
 lives, both dance and non-dance related, as data points and visualized them
 in a spiral.
 
-The final artifact was a high-fidelity prototype, which meant the idea had
-never been lived with. Dabble is my continuation: the same idea as a real
-app that I use on my own data, and that anyone else can explore or even try 
-out with their own practice(s).
+The final artifact was a high-fidelity prototype, so nobody had ever lived
+with the idea. Dabble continues it: the same idea as a real app that I use
+on my own data, and that anyone can explore or try out with their own
+practices.
 
 ### Personal Motivation
 
 I'm a dancer, and my practice doesn't sit in one box. It has run from
 C-walking in YouTube Asian-diaspora communities as a teenager, through shuffle dance,
 house, pole, ballet, and yoga, alongside a research career in dance and HCI.
-Existing tools to share and archive my practice such as Instagram allow me as
-practitioner to document and archive moments from different practices, but lacked
-a variety in its visualization and exploration.
+Tools like Instagram let me document and archive moments from different
+practices, but offer little variety in how to visualize and explore them.
 
-A primary motivation I have in this work is to explore how moments in my personal
-dance and movement practices can be displayed non-linearly and how these moments can
-be visualized to highlight the interconnectedness of my different activities. I am 
-also curious about how the documentation itself and the intertwining of various movement 
-archives in turn influence me, the user in my own personal reflections and growth.
+I want to explore how moments from my dance and movement practices can be
+displayed non-linearly, and visualized so that the connections between my
+activities show. I'm also curious how the documentation itself, and the
+intertwining of several movement archives, in turn influence me as a user:
+my reflection and my growth.
 
 ### The Visualization Is Also the Input
 
@@ -262,12 +270,13 @@ the full view, for when I'm lost. A confirmation toast says what changed.
 
 ## Working with AI
 
-I built Dabble in React, TypeScript, and D3, using Claude Code to implement
-and a separate Claude conversation to plan, reason through design decisions,
-and write the prompts. I held the design direction and tested every change
-against my own data. A recurring pattern was that a change looked fine in
-isolation and was wrong when applied to my real history, which is what
-surfaced most of the turning points above.
+Dabble is built in React, TypeScript and D3.js. I made all UX, data-model
+and architecture decisions and built it by directing Claude Code, reviewing
+and debugging its output. In a separate Claude conversation I planned,
+reasoned through design decisions and drafted the prompts. I tested every
+change against my own data. A recurring pattern: a change looked fine in
+isolation and was wrong once applied to my real history. That surfaced most
+of the turning points above.
 
 ## Try It Yourself
 

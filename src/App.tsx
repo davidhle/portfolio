@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { AT_A_GLANCE_ID } from './case-study/AtAGlance';
 import { CaseStudyOutline, OUTLINE_DOCKED_QUERY } from './components/CaseStudyOutline';
 import { LanguageHint } from './components/LanguageHint';
 import { LanguageSwitch } from './components/LanguageSwitch';
@@ -8,7 +9,7 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { CaseStudyPage } from './case-study/CaseStudyPage';
 import { getLoadedCaseStudy } from './content/case-studies';
 import { applyHead } from './head';
-import { LangProvider } from './i18n';
+import { dictionaries, LangProvider } from './i18n';
 import { useRoute } from './router';
 import { About } from './sections/About';
 import { CV } from './sections/CV';
@@ -29,6 +30,13 @@ export default function App() {
     setOutlineOpen((open) => open ?? window.matchMedia(OUTLINE_DOCKED_QUERY).matches);
   }, []);
 
+  // Outline entries: the at-a-glance block (outside the MDX), then the MDX's ## / ### headings
+  const outlineHeadings = useMemo(() => {
+    if (!study) return [];
+    const glance = { depth: 2 as const, text: dictionaries[route.lang].caseStudy.glance.heading, id: AT_A_GLANCE_ID };
+    return study.frontmatter.summary ? [glance, ...study.headings] : study.headings;
+  }, [study, route.lang]);
+
   // <html lang>, title and meta tags follow the route (the prerender writes the same ones)
   useEffect(() => {
     applyHead(route);
@@ -47,7 +55,7 @@ export default function App() {
           <CaseStudyPage key={`${route.lang}:${route.id}`} id={route.id} study={study} outlineOpen={outlineOpen} />
           <CaseStudyOutline
             title={study.frontmatter.title}
-            headings={study.headings}
+            headings={outlineHeadings}
             open={outlineOpen}
             onOpenChange={setOutlineOpen}
           />

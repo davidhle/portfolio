@@ -1,0 +1,323 @@
+---
+title: "ChoreoMapper"
+subtitle: "Ein interaktives digitales Tool, mit dem Tänzerinnen ihre Karrierewege archivieren und visualisieren können"
+tags:
+  - Designforschung
+  - Designmethoden
+  - Partizipatives Design
+  - Prototyping
+supervisors:
+  - Eva Hornecker
+  - Sarah Fdili Alaoui
+affiliations: "Bauhaus-Universität Weimar (Masterarbeit) & Ex)Situ, Université Paris-Saclay (Forschungspraktikum)"
+location: "Paris, Frankreich & Weimar, Deutschland"
+period: "Sep. 2022 – Apr. 2025"
+coverImage: "hero.png"
+summary:
+  problem: "Tanzkarrieren, besonders in Club- und Urban-Styles, verlaufen nicht linear und über mehrere Communities hinweg – und es gibt kein Tool, mit dem Tanzschaffende sie angemessen dokumentieren und archivieren können."
+  role: "Hauptverantwortlich für Forschung und Design meiner Masterarbeit: Ich habe die Interviews und Workshops durchgeführt, die Daten ausgewertet und die Prototypen gestaltet und evaluiert."
+  methods: "Halbstrukturierte Interviews mit thematischer Analyse, zwei Ideation-Workshops, ein Papierprototyp, High-Fidelity-Iterationen in Figma und eine hybride Probe in Notion zur Evaluation."
+  decisions: "Ich habe den Fokus von einer gemeinsamen Karte vieler Tanzender auf den Karriereweg einer einzelnen Person verengt und mich für einen spiralförmigen Zeitstrahl entschieden, weil er zu den nicht linearen Karrieren passt, die die Interviewten beschrieben haben."
+  outcome: "Ein interaktiver High-Fidelity-Prototyp des Spiral-Zeitstrahls und drei Themen als Leitlinien für künftige Tools: Community-Funktionen, Anpassbarkeit und Flexibilität im Ausdruck."
+---
+
+{/* TODO(David): summary.outcome – Anzahl der Tänzerinnen, die an der
+Evaluation mit der Notion-Probe teilgenommen haben, und ggf. ein konkretes
+Ergebnis ergänzen (wie in der englischen Fassung). */}
+
+## Überblick
+
+Das Endprodukt dieser Masterarbeit ist ein High-Fidelity-Prototyp in Figma:
+ein interaktiver Zeitstrahl in Spiralform, mit dem Tanzschaffende ihren
+eigenen Karriereweg dokumentieren und visualisieren können. Er macht
+sichtbar, welche Themen sich durch eine Karriere ziehen, durch welche
+Communities sie geführt hat und wie sich all das mit der Zeit verändert hat.
+
+In einer Evaluation des Prototyps mit Tänzerinnen habe ich außerdem
+Überlegungen für die Weiterentwicklung eines solchen Tools abgeleitet, für
+seine Funktionen ebenso wie für sein Interaktionsdesign.
+
+Drei Themen haben sich herauskristallisiert, die auf künftige Arbeit in
+diesem Bereich verweisen:
+
+- Wunsch nach Vernetzungs- und Community-Funktionen
+- Anpassbarkeit der Visualisierung und des Raums, in dem sie existiert
+- Flexibilität im Ausdruck (z. B. mobil oder am Desktop, und wie viel
+  Aufwand das Anlegen des eigenen Zeitstrahls und seiner Gestaltung kostet)
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/WQcZZ50GZfs3ZVdrpWmorS/ChoreoMapper?page-id=0%3A1&node-id=3347-20&viewport=195%2C389%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Prototyp des Zeitstrahls, mit echten Ereignissen befüllt (Prototyp auf Englisch)" />
+
+Der Rest dieser Fallstudie zeigt, wie es dazu kam: von den Anfängen in
+einer Tanzforschungskooperation über Communitygrenzen hinweg über
+Interviews, Co-Design-Workshops und mehrere Prototyp-Iterationen bis zu
+diesem finalen Design und dem, was ich aus den Tests gelernt habe.
+
+Für Tanzschaffende gibt es kaum Tools, mit denen sie ihre komplexen und oft
+nicht linearen Karrieren angemessen dokumentieren und archivieren können.
+In diesem Projekt habe ich gemeinsam mit ihnen einen interaktiven
+Spiral-Zeitstrahl entwickelt: ein neuer Ansatz zur Visualisierung
+persönlicher Daten für das Feld Tanz & HCI.
+
+> Wie kann ein gemeinsam gestaltetes, interaktives Visualisierungstool die
+> komplexen, vielschichtigen und nicht linearen Karrierewege von Tänzerinnen
+> wirkungsvoll erfassen, archivieren und vermitteln?
+>
+> — Forschungsfrage der Masterarbeit
+
+## Projektkontext & persönliche Motivation
+
+<MediaSplit
+  side="right"
+  image="personal motivation.JPG"
+  alt="David mitten in einer Performance bei einem Shuffle-Dance-Turnier, die Arme ausgebreitet, in schwarzer Jacke über einem weißen Tanktop; dahinter ein Publikum, das zuschaut und filmt."
+  label="Ich bei einem Shuffle-Dance-Turnier"
+>
+
+> Wie unterscheiden sich die persönlichen Erzählungen von Tänzerinnen aus
+> Urban- und Club-Styles von denen mit stärker institutionalisierten
+> Karrierewegen?
+
+</MediaSplit>
+
+### Projektkontext
+
+Der Ausgangspunkt des Projekts liegt im Baskenland, genauer in Biarritz in
+Frankreich. Bertha Martinez, Tänzerin und Forscherin, bemerkte, dass die
+französische und die spanische Community traditioneller baskischer
+Tanzender kaum miteinander im Austausch standen. Obwohl sie denselben Tanz
+praktizierten und ähnlichen Communities angehörten, teilten sie ihre Praxis
+nicht miteinander.
+
+Sie wandte sich an meine Betreuerin und eine ihrer Promovierenden, um
+gemeinsam ein Projekt zu starten, das diese Lücken überbrückt und
+Tänzerinnen sichtbarer macht.
+
+### Persönliche Motivation
+
+Ich tanze selbst, vor allem Club-Styles wie Shuffle und House. Wie ich
+meine eigene Tanzpraxis dokumentiere und wie ich über meinen eigenen
+Tanzweg nachgedacht habe, hat meine Motivation geprägt und auch meine
+Positionierung in einer Forschung, für die ich die Hauptverantwortung trug.
+
+## Interviews
+
+### Halbstrukturierte Interviews
+
+<MediaSplit
+  side="right"
+  image="interview-setup.JPG"
+  alt="Ein kleiner weißer Tisch, für ein Interview vorbereitet, von oben: ein Laptop, zwei Tassen, ein Teller mit Waffeln und Äpfeln, eine Wasserflasche, ein Audiorekorder auf einem Mini-Stativ und ein Tablet mit einer laufenden Sprachaufnahme."
+  label="Interview-Setup"
+>
+
+Ich habe zwei halbstrukturierte Interviews mit Tanzschaffenden aus Urban-
+und Club-Styles geführt: Dancehall und Shuffle.
+
+Anhand eines Interviewleitfadens bin ich ihrem Weg als Tänzerinnen gefolgt,
+vom ersten Interesse am Tanz bis zu dem Punkt, an dem sie zum Zeitpunkt des
+Interviews standen, und habe dabei nach objektiven und subjektiven Daten
+gefragt.
+
+- **Objektiv:** Ereignisse aus Tanz und Leben (Jahr & Dauer, Ort,
+  Tanzkompanie/Institution, beteiligte Personen, Finanzierung, Rolle,
+  Gegenstand des Interesses, …)
+- **Subjektiv:** Erzählung des Karrierewegs, künstlerischer Kern,
+  Absichten, Inspirationen, Wünsche
+
+</MediaSplit>
+
+<ThemeComparison
+  previous={["Stilwechsel", "Karrierewechsel", "Veränderte Zugehörigkeit", "Körperliche Veränderung"]}
+  updated={["Tanzstil", "Zugehörigkeit/Community", "Körperliche Veränderungen", "Art der Weitergabe", "Rolle"]}
+/>
+
+### Zentrale Erkenntnisse
+
+Ich habe die Interviews transkribiert und mit den bestehenden Codes des
+Projekts abgeglichen. Diese beschrieben, welche Themen die Lebens- und
+Karriereerzählungen der Interviewten gemeinsam haben.
+
+Obwohl sie aus unterschiedlichen Tanz-Communities kamen, teilten die Frauen,
+die ich interviewt habe, Merkmale ihrer Karrierewege mit den bisherigen
+Interviewten, und ich habe ein weiteres gemeinsames Thema ergänzt.
+
+## Co-Design-Workshop 1: Die Kartografie entwerfen
+
+### Ideation-Workshop im internen Team
+
+Ich habe einen Workshop mit unserem internen Team geleitet (ich, eine
+promovierende und eine Postdoc-Person aus der HCI, meine Betreuerin und eine
+Person aus der Informationsvisualisierung), um **eine Visualisierung für
+einen gemeinsamen Gestaltungsraum über mehrere Tanzkarrieren hinweg zu
+entwickeln**. Im Mittelpunkt stand die Frage, wie sich:
+
+- die verschiedenen Themen unterscheiden lassen
+- verschiedene Medien darstellen und anhängen lassen
+
+<ImageSlideshow
+  label="Artefakte aus Workshop 1"
+  items={[
+    { src: "DW1.1.png", alt: "Ein großes Blatt, in vier nummerierte Quadranten mit handgezeichneten Kartenideen geteilt – verstreute Punkte, gebündelte topografische Ringe und eine kuppelartige 3D-Form –, jede mit einem Haftzettel, der die Idee beschreibt." },
+    { src: "DW1.2.png", alt: "Skizze Nr. 4: Der Weg einer Strichfigur schlängelt sich durch Medien (Video, Text, Bilder), farbige Kritzeleien markieren verschiedene Themen; darunter eine Zeitachse, beschriftet mit „option“ und „time“." },
+    { src: "DW1.3.png", alt: "Skizze Nr. 2: Ein Kreis, in farbige Segmente geteilt, durchzogen von fließenden Pfaden zwischen Punkten; rote Linien und Markierungen zeichnen Verbindungen nach." },
+    { src: "DW1.4.png", alt: "Skizze zweier topografischer Inseln aus konzentrischen Höhenlinien, verbunden durch gestrichelte orange Pfade. Ein rosa Haftzettel erklärt: eine Notiz steht für eine Person, mit Verbindungslinien zu anderen und Höhenlinien für verschiedene Kategorien; eine Legende nennt Stil, Karriere, körperliche Veränderungen, Zugehörigkeit, Ort/Medien." },
+  ]}
+/>
+
+### Low-Fidelity-Prototyp
+
+Ich habe die kartografische Ästhetik für die Visualisierung weiterverfolgt,
+mit konzentrischen Kreisen, die an topografische Karten erinnern.
+
+In dieser Metapher standen konzentrische Kreise für einzelne Ereignisse in
+der Karriere einer tanzenden Person, und die Themen sollten visuell
+unterscheidbar sein (z. B. eine eigene Farbe pro Thema). Tanzende, deren
+Ereignisse ähnlichen Tanzstilen zugeordnet waren, sollten näher
+beieinanderliegen.
+
+An diesem Punkt der Arbeit habe ich den Fokus auf den Karriereweg einer
+einzelnen Person verengt, auf sein visuelles und sein Interaktionsdesign.
+Um dieses Ziel für einen Ideation-Workshop greifbar zu machen, habe ich das
+größere kartografische Konzept schnell als Low-Fidelity-Prototyp umgesetzt,
+mit Papier, Stift und der Videoschnitt-Software CapCut.
+
+<Figure
+  src="paper-prototype-setup.jpeg"
+  alt="Hinter den Kulissen des Papierprototyp-Videos: Ein Handy filmt von einem Holzbalken über einem Tisch nach unten auf eine gedruckte kartografische Karte, Papierausschnitte und einen Zeigestab, zwischen bunt bemalten Holzklötzen."
+  label="Papierprototyp, hinter den Kulissen"
+/>
+
+<VideoEmbed src="https://youtu.be/lJsWh4lWI8E" label="Walkthrough des Papierprototyps (auf Englisch)" />
+
+## Co-Design-Workshop 2: Die individuelle Visualisierung definieren
+
+<ImageSlideshow
+  label="Arbeiten der Teilnehmenden, Workshop 2"
+  items={[
+    { src: "DW2.1.jpg", alt: "Eine teilnehmende Person hält eine flache Scheibe aus Knete mit konzentrischen Ringen in Weiß, Blau, Rot und Gelb; daneben eine Skizze aus farbigen Knete- und Wollformen mit der Notiz „influence between two dancers“." },
+    { src: "DW2.2.jpg", alt: "Eine handgezeichnete Ideenseite: Tanzende als aufgeschnittene konzentrische Kreise, 2D- und 3D-Plots von Tanzenden, ein kugelförmiges Netzwerk, eine Halskette aus Polyedern, deren Flächen je eine Scheibe zeigen, und Hover-Interaktionen, die zugehörige Medien einblenden." },
+    { src: "DW2.3.jpg", alt: "Zwei bemalte Eisstiele, orange und grün, mit bunten Klebepunkten; auf dem grünen hängen rote Ringe aus Knete, mit dem orangen durch gelbe Schnur verbunden." },
+    { src: "DW2.4.jpg", alt: "Nahaufnahme einer Hand, die einen kleinen weißen Spiralkegel aus Knete an einer Schnur hochhält, mit orangen, grünen und roten Sprenkeln." },
+  ]}
+/>
+
+### Ideation-Workshop mit einer größeren Gruppe von Forschenden
+
+Um die Visualisierung für eine einzelne Person zu entwickeln, habe ich einen
+zweiten Workshop mit der gesamten Forschungsgruppe Ex)Situ geleitet: 17
+Personen, die Teilnehmenden des ersten Workshops und weitere HCI-Forschende
+mit ihren Promovierenden.
+
+Zu Beginn habe ich das Projekt kurz vorgestellt, ebenso die vorgeschlagene
+Metapher: eine topografisch inspirierte Kartografie von Tanzenden, die sich
+aus der Visualisierung ihrer Karrierewege ergibt. Dann habe ich die
+Teilnehmenden gebeten, Artefakte zu gestalten, die die Ereignisse im
+Zeitstrahl einer tanzenden Person einfangen, und dabei Folgendes zu
+berücksichtigen:
+
+- die verschiedenen Themen
+- verschiedene Medien, die an Ereignissen hängen (z. B. Notizen, Videos)
+- Verbindungen von Ereignissen zu anderen Tanzenden
+
+## Die ersten zwei Figma-Prototypen
+
+### Die Spirale entsteht
+
+Der zweite Workshop brachte viele visuelle Metaphern für den Weg einer
+tanzenden Person hervor. Ich habe mich für einen spiralförmigen Zeitstrahl
+entschieden, weil er zu den nicht linearen Erfahrungen der Interviewten
+passt.
+
+Unten ist die erste High-Fidelity-Iteration in Figma. Sie unterstützt:
+
+- das Erkunden von Ereignissen
+- das Hervorheben eines bestimmten Zeitraums
+- das Umschalten auf eine lineare Ansicht
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/EwbWpbTHhqBtQCNqO77NmQ/Choreographas?page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Spiral-Zeitstrahl, erste Iteration (Prototyp auf Englisch)" />
+
+### Die Spirale im Kontext
+
+Der nächste Prototyp stellt den Karriereweg in seinen Kontext.
+
+Dafür habe ich die ursprüngliche Metapher des gemeinsamen kartografischen
+Raums wieder aufgegriffen, um den größeren Zusammenhang der Erzählungen
+sichtbar zu machen: die Communities, in denen die Tanzenden mit ihrer
+Praxis Raum einnehmen. Farben und Formen der Ereignisse spiegeln Themen und
+subjektive Daten aus ihren Erzählungen wider (z. B. könnte eine zackige
+rote Form für eine Verletzung stehen).
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/EwbWpbTHhqBtQCNqO77NmQ/Choreographas?page-id=0%3A1&node-id=376-682&viewport=321%2C611%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Spiral-Zeitstrahl im Kontext, zweite Iteration (Prototyp auf Englisch)" />
+
+## Dritte Figma-Iteration
+
+### Noch eine Iteration vor dem Test
+
+Bevor Tänzerinnen den Prototyp evaluiert haben, habe ich den Zeitstrahl um
+ein Mockup erweitert, das zeigt, was sie beim Hinzufügen eines Ereignisses
+tun können:
+
+- Informationen ergänzen (Titel, Ort, Datum, Notizen)
+- das Aussehen des Ereignisses auf dem Zeitstrahl anpassen (Form & Farbe)
+- Medien anhängen
+
+Den Zeitstrahl habe ich mit Ereignissen aus meiner eigenen Tanzkarriere
+befüllt.
+
+*(Den interaktiven Prototyp gibt es oben auf dieser Seite.)*
+
+## Usability-Test, Analyse & Ausblick
+
+### Test mit einer Notion-Seite
+<Columns>
+  <div>
+  Um das Design zu evaluieren, und wie gut es dazu passt, wie Tänzerinnen
+  ihre eigenen Karrieren sehen, habe ich eine hybride Probe gestaltet: eine
+  Notion-Seite mit Fragebögen und dem eingebetteten interaktiven Prototyp.
+
+  Gefragt habe ich nach:
+
+  - dem ersten Eindruck der Visualisierung
+  - den Teilen ihres Tanzwegs, die sie dokumentieren möchten
+  - ihrer Sicht darauf, die gesamte Tanzdokumentation an einem Ort zu haben
+  - ihren Reaktionen auf Design, Ästhetik und Symbolik des Zeitstrahls
+  - Vorschlägen zur Verbesserung des Tools
+  - ob sie es für ihre eigene Archivierungspraxis nutzen würden
+  </div>
+  <Figure
+    src="probe-previews-mobile.png"
+    alt="Drei Handy-Screenshots der Notion-Probe im Dark Mode: ein Formular „Getting to know you“ mit Checkbox zur Datenfreigabe, der eingebettete Spiral-Prototyp und ein Formular „Prototype Feedback & Insights“, das nach dem ersten Eindruck fragt."
+    label="Die hybride Probe auf dem Handy (auf Englisch)"
+  />
+
+</Columns>
+
+<NotionEmbed src="https://davidle.notion.site/ebd/193269cdfa4680809f68d89e71a8cc10" label="Hybride Probe – Notion-Seite (auf Englisch)" />
+
+### Erkenntnisse aus der hybriden Probe
+
+{/* TODO(David): Anzahl der Teilnehmenden an der Probe */}
+Mit einer thematischen Analyse habe ich drei Themen herausgearbeitet, die
+künftige Arbeit zur Visualisierung persönlicher Daten für Tanzschaffende
+leiten können:
+
+- Wunsch nach Vernetzungs- und Community-Funktionen
+- Anpassbarkeit der Visualisierung und des Raums, in dem sie existiert
+- Flexibilität im Ausdruck (z. B. mobil oder am Desktop, und wie viel
+  Aufwand das Anlegen des eigenen Zeitstrahls kostet)
+
+<MiroEmbed
+  src="https://miro.com/app/live-embed/uXjVIQWkZO0=/?focusWidget=3458764621905001320&embedMode=view_only_without_ui&embedId=172868239254"
+  width={768}
+  height={496}
+  label="Affinity Mapping der Antworten in Miro (auf Englisch)"
+/>
+
+### Mögliche nächste Schritte
+
+- Die Arbeit zurück nach Biarritz bringen
+- Eine Community-Kartenansicht
+- Vorlagen & freies Gestalten des Zeitstrahls
+- Erneute Beschäftigung mit Datenphysikalisierungen
+- Weitere partizipative Methoden mit Tänzerinnen für die nächsten Iterationen
+- Ein Mobile-First-Design der Web-App (z. B. als PWA)

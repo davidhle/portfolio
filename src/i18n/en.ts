@@ -149,6 +149,14 @@ export const en = {
     },
     underConstructionTitle: 'Under construction',
     underConstructionText: 'this case study is still being finalized, so its content may change.',
+    glance: {
+      heading: 'At a glance',
+      problem: 'Problem',
+      role: 'My role',
+      methods: 'Methods',
+      decisions: 'Key decisions',
+      outcome: 'Outcome',
+    },
     outline: {
       label: 'Case study contents',
       show: 'Show contents',
