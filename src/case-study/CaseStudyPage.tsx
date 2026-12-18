@@ -27,9 +27,10 @@ export function CaseStudyPage({ id, study, outlineOpen }: CaseStudyPageProps) {
 
   const details = [
     [labels.collaborators, meta.collaborators?.join(', ')],
+    [labels.supervisors, meta.supervisors?.join(', ')],
     [labels.affiliations, meta.affiliations],
     [labels.location, meta.location],
-    [labels.period, meta.year],
+    [labels.period, meta.period],
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
 
   return (
@@ -59,7 +60,9 @@ export function CaseStudyPage({ id, study, outlineOpen }: CaseStudyPageProps) {
             ))}
           </ul>
         )}
-        <h1 className="case-study__title">{meta.title}</h1>
+        <h1 className="case-study__title" lang={meta.titleLang}>
+          {meta.title}
+        </h1>
         {meta.subtitle && <p className="case-study__subtitle">{meta.subtitle}</p>}
         {details.length > 0 && (
           <dl className="case-study__details">

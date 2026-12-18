@@ -29,7 +29,7 @@ export function CaseStudyPager({ id, label }: CaseStudyPagerProps) {
           rel="prev"
           onClick={(event) => handleLinkClick(event)}
         >
-          ← {t.projects[previous.id].title}
+          ← <span lang={previous.titleLang !== lang ? previous.titleLang : undefined}>{t.projects[previous.id].title}</span>
         </a>
       )}
       <a href={`${homePath(lang)}#work`} className="case-study__back" onClick={(event) => handleLinkClick(event, goHome)}>
@@ -42,7 +42,7 @@ export function CaseStudyPager({ id, label }: CaseStudyPagerProps) {
           rel="next"
           onClick={(event) => handleLinkClick(event)}
         >
-          {t.projects[next.id].title} →
+          <span lang={next.titleLang !== lang ? next.titleLang : undefined}>{t.projects[next.id].title}</span> →
         </a>
       )}
     </nav>

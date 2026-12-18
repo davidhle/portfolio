@@ -8,9 +8,9 @@ import type { Dictionary } from './en';
 // Eigennamen, Kurs- und Abschlussbezeichnungen bleiben im Original.
 export const de: Dictionary = {
   meta: {
-    homeTitle: 'David Lê – Portfolio',
+    homeTitle: 'David Lê – UX Researcher',
     homeDescription:
-      'Portfolio von David Lê: HCI- und UX-Forschung, partizipatives Design und Prototypen – Fallstudien zu ChoreoMapper, Hey Siri, Seestadt ARobot und Dabble.',
+      'David Lê, UX Researcher: qualitative und partizipative Forschung, übersetzt in getestete Prototypen mit Figma und React. Fallstudien: ChoreoMapper, Hey Siri, Seestadt ARobot, Dabble.',
     ogLocale: 'de_DE',
     jobTitle: 'UX Researcher',
   },
@@ -31,7 +31,7 @@ export const de: Dictionary = {
   hero: {
     greeting: 'Hallo 👋🏼 ich bin',
     alsoKnownAs: 'auch',
-    headline: '',
+    headline: 'UX Researcher. Qualitative und partizipative Forschung, übersetzt in getestete Prototypen mit Figma und React.',
     portraitAlt:
       'David lächelt und hebt den Daumen neben der projizierten Titelfolie von ChoreoMapper, bei der Verteidigung seiner Masterarbeit',
   },
@@ -41,11 +41,11 @@ export const de: Dictionary = {
     blocks: [
       {
         heading: 'Neugier und Kreativität treiben mich an',
-        text: 'Angefangen habe ich mit Informatik. Nach meinem ersten Praktikum bin ich zu [Computational Media](https://computationalmedia.gatech.edu/) gewechselt, weil mich die kreative, gestalterische Seite der Informatik mehr gereizt hat. Das und meine Neugier auf andere Sprachen und Kulturen haben mich zum [Master Human-Computer Interaction an der Bauhaus-Universität Weimar](https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/) gebracht. Dort habe ich mich weiter mit Sprachen und Kulturen beschäftigt, mit kreativen Praktiken und mit der Frage, wie sich HCI-Methoden in diesen Kontexten einsetzen lassen.',
+        text: 'Angefangen habe ich mit Informatik. Nach meinem ersten Praktikum bin ich zu [Computational Media](https://computationalmedia.gatech.edu/) gewechselt, weil mich die kreative, gestalterische Seite der Informatik mehr gereizt hat. Das und meine Neugier auf andere Sprachen und Kulturen haben mich zum [Master Human-Computer Interaction an der Bauhaus-Universität Weimar](https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/) gebracht. Dort habe ich mich weiter mit Sprachen und Kulturen beschäftigt, mit kreativen Praktiken und mit der Frage, wie sich HCI-Methoden in diesen Kontexten verorten lassen.',
       },
       {
         heading: 'Erfüllung finde ich in Design und Forschung für unterrepräsentierte Menschen und Räume',
-        text: 'Zugänglichkeit zieht sich durch alle Arbeiten, die mich interessieren: Verzerrungen im Produktdesign aufdecken oder mit unterrepräsentierten Gruppen arbeiten, damit auch sie sichtbar werden und vom Nutzen einer Technologie profitieren. Am meisten interessiert mich HCI- und UX-Forschung, die Menschen stärkt, die vom gängigen Produktdesign übergangen werden.',
+        text: 'Zugänglichkeit zieht sich durch die Arbeit, die mich reizt: Verzerrungen im Produktdesign aufdecken und mit unterrepräsentierten Menschen arbeiten, damit der Nutzen einer Technologie auch bei ihnen ankommt. Am wichtigsten ist mir HCI- und UX-Forschung, die Menschen stärkt, die vom gängigen Produktdesign übergangen werden. Deshalb zieht es mich zu partizipativem Design und zu feministischer und queerer HCI.',
       },
     ],
     alsoFoundHeading: 'Außerdem findet man mich …',
@@ -56,7 +56,7 @@ export const de: Dictionary = {
     ],
     photoAlts: {
       portraitWave: 'David in einem weiten gestreiften Hemd auf einer sonnigen Terrasse, eine Hand in Richtung Kamera erhoben.',
-      pole: 'David kopfüber an der Pole Dance-Stange, Knie angezogen, eine Hand greift tief, in einem rot beleuchteten Studio.',
+      pole: 'David kopfüber an der Pole-Dance-Stange, Knie angezogen, eine Hand greift tief, in einem rot beleuchteten Studio.',
       portraitBeach: 'David in der Abenddämmerung am Strand, hebt eine Bierdose und lächelt in die Kamera.',
       boulder: 'David an einem hohen Sandstein-Plattenboulder im Bahratal, greift nach einem Griff kurz unter dem Ausstieg.',
       bauhaus:
@@ -74,19 +74,19 @@ export const de: Dictionary = {
   projects: {
     choreomapper: {
       title: 'ChoreoMapper',
-      tagline: 'Forschungsprojekt meiner Masterarbeit – ein Visualisierungs- und Archivierungstool für Tanzschaffende',
+      tagline: 'Masterarbeit: ein lebendiges Archiv von Tanzkarrieren, gemeinsam mit Tänzerinnen gestaltet',
     },
     'hey-siri': {
-      title: 'Hey Siri, Are You A Feminist?',
-      tagline: 'Forschungsstudie zu Gender Bias im Design von Sprachassistenten',
+      title: 'Hey Siri, Are You Feminist?',
+      tagline: 'Feministische HCI-Studie dazu, wie Frauen Sprachassistenten nutzen und wahrnehmen',
     },
     arobot: {
-      title: 'ARobot für nachhaltige Mobilität in der Seestadt',
-      tagline: 'Spekulatives Design eines AR-Roboters für den Stadtraum',
+      title: 'Seestadt ARobot',
+      tagline: 'Spekulativer AR-Roboter, der die Mobilitätsmuster eines Stadtteils für die Menschen dort sichtbar macht',
     },
     dabble: {
       title: 'Dabble',
-      tagline: 'Web-App zum Erfassen, Visualisieren und Reflektieren von Hobbys',
+      tagline: 'Web-App, um Momente aus meinen Hobbys festzuhalten und zu visualisieren',
     },
   },
 
@@ -125,6 +125,9 @@ export const de: Dictionary = {
         ],
       },
     ],
+    languagesHeading: 'Sprachen',
+    languages: ['Englisch (Muttersprache)', 'Deutsch (C1)', 'Spanisch (C1)', 'Französisch (B1)', 'Vietnamesisch (A2)'],
+    workEligibility: 'US-Staatsangehörigkeit mit deutschem Aufenthaltstitel; Blaue Karte EU möglich.',
     credit: 'Titelschrift: Patriot von Hoàng Lê, über [Republish](https://republi.sh/)',
   },
 
@@ -138,7 +141,8 @@ export const de: Dictionary = {
       collaborators: 'Team',
       affiliations: 'Institutionen',
       location: 'Ort',
-      period: 'Jahr',
+      supervisors: 'Betreuung',
+      period: 'Zeitraum',
     },
     underConstructionTitle: 'In Arbeit',
     underConstructionText: 'An dieser Fallstudie arbeite ich noch, der Inhalt kann sich also ändern.',

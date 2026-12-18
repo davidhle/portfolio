@@ -182,6 +182,15 @@
   margin: 0;
 }
 
+.cv__list--compact {
+  gap: var(--space-1);
+}
+
+.cv__eligibility {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink-soft);
+}
+
 .cv__title {
   font-weight: 600;
 }

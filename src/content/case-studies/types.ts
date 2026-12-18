@@ -7,9 +7,14 @@ export interface CaseStudyMeta {
   tags?: string[];
   /** Teammates on a group project, by name; leave out for solo work. Listed in the header before Affiliations. */
   collaborators?: string[];
+  /** Supervisors / course leads, by name */
+  supervisors?: string[];
   affiliations?: string;
   location?: string;
-  year?: string;
+  /** When it ran, written out per language: "Sep 2022 – Apr 2025" / "Sep. 2022 – Apr. 2025", "Sep 2026 – present" / "seit Sep. 2026" */
+  period?: string;
+  /** Language of `title` when it differs from the page's (e.g. "en" for an English title on the German page) */
+  titleLang?: string;
   /** Filename in assets/<id>/ — the Work card's thumbnail. Without one, the card shows a placeholder pattern. */
   coverImage?: string;
   /**

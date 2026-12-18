@@ -25,6 +25,17 @@ export function CV() {
             </ul>
           </div>
         ))}
+        <div className="cv__group">
+          <h3 className="cv__heading">{t.cv.languagesHeading}</h3>
+          <ul className="cv__list cv__list--compact">
+            {t.cv.languages.map((language) => (
+              <li key={language} className="cv__entry">
+                {language}
+              </li>
+            ))}
+          </ul>
+          {t.cv.workEligibility && <p className="cv__eligibility">{t.cv.workEligibility}</p>}
+        </div>
       </div>
 
       <ul className="cv__links">

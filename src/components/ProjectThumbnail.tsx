@@ -71,7 +71,7 @@ export function ProjectThumbnail({ project }: ProjectThumbnailProps) {
           <span className="project-thumbnail__ribbon">{t.work.underConstruction}</span>
         </span>
       )}
-      <h3 className="project-thumbnail__title">
+      <h3 className="project-thumbnail__title" lang={project.titleLang !== lang ? project.titleLang : undefined}>
         {linked ? (
           <a
             href={caseStudyPath(project.id, lang)}

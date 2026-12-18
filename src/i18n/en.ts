@@ -8,9 +8,9 @@ import type { Widen } from './types';
 export const en = {
   meta: {
     /** <title> of the one-pager; case studies use "<title> — David Lê" */
-    homeTitle: 'David Lê — Portfolio',
+    homeTitle: 'David Lê — UX Researcher',
     homeDescription:
-      'Portfolio of David Lê: HCI and UX research, participatory design, and prototypes — case studies on ChoreoMapper, Hey Siri, Seestadt ARobot and Dabble.',
+      'David Lê, UX researcher: qualitative and participatory research, turned into tested prototypes in Figma and React. Case studies: ChoreoMapper, Hey Siri, Seestadt ARobot, Dabble.',
     ogLocale: 'en_US',
     jobTitle: 'UX Researcher',
   },
@@ -32,7 +32,7 @@ export const en = {
     greeting: 'Hi 👋🏼 my name is',
     /** Screen readers hear "David Lê, also Đạt Lê" */
     alsoKnownAs: 'also',
-    headline: '',
+    headline: 'UX Researcher. Qualitative and participatory research, turned into tested prototypes in Figma and React.',
     portraitAlt:
       "David smiling and giving a thumbs-up beside a projected ChoreoMapper title slide at his master's thesis defense",
   },
@@ -42,17 +42,17 @@ export const en = {
     blocks: [
       {
         heading: 'Curiosity and creativity motivate me',
-        text: "My academic career began with me as a computer science student, but I shifted this trajectory to [computational media](https://computationalmedia.gatech.edu/) after my first internship, because I craved to dive deeper into the more creative and design-focused side of computing. This, paired with my curiosity in other languages and cultures, brought me to [Bauhaus University's Human-Computer Interaction (HCI) program](https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/), where I continued my exploration in languages & cultures, creative practices, and HCI methods & how they can be situated in those contexts.",
+        text: "I started out in computer science and switched to [computational media](https://computationalmedia.gatech.edu/) after my first internship: I wanted the creative, design-focused side of computing. That, and my curiosity about other languages and cultures, brought me to the [Human-Computer Interaction master's at Bauhaus-Universität Weimar](https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/). There I kept exploring languages and cultures, creative practices, and how HCI methods can be situated in those contexts.",
       },
       {
         heading: 'I feel fulfilled when designing & researching for underrepresented people & spaces',
-        text: "Accessibility has also been a through line for the work I've been interested in. From uncovering biases in products' design, to working with underrepresented users to bring more visibility and accessibility to the benefits that certain technology afford, I have found that I am interested mostly in HCI and UX research that empower those who are underserved by mainstream product design.",
+        text: "Accessibility runs through the work I'm drawn to: uncovering bias in product design, and working with underrepresented people so the benefits of a technology reach them too. The HCI and UX research I care about most empowers people whom mainstream product design underserves, which is why I gravitate toward participatory design and feminist and queer HCI.",
       },
     ],
-    alsoFoundHeading: 'I can also be found...',
+    alsoFoundHeading: 'I can also be found…',
     alsoFound: [
-      '🪨 at the bouldering gym practicing dynamic moves or on my favorite wall, the slab wall',
-      '💃🏻 at the dance studio working on my handstands or cleaning my tricks, aerial & floor',
+      '🪨 at the bouldering gym, practicing dynamic moves or on my favorite wall: the slab',
+      '💃🏻 at the dance studio, working on handstands or cleaning up my tricks, aerial & floor',
       '🛋️ at home reading, crocheting, studying a language, or considering a new hobby to dabble in',
     ],
     photoAlts: {
@@ -66,7 +66,7 @@ export const en = {
   },
 
   work: {
-    heading: 'Highlighted Work Samples',
+    heading: 'Selected Work',
     tagsLabel: 'Methods',
     comingSoon: 'Coming soon',
     underConstruction: 'Under construction',
@@ -76,19 +76,19 @@ export const en = {
   projects: {
     choreomapper: {
       title: 'ChoreoMapper',
-      tagline: "Master's thesis research project — visualization and archival tool for dance practitioners",
+      tagline: "Master's thesis: a living archive of dance careers, co-designed with female dance practitioners",
     },
     'hey-siri': {
-      title: 'Hey Siri, Are You A Feminist?',
-      tagline: 'Research study on gender bias in voice assistant design',
+      title: 'Hey Siri, Are You Feminist?',
+      tagline: 'Feminist HCI study of how women use and perceive voice assistants',
     },
     arobot: {
-      title: 'ARobot for Sustainable Mobility in Seestadt',
-      tagline: 'Speculative design of an AR-based robot for an urban space',
+      title: 'Seestadt ARobot',
+      tagline: "Speculative AR robot that makes a district's mobility patterns visible to its residents",
     },
     dabble: {
       title: 'Dabble',
-      tagline: 'Web app for hobby tracking, visualization, and reflection',
+      tagline: 'Web app for logging and visualizing moments across hobbies',
     },
   },
 
@@ -127,6 +127,10 @@ export const en = {
         ],
       },
     ],
+    languagesHeading: 'Languages',
+    languages: ['English (native)', 'German (C1)', 'Spanish (C1)', 'French (B1)', 'Vietnamese (A2)'],
+    /** Optional: set to '' (in every language) to hide the line */
+    workEligibility: 'US citizen with a German residence permit; eligible for the EU Blue Card.',
     credit: 'Title typeface: Patriot by Hoàng Lê, via [Republish](https://republi.sh/)',
   },
 
@@ -140,7 +144,8 @@ export const en = {
       collaborators: 'Collaborators',
       affiliations: 'Affiliations',
       location: 'Location',
-      period: 'Year',
+      supervisors: 'Supervision',
+      period: 'Period',
     },
     underConstructionTitle: 'Under construction',
     underConstructionText: 'this case study is still being finalized, so its content may change.',
