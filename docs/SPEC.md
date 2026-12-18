@@ -141,6 +141,9 @@ file.
   typewriter.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, it shows
   "David Lê" statically, with no loop and no cursor.
+- **Starts fully typed** (since Dec 2026): "David Lê" is on screen from
+  the first paint (and in the prerendered HTML), holds, then the loop
+  begins by backspacing it.
 - **Screen readers** get both names once ("David Lê, also Đạt Lê", the
   Vietnamese marked `lang="vi"`), not every keystroke.
 - **Layout:** both full names sit invisibly underneath the typed text, so
@@ -189,6 +192,10 @@ view and goes away when the reader returns to the one-pager.
   activates naturally as Hey Siri, Dabble, and A Robot get real pages.
 
 ### Work section layout
+
+*(Dec 2026: order is now ChoreoMapper, Hey Siri, Seestadt ARobot, Dabble;
+titles and dates follow David's CVs. See "Languages (EN/DE) and
+prerendering".)*
 
 Four project cards today (ChoreoMapper, Dabble, A Robot, Hey Siri), laid
 out as a responsive grid, not a carousel:
@@ -648,6 +655,174 @@ The `--space-1…6` steps (4/8/16/24/40/64) stay for component internals
     should reuse this same `Sticker` wrapper with illustrated content
     instead of photos — including swapping the emoji in About's "I can
     also be found..." list for the site's own sticker icons.
+
+## Languages (EN/DE) and prerendering
+
+Added December 2026 (branch `feat/i18n-de`). The site exists in English and
+German, for Berlin roles with German-speaking teams and for academic
+readers. The German copy is written in David's voice, not translated
+word for word.
+
+### Routing
+
+- **The language comes from the URL**, never from the browser. English
+  stays at the root (`/`, `/work/<id>`), German lives under `/de/`
+  (`/de/`, `/de/work/<id>`). Nothing redirects by `navigator.language`
+  (that would break crawlers and shared links). German-preferring browsers
+  get a small dismissible note on English pages instead ("Diese Seite gibt
+  es auch auf Deutsch", `LanguageHint`; dismissal is kept in
+  `localStorage['language-hint-dismissed']`).
+- Still no router library: `src/router.ts` parses `/<lang>/…` into
+  `Route = { name, lang, id? }`. `homePath(lang)`, `caseStudyPath(id,
+  lang)`, `routePath(route)` and `translateRoute(route, lang)` build every
+  internal link, so the side nav, signature, pager and cards stay in the
+  current language.
+- **Language switch** (`LanguageSwitch`, an EN | DE segmented control next
+  to the theme toggle, inside `.top-controls`): each option is a real
+  `<a href hreflang lang>` to the same page in that language, with
+  `aria-current="page"` on the active one. A plain click switches in place
+  (`switchLanguage`) without the page turn, and keeps the reading position:
+  it remembers the anchor (section/h2/h3) nearest the top of the viewport by
+  *index*, which works because both languages have the same structure (see
+  `check:i18n`). Back/forward across a switch work too.
+- `<html lang>`, the title and all head tags follow the route
+  (`applyHead` in `src/head.ts`). English snippets on German pages
+  (participant quotes, English-only titles, embed UI) are wrapped in
+  `lang="en"` or captioned "(auf Englisch)". `titleLang` (frontmatter, and
+  `titleLang` in `src/data/projects.ts`) marks a title that stays English
+  in every language (Hey Siri).
+
+### Where copy lives
+
+- **UI and section copy:** `src/i18n/en.ts` (written `as const`; it
+  *defines* the dictionary's shape) and `src/i18n/de.ts` (typed as
+  `Dictionary`, so a missing or extra key is a type error). `useT()`
+  returns the current language's dictionary, `useLang()` the language,
+  `fmt()` fills `{name}` placeholders, and `<Rich text>` renders the only
+  inline markup allowed in dictionary strings: `[text](url)` and
+  `**bold**`. No i18n library: a context, a hook and two objects.
+  Project card titles and taglines are in `projects` (keyed by project id),
+  the CV in `cv`, and the built-in text of the MDX components (slideshow
+  arrows, Pause, "Open in new tab", lightbox controls…) in `media`.
+  `cv.workEligibility` is optional: set it to `''` in both files to hide
+  the line.
+- **Case studies:** one MDX file per language: `<id>.mdx` (English) and
+  `<id>.de.mdx` (German) in `src/content/case-studies/`. Images stay shared
+  in `assets/<id>/`. Frontmatter is translated too (title, subtitle, tags,
+  affiliations, location, `period`, `summary`), and so is every `alt`,
+  `label` and caption prop. If a language file is missing, the English one
+  is served (and the switch doesn't offer that language for that page),
+  but `check:i18n` fails the build, so that's only a dev-time state.
+- **Frontmatter additions:** `period` (replaces `year`; written per
+  language, e.g. "Sep 2022 – Apr 2025" / "Sep. 2022 – Apr. 2025",
+  "Sep 2026 – present" / "seit Sep. 2026"), `supervisors` (list,
+  "Supervision"/"Betreuung" in the header), `titleLang`, and `summary`:
+  `{problem, role, methods, decisions, outcome}`. `summary` renders as the
+  **At a glance** block (`src/case-study/AtAGlance.tsx`) at the top of the
+  case study body, with fixed labels and order (EN: Problem, My role,
+  Methods, Key decisions, Outcome; DE: Problem, Meine Rolle, Methoden,
+  Zentrale Entscheidungen, Ergebnis), 1–2 sentences each. It's the first
+  entry of the outline (`#at-a-glance`).
+- Missing facts (participant counts, results) are left as
+  `{/* TODO(David): … */}` MDX comments next to the sentence, never as
+  visible placeholder text.
+
+### `npm run check:i18n`
+
+`scripts/check-i18n.mjs`, run first in every `npm run build`. It fails when:
+dictionary keys or list lengths differ from `en.ts`; a case study lacks
+its counterpart in a language; two versions of a case study have a
+different number of `##` headings (the language switch relies on matching
+structure); their frontmatter keys differ (one level deep, so every
+`summary` field is checked; `titleLang` may differ); or a case study title
+contains ß (Patriot, the h1 face, has no ß; write "ss").
+
+### Prerendering (static HTML, then hydrate)
+
+Before this, every URL served an empty `<div id="root">`, so crawlers and
+link previews saw nothing. Now `npm run build` is:
+
+1. `check:i18n` → `tsc -b` → `vite build` (client; `build.manifest` on)
+2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr`
+3. `node scripts/prerender.mjs`: renders every route in every language
+   with `renderToString`, writes it into `dist/index.html`'s template
+   (`<html lang>`, the per-page head, `<div id="root"
+   data-prerendered="<path>">`), adds `modulepreload` for the case
+   study's lazy chunk, writes `sitemap.xml`, then deletes `dist-ssr/` and
+   `dist/.vite/`.
+
+Output layout matches Cloudflare's asset routing (`html_handling`
+auto-trailing-slash), so canonical URLs are served directly, with no
+redirect: `/` → `index.html`, `/de/` → `de/index.html`, `/work/<id>` →
+`work/<id>.html`, `/de/work/<id>` → `de/work/<id>.html`. (`/de` and
+`/work/<id>/` redirect to those.) Unknown paths still fall back to
+`index.html` via `not_found_handling: single-page-application`, still
+with **no `_redirects` file**. `src/main.tsx` hydrates when
+`data-prerendered` matches the route being opened, and otherwise (dev
+server, SPA fallback) renders from scratch. Verified with `vite preview`
+and `wrangler dev` (locally that needs `--compatibility-date 2026-05-03`,
+because the pinned wrangler's runtime is older than the config's date).
+
+**SSR-safety rules** (the app is rendered in Node at build time): no
+`window`/`document`/`localStorage` at module level or in render. Read
+browser-only state in effects, or with `useSyncExternalStore` and a
+server snapshot, as `useTheme` (reads `<html data-theme>`, set by the
+pre-paint script; server: light), `useReducedMotion` (server: false) and
+`useRoute` do. The outline's open state starts as `null`
+(`data-open="auto"`: docked open from 1024px, closed below, decided by
+CSS) and becomes a boolean after hydration. The hero name starts fully
+typed, so the static page shows "David Lê". Don't put block elements
+inside `<p>` in MDX (e.g. `<Columns><p>` around markdown): the browser
+re-nests invalid HTML and hydration fails; use `<div>`.
+
+**SEO per page and language** (`src/head.ts`): title, meta description
+(home: `meta.homeDescription`; case study: its subtitle), canonical,
+`hreflang` alternates (en, de, x-default → English), Open Graph (title,
+description, image, url, `og:locale` en_US/de_DE + `og:locale:alternate`)
+and Twitter card. The OG image is the case study cover, or the hero
+portrait on the one-pager. A proper 1200×630 card is still wanted, see
+docs/design-suggestions.md. JSON-LD `Person` on the one-pager.
+`public/robots.txt` points to `/sitemap.xml`.
+
+### German style guide (for future copy)
+
+First person ("ich"); clear and modern; no Denglisch where a good German
+word exists, but established terms stay (UX Research, Prototyp,
+Usability-Test, Co-Design, Cultural Probe, Fallstudie for "case study").
+Neutral forms (Teilnehmende, Studierende, Forschende, Tanzende, "eine
+Person aus dem Team") instead of gender stars or colons. Don't infer
+anyone's gender from their name: no Kollegin/Experte etc. unless known,
+and that includes David (first person or neutral phrasing). German quotes
+„…“, dashes with spaces ( – ), dates "Sep. 2022 – Apr. 2025",
+"seit Sep. 2026". Proper nouns and official names stay as they are
+(Bauhaus-Universität Weimar, Technische Universität Wien, course and
+degree titles like "M.Sc. Human-Computer Interaction"). Participant
+quotes and English-only embeds (Figma, Miro, Notion) stay in English,
+marked `lang="en"` or with "(auf Englisch)" in the caption. German body
+text hyphenates automatically (`:lang(de)` in `global.css`, long words
+only).
+
+### How to add a case study
+
+1. Add the project to `src/data/projects.ts` (order = Work grid and
+   prev/next order) and its `title`/`tagline` under `projects.<id>` in
+   **every** `src/i18n/<lang>.ts` (the type forces this).
+2. Write `src/content/case-studies/<id>.mdx` and `<id>.de.mdx` with the
+   same `##` structure and the same frontmatter keys, including `summary`.
+   Images go in `assets/<id>/`, used by filename from both files.
+3. `npm run check:i18n`, then `npm run build`. The prerender picks up the
+   new pages and the sitemap lists them.
+
+### How to add a language (e.g. `es`)
+
+1. Add it to `LANGS` (and `LANG_NAMES`) in `src/i18n/types.ts`.
+2. Create `src/i18n/es.ts` typed as `Dictionary` (copy `de.ts`, translate)
+   and register it in `dictionaries` in `src/i18n/index.tsx`. Set
+   `meta.ogLocale` (e.g. `es_ES`).
+3. Add `<id>.es.mdx` for every case study.
+4. Routing, the switch, hreflang, sitemap, prerender and `check:i18n`
+   all iterate over `LANGS`, so nothing else changes. Check the layout
+   with the longer strings (nav tabs, ribbon, pager).
 
 ## Working conventions
 
