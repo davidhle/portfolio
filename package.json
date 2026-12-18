@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@mdx-js/rollup": "^3.1.1",

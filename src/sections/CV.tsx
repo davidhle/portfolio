@@ -1,14 +1,16 @@
 import { GlassCard } from '../components/GlassCard';
 import { SocialIcon } from '../components/SocialIcon';
-import { contactLinks, cv } from '../data/cv';
+import { contactLinks } from '../data/cv';
+import { Rich, useT } from '../i18n';
 
 export function CV() {
+  const t = useT();
   return (
     <GlassCard as="section" id="cv" className="section cv">
-      <h2>Curriculum Vitae</h2>
+      <h2>{t.cv.heading}</h2>
 
       <div className="cv__groups">
-        {cv.map((group) => (
+        {t.cv.groups.map((group) => (
           <div key={group.heading} className="cv__group">
             <h3 className="cv__heading">{group.heading}</h3>
             <ul className="cv__list">
@@ -36,10 +38,7 @@ export function CV() {
       </ul>
 
       <p className="cv__credit">
-        Title typeface: Patriot by Hoàng Lê, via{' '}
-        <a href="https://republi.sh/" target="_blank" rel="noopener noreferrer">
-          Republish
-        </a>
+        <Rich text={t.cv.credit} />
       </p>
     </GlassCard>
   );

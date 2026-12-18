@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useCaseStudyAsset } from '../../content/case-studies/assets';
+import { fmt, useT } from '../../i18n';
 
 interface SlideshowItem {
   /** Filename in this case study's assets folder (src/content/case-studies/assets/<id>/) */
@@ -20,6 +21,7 @@ const SWIPE_THRESHOLD = 40;
 // below, ←/→ keys while focused, and swipe on touch. Stops at the first and
 // last image rather than wrapping (it's a booklet: cover to back cover).
 export function ImageSlideshow({ label, items }: ImageSlideshowProps) {
+  const t = useT();
   const resolve = useCaseStudyAsset();
   const [index, setIndex] = useState(0);
   const swipeStart = useRef<number | null>(null);
@@ -63,7 +65,7 @@ export function ImageSlideshow({ label, items }: ImageSlideshowProps) {
               key={item.src}
               className="slideshow__slide"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${items.length}`}
+              aria-label={fmt(t.media.slideOf, { n: i + 1, total: items.length })}
               aria-hidden={i !== index || undefined}
               inert={i !== index}
             >
@@ -76,7 +78,7 @@ export function ImageSlideshow({ label, items }: ImageSlideshowProps) {
         <button
           type="button"
           className="slideshow__arrow slideshow__arrow--prev"
-          aria-label="Previous image"
+          aria-label={t.media.previousImage}
           disabled={index === 0}
           onClick={() => go(index - 1)}
         >
@@ -85,7 +87,7 @@ export function ImageSlideshow({ label, items }: ImageSlideshowProps) {
         <button
           type="button"
           className="slideshow__arrow slideshow__arrow--next"
-          aria-label="Next image"
+          aria-label={t.media.nextImage}
           disabled={index === last}
           onClick={() => go(index + 1)}
         >
@@ -99,7 +101,7 @@ export function ImageSlideshow({ label, items }: ImageSlideshowProps) {
             key={item.src}
             type="button"
             className="slideshow__dot"
-            aria-label={`Go to image ${i + 1}`}
+            aria-label={fmt(t.media.goToImage, { n: i + 1 })}
             aria-current={i === index || undefined}
             onClick={() => go(i)}
           />

@@ -1,3 +1,5 @@
+import { useT } from '../../i18n';
+
 interface ThemeComparisonProps {
   previous: string[];
   updated: string[];
@@ -6,10 +8,11 @@ interface ThemeComparisonProps {
 // Before/after list of research themes, as a taped-on sticky note — an
 // annotation in the margin of the journal rather than a data table.
 export function ThemeComparison({ previous, updated }: ThemeComparisonProps) {
+  const t = useT();
   return (
-    <aside className="theme-comparison" aria-label="Before and after comparison">
+    <aside className="theme-comparison" aria-label={t.media.comparisonLabel}>
       <div className="theme-comparison__column">
-        <h4 className="theme-comparison__heading">Previous themes</h4>
+        <h4 className="theme-comparison__heading">{t.media.previousThemes}</h4>
         <ul>
           {previous.map((theme) => (
             <li key={theme}>{theme}</li>
@@ -20,7 +23,7 @@ export function ThemeComparison({ previous, updated }: ThemeComparisonProps) {
         →
       </span>
       <div className="theme-comparison__column">
-        <h4 className="theme-comparison__heading">Updated themes</h4>
+        <h4 className="theme-comparison__heading">{t.media.updatedThemes}</h4>
         <ul>
           {updated.map((theme) => (
             <li key={theme}>{theme}</li>

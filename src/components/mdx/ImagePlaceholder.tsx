@@ -1,3 +1,5 @@
+import { fmt, useT } from '../../i18n';
+
 interface ImagePlaceholderProps {
   label: string;
   /** Number of photos in this spot (laid out as a small gallery). Default 1. */
@@ -7,6 +9,7 @@ interface ImagePlaceholderProps {
 // Stand-in for photos that haven't been supplied yet. Swap for real <img>s
 // (same figure/caption structure) once the files exist.
 export function ImagePlaceholder({ label, count = 1 }: ImagePlaceholderProps) {
+  const t = useT();
   const boxes = Math.max(1, Math.floor(count));
   return (
     <figure className="mdx-figure">
@@ -16,7 +19,10 @@ export function ImagePlaceholder({ label, count = 1 }: ImagePlaceholderProps) {
             key={i}
             className="image-placeholder__box"
             role="img"
-            aria-label={`Photo placeholder: ${label}${boxes > 1 ? ` (${i + 1} of ${boxes})` : ''}`}
+            aria-label={
+              fmt(t.media.photoPlaceholder, { label }) +
+              (boxes > 1 ? ` ${fmt(t.media.photoPlaceholderOf, { n: i + 1, total: boxes })}` : '')
+            }
           >
             {boxes > 1 && <span aria-hidden="true">{i + 1}/{boxes}</span>}
           </div>

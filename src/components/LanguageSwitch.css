@@ -1,0 +1,58 @@
+/* EN | DE: a glass pill like the theme toggle, the active language inked in */
+.language-switch {
+  display: flex;
+  height: 44px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .language-switch,
+  .theme-toggle {
+    background: var(--glass-bg-solid);
+  }
+}
+
+.language-switch__option {
+  /* 38px tall inside the 44px pill; 40px wide */
+  min-width: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--color-ink-soft);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.language-switch__option:hover {
+  color: var(--color-blue);
+}
+
+.language-switch__option[aria-current='page'] {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+/* Inside the pill, so the ring sits on the option, not cut off by the edge */
+.language-switch__option:focus-visible {
+  outline-offset: -2px;
+  outline-color: var(--color-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-switch__option {
+    transition: none;
+  }
+}

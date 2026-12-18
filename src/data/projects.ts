@@ -1,8 +1,11 @@
+import type { Dictionary } from '../i18n';
+
+/** Project ids; each one's card title and tagline live in the dictionaries (src/i18n/<lang>.ts → projects) */
+export type ProjectId = keyof Dictionary['projects'];
+
 export interface Project {
-  /** Also the case study's file name: src/content/case-studies/<id>.mdx (and its assets/<id>/ folder) */
-  id: string;
-  title: string;
-  tagline: string;
+  /** Also the case study's file names: src/content/case-studies/<id>.mdx, <id>.de.mdx (and its assets/<id>/ folder) */
+  id: ProjectId;
   /** No case study page yet — card renders in a muted, inert state. */
   comingSoon?: boolean;
   /**
@@ -13,17 +16,15 @@ export interface Project {
   cover?: { light: string; dark: string };
 }
 
+// Work grid order, also the case studies' prev/next order
 export const projects: Project[] = [
   {
     id: 'dabble',
-    title: 'Dabble',
-    tagline: 'Web app for hobby tracking, visualization, and reflection',
-    comingSoon: false,
     // Inverted on purpose: Dabble's own default (dark) stands out against the
     // light portfolio, and vice versa.
     cover: { light: 'dabble-thumbnail-dark.png', dark: 'dabble-thumbnail-light.png' },
   },
-  { id: 'choreomapper', title: 'ChoreoMapper', tagline: "Master's thesis research project — visualization and archival tool for dance practitioners" },
-  { id: 'hey-siri', title: 'Hey Siri, Are You A Feminist?', tagline: 'Research study on gender bias in voice assistant design' },
-  { id: 'arobot', title: 'ARobot for Sustainable Mobility in Seestadt', tagline: 'Speculative design of an AR-based robot for an urban space' },
+  { id: 'choreomapper' },
+  { id: 'hey-siri' },
+  { id: 'arobot' },
 ];

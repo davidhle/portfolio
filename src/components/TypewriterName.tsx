@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useT } from '../i18n';
 import './TypewriterName.css';
 
 // Đ is U+0110 (Vietnamese D with stroke), not the lookalike Ð U+00D0, which
@@ -14,11 +15,13 @@ const DELETE_MS = 60;
 const HOLD_MS = 2400;
 const GAP_MS = 500;
 
-// Types one name, holds, backspaces it, types the other, on a loop. With
+// Starts with "David Lê" fully typed (so the prerendered page shows it),
+// holds, backspaces it, types the other name, and so on, on a loop. With
 // reduced motion: the first name, static, no cursor.
 export function TypewriterName() {
+  const t = useT();
   const reducedMotion = useReducedMotion();
-  const [typed, setTyped] = useState({ index: 0, length: 0 });
+  const [typed, setTyped] = useState({ index: 0, length: Array.from(NAMES[0].text).length });
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -27,9 +30,10 @@ export function TypewriterName() {
     const wait = (ms: number) => new Promise((resolve) => (timer = window.setTimeout(resolve, ms)));
 
     (async () => {
-      for (let index = 0; !cancelled; index = (index + 1) % NAMES.length) {
+      for (let index = 0, first = true; !cancelled; index = (index + 1) % NAMES.length, first = false) {
         const length = Array.from(NAMES[index].text).length;
-        for (let n = 1; n <= length && !cancelled; n++) {
+        // The first name is already on screen
+        for (let n = first ? length + 1 : 1; n <= length && !cancelled; n++) {
           setTyped({ index, length: n });
           await wait(TYPE_MS);
         }
@@ -55,7 +59,7 @@ export function TypewriterName() {
     <>
       {/* Screen readers get both names once, not every keystroke */}
       <span className="visually-hidden">
-        {NAMES[0].text}, also <span lang="vi">{NAMES[1].text}</span>
+        {NAMES[0].text}, {t.hero.alsoKnownAs} <span lang="vi">{NAMES[1].text}</span>
       </span>
       <span className="typewriter" aria-hidden="true">
         {/* Invisible full names reserve the longer one's size, so typing never reflows the hero */}

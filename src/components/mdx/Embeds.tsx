@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { fmt, useT } from '../../i18n';
 
 interface EmbedProps {
   src: string;
@@ -117,11 +118,12 @@ export function MiroEmbed({ src, label, width = 768, height = 496 }: MiroEmbedPr
  * controls.
  */
 export function LiveAppEmbed({ src, label, note }: EmbedProps & { note?: ReactNode }) {
+  const t = useT();
   return (
     <EmbedFrame src={src} label={label} variant="app" note={note}>
       {' · '}
-      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${label}: open in new tab`}>
-        Open in new tab ↗
+      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={fmt(t.media.openInNewTabLabel, { label })}>
+        {t.media.openInNewTab}
       </a>
     </EmbedFrame>
   );

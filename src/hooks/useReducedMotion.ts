@@ -8,7 +8,11 @@ function subscribe(onChange: () => void) {
   return () => list.removeEventListener('change', onChange);
 }
 
-/** Live `prefers-reduced-motion: reduce`, re-rendering if the setting changes. */
+/**
+ * Live `prefers-reduced-motion: reduce`, re-rendering if the setting changes.
+ * Prerendered (and hydrated) as `false`, then corrected straight after
+ * hydration, so the static HTML matches what the client first renders.
+ */
 export function useReducedMotion() {
-  return useSyncExternalStore(subscribe, () => query().matches);
+  return useSyncExternalStore(subscribe, () => query().matches, () => false);
 }

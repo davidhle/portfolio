@@ -1,0 +1,42 @@
+/* Bottom-right note, clear of the left nav, top controls and outline */
+.language-hint {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 11;
+  max-width: min(360px, calc(100vw - var(--nav-gutter) - 2 * var(--space-3)));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  background: var(--glass-bg-solid);
+  font-size: 0.875rem;
+}
+
+.language-hint p {
+  margin: 0;
+}
+
+.language-hint a {
+  font-weight: 600;
+}
+
+.language-hint__close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.language-hint__close:hover {
+  color: var(--color-ink);
+}

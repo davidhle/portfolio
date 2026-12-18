@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { GlassCard } from "../components/GlassCard";
 import { StickerScatter, type ScatterPhoto } from "../components/Sticker";
 import bauhaus from "../content/about/bauhaus.jpg";
@@ -5,14 +6,16 @@ import boulder from "../content/about/boulder.jpg";
 import pole from "../content/about/pole.jpg";
 import portraitBeach from "../content/about/portrait-beach.jpg";
 import portraitWave from "../content/about/portrait-wave.jpg";
+import { Rich, useT, type Dictionary } from "../i18n";
 
 // Beside the text, `place` zigzags them top to bottom down the right column;
 // below 1024px they're a row under the text, left to right, every second one
 // lower (`width`). Blob outlines rotate through a/b/c.
-const photos: ScatterPhoto[] = [
+// Alt text per language: src/i18n/<lang>.ts → about.photoAlts
+const photoLayout: (Omit<ScatterPhoto, "alt"> & { altKey: keyof Dictionary["about"]["photoAlts"] })[] = [
   {
     src: portraitWave,
-    alt: "David in a loose striped shirt on a sunny terrace, holding a hand up toward the camera.",
+    altKey: "portraitWave",
     rotate: -6,
     shape: "blob-a",
     width: 0.19,
@@ -21,7 +24,7 @@ const photos: ScatterPhoto[] = [
   },
   {
     src: pole,
-    alt: "David upside down on a pole in a tucked grip, knees pulled in and one hand gripping low, in a studio lit red.",
+    altKey: "pole",
     rotate: 5,
     shape: "blob-b",
     width: 0.16,
@@ -30,7 +33,7 @@ const photos: ScatterPhoto[] = [
   },
   {
     src: portraitBeach,
-    alt: "David at the beach at dusk, holding up a can of beer and smiling at the camera.",
+    altKey: "portraitBeach",
     rotate: -2,
     shape: "blob-c",
     width: 0.18,
@@ -39,7 +42,7 @@ const photos: ScatterPhoto[] = [
   },
   {
     src: boulder,
-    alt: "David climbing a tall sandstone slab boulder at Bahratal, reaching for a hold near the top.",
+    altKey: "boulder",
     rotate: 6,
     shape: "blob-a",
     width: 0.17,
@@ -48,7 +51,7 @@ const photos: ScatterPhoto[] = [
   },
   {
     src: bauhaus,
-    alt: "David climbing the spiral staircase at Bauhaus University Weimar, under a mural of blue, red, and yellow shapes.",
+    altKey: "bauhaus",
     rotate: -4,
     shape: "blob-b",
     width: 0.2,
@@ -58,65 +61,29 @@ const photos: ScatterPhoto[] = [
 ];
 
 export function About() {
+  const t = useT();
+  const photos = photoLayout.map(({ altKey, ...photo }) => ({ ...photo, alt: t.about.photoAlts[altKey] }));
+
   return (
     <GlassCard as="section" id="about" className="section about">
-      <h2>About Me</h2>
+      <h2>{t.about.heading}</h2>
 
       <div className="about__body">
         <div className="about__text">
-          <h3>Curiosity and creativity motivate me</h3>
-          <p>
-            My academic career began with me as a computer science student, but
-            I shifted this trajectory to{" "}
-            <a
-              href="https://computationalmedia.gatech.edu/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              computational media
-            </a>{" "}
-            after my first internship, because I craved to dive deeper into the
-            more creative and design-focused side of computing. This, paired
-            with my curiosity in other languages and cultures, brought me to{" "}
-            <a
-              href="https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Bauhaus University's Human-Computer Interaction (HCI) program
-            </a>
-            , where I continued my exploration in languages & cultures, creative
-            practices, and HCI methods & how they can be situated in those
-            contexts.
-          </p>
+          {t.about.blocks.map((block) => (
+            <Fragment key={block.heading}>
+              <h3>{block.heading}</h3>
+              <p>
+                <Rich text={block.text} />
+              </p>
+            </Fragment>
+          ))}
 
-          <h3>
-            I feel fulfilled when designing & researching for underrepresented
-            people & spaces
-          </h3>
-          <p>
-            Accessibility has also been a through line for the work I've been
-            interested in. From uncovering biases in products' design, to
-            working with underrepresented users to bring more visibility and
-            accessibility to the benefits that certain technology afford, I have
-            found that I am interested mostly in HCI and UX research that
-            empower those who are underserved by mainstream product design.
-          </p>
-
-          <h3>I can also be found...</h3>
+          <h3>{t.about.alsoFoundHeading}</h3>
           <ul>
-            <li>
-              🪨 at the bouldering gym practicing dynamic moves or on my
-              favorite wall, the slab wall
-            </li>
-            <li>
-              💃🏻 at the dance studio working on my handstands or cleaning my
-              tricks, aerial & floor
-            </li>
-            <li>
-              🛋️ at home reading, crocheting, studying a language, or
-              considering a new hobby to dabble in
-            </li>
+            {t.about.alsoFound.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
 
