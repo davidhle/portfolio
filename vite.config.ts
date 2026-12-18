@@ -8,7 +8,7 @@ import { remarkHeadings } from './plugins/remark-headings.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Served from the root of ledavid.me via Cloudflare Pages, so the
+  // Served from the root of ledavid.me via Cloudflare Workers, so the
   // default base ('/') is correct. Don't reintroduce a repo-name prefix.
   plugins: [
     // `*.mdx?frontmatter` → metadata only, for the Work cards
@@ -22,6 +22,10 @@ export default defineConfig({
     },
     react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
   ],
+  build: {
+    // Read by scripts/prerender.mjs (to preload each case study's chunk), then deleted
+    manifest: true,
+  },
   optimizeDeps: {
     // The dep scanner can't load `*.mdx?frontmatter` imports (it doesn't run
     // mdxFrontmatterOnly's load hook), so the scan fails and deps get found

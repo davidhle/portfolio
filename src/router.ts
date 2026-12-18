@@ -168,10 +168,17 @@ export function goHome() {
 const ANCHORS = 'main :is(section[id], header[id], h2[id], h3[id])';
 
 function readingPosition() {
+  // The anchor nearest the top of the viewport (above or just below it), so
+  // the text the reader is looking at moves as little as possible
   const anchors = [...document.querySelectorAll<HTMLElement>(ANCHORS)];
   let index = -1;
+  let best = Infinity;
   anchors.forEach((el, i) => {
-    if (el.getBoundingClientRect().top <= 1) index = i;
+    const distance = Math.abs(el.getBoundingClientRect().top);
+    if (distance < best && el.getBoundingClientRect().top < window.innerHeight / 2) {
+      best = distance;
+      index = i;
+    }
   });
   if (index < 0) return { index, offset: window.scrollY };
   return { index, offset: -anchors[index].getBoundingClientRect().top };
