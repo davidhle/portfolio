@@ -117,7 +117,8 @@
 
 .outline__link {
   display: block;
-  padding: 2px 0;
+  /* ≥24px tall per entry (WCAG 2.2 target size) */
+  padding: 4px 0;
   text-decoration: none;
   color: var(--color-ink-soft);
 }

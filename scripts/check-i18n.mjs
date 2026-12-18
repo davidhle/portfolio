@@ -7,6 +7,7 @@
 //      (the language switch keeps the reading position by heading)
 //   4. two versions of a case study have different frontmatter keys
 //      (including the at-a-glance `summary` fields)
+//   5. a case study title contains ß (the title font has no such glyph)
 // Runs before every build (see package.json).
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -84,6 +85,15 @@ function keysOf(frontmatter) {
       value && typeof value === 'object' && !Array.isArray(value) ? [key, ...Object.keys(value).map((k) => `${key}.${k}`)] : [key],
     )
     .sort();
+}
+
+// Case study titles are set in Patriot (the h1 face), which has no ß/ẞ:
+// it would fall back to another font mid-word. Write "ss" instead.
+for (const [, versions] of byId) {
+  for (const file of versions.values()) {
+    const { frontmatter } = await inspect(file);
+    if (/[ßẞ]/.test(frontmatter.title ?? '')) errors.push(`${file}: title contains ß, which the title font (Patriot) lacks; write "ss"`);
+  }
 }
 
 for (const [id, versions] of [...byId].sort()) {

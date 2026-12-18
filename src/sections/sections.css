@@ -89,6 +89,8 @@
 }
 
 .hero__byline {
+  /* Reading measure: about 45 characters a line at any width */
+  max-width: 46ch;
   margin: var(--space-2) 0 var(--space-4);
   font-size: 1.125rem;
   font-weight: 500;

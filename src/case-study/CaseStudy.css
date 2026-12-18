@@ -43,6 +43,9 @@
 }
 
 .case-study__back {
+  /* At least 24px tall to tap (WCAG 2.2 target size) */
+  display: inline-block;
+  padding-block: var(--space-1);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -164,7 +167,8 @@
 
 .case-study__body h3 {
   margin-top: var(--flow-block);
-  font-size: 1.0625rem;
+  /* One step above body text (17px), so h3 reads as a heading by size, not weight alone */
+  font-size: 1.1875rem;
 }
 
 /* Clear of the viewport top when jumped to from the outline */
@@ -225,6 +229,11 @@
   color: var(--color-red);
 }
 
+/* The dark theme's red is 4.1:1 on the glass; lifted to 5.3:1 */
+:root[data-theme='dark'] .case-study__body .glance__heading {
+  color: color-mix(in srgb, var(--color-red) 80%, white);
+}
+
 .glance__list {
   margin: 0;
   display: grid;
@@ -255,5 +264,13 @@
 
   .glance__item dd {
     margin: 0;
+  }
+}
+
+/* Phones: the card already has padding; a second full inset leaves ~190px of text */
+@media (max-width: 600px) {
+  .glance {
+    padding: var(--space-3);
+    margin-inline: calc(-1 * var(--space-2));
   }
 }

@@ -256,6 +256,7 @@
 }
 
 .response-carousel__pause {
+  min-height: 28px;
   flex: none;
   padding: 2px var(--space-3);
   border-radius: 999px;

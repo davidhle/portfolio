@@ -49,6 +49,34 @@ h1 {
   font-family: var(--font-title);
 }
 
+/* Long words never push past their box (German compounds, URLs) */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* German runs ~30% longer and has long compounds: let the browser
+   hyphenate them (needs the lang attribute, set per page/element).
+   Not in the title face, nav tabs or chips, where a break reads as a typo. */
+:lang(de) {
+  hyphens: auto;
+  /* Only words of 10+ letters, at least 4 on each side: compounds break,
+     short words ("Frau-en", "ge-testete") don't */
+  hyphenate-limit-chars: 10 4 4;
+}
+
+/* Headings: only really long compounds */
+:lang(de) :is(h2, h3) {
+  hyphenate-limit-chars: 14 6 5;
+}
+
+/* Never: the title face, nav tabs, chips, and CV lines (names, places,
+   official degree titles that German rules would split badly) */
+:lang(de) :is(h1, .side-nav__tab, .language-switch, .case-study__tags, .project-thumbnail__tags, .project-thumbnail__ribbon, .cv__entry) {
+  hyphens: manual;
+}
+
 /* Text rhythm (Apple-style): space only below, so a block's gap is set by
    what it follows; figures etc. bring their own larger margins, which
    collapse with these. Lists only when unclassed (prose), so nav/tag/flex lists are untouched. */
