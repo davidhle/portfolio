@@ -111,6 +111,11 @@ jumping. See "Navigation" below.
   2 still-placeholder image spots (the 16-page probe booklet, and the
   final probe-design photo). Original source:
   https://ledavid.framer.website/work/voice
+  Dec 2026: closing section "Summaery Exhibition" (David's stand at the
+  Bauhaus-Universität Summaery, `summaery-stand.jpg`, a resized,
+  EXIF-stripped copy of the camera photo, as a `ZoomableImage` in the
+  MediaSplit `media` slot so the portrait photo isn't cropped) and the
+  group's Summaery deck that David designed, as a `SlidesEmbed`.
 - Dabble — MDX written as `src/content/case-studies/dabble.mdx` (first
   drafted 2026-10-13 from the app's own Home/About copy, since expanded by
   David). Its card is live in the Work grid, with light/dark thumbnails
