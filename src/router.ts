@@ -6,8 +6,9 @@ import { DEFAULT_LANG, isLang, langPrefix, type Lang } from './i18n';
 
 // Two views only — the one-pager and a case study — so a few lines of
 // History API beat pulling in a router dependency. The language comes from
-// the URL: English at the root (/, /work/<id>), German under /de/ (/de/,
-// /de/work/<id>). Never redirected by browser language.
+// the URL: English at the root (/, /work/<id>), every other enabled
+// language under its prefix (/de/, /de/work/<id>, /es/…; see
+// src/i18n/locales.ts). Never redirected by browser language.
 //
 // SSR-safe: nothing here touches window/document at import time outside the
 // `isBrowser` guards, so the prerender (src/entry-server.tsx) can import it.
@@ -15,7 +16,7 @@ export type Route = { name: 'home'; lang: Lang } | { name: 'case-study'; id: str
 
 const isBrowser = typeof window !== 'undefined';
 
-/** The one-pager's path: '/' or '/de/' */
+/** The one-pager's path: '/', '/de/' or '/es/' */
 export function homePath(lang: Lang) {
   return `${langPrefix(lang)}/`;
 }

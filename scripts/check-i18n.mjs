@@ -8,6 +8,9 @@
 //   4. two versions of a case study have different frontmatter keys
 //      (including the at-a-glance `summary` fields)
 //   5. a case study title contains ß (the title font has no such glyph)
+// Every language in ALL_LANGS (src/i18n/locales.ts) is checked. Problems in
+// an enabled language (ENABLED_LOCALES) fail the check; in a disabled one
+// (e.g. Spanish before it goes live) they're printed as warnings only.
 // Runs before every build (see package.json).
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -16,33 +19,45 @@ import { parse } from 'yaml';
 
 const root = new URL('..', import.meta.url).pathname;
 const errors = [];
+const warnings = [];
 
-// 1. Dictionaries — loaded through Vite, so the TypeScript sources import as-is
-const { module: i18n } = await runnerImport(join(root, 'src/i18n/index.tsx'), { configFile: false });
-const { dictionaries, LANGS, DEFAULT_LANG } = i18n;
-const others = LANGS.filter((lang) => lang !== DEFAULT_LANG);
+// Loaded through Vite, so the TypeScript sources import as-is
+const load = async (file) => (await runnerImport(join(root, file), { configFile: false })).module;
+const { ALL_LANGS, ENABLED_LOCALES } = await load('src/i18n/locales.ts');
+const DEFAULT_LANG = 'en';
+const others = ALL_LANGS.filter((lang) => lang !== DEFAULT_LANG);
+const enabled = (lang) => ENABLED_LOCALES.includes(lang);
+
+/** A problem in `lang`'s files: an error if it's enabled, a warning if not */
+function report(lang, message) {
+  (enabled(lang) ? errors : warnings).push(enabled(lang) ? message : `${message} [${lang} disabled]`);
+}
+
+// 1. Dictionaries: each src/i18n/<lang>.ts exports a const named after its language
+const dictionaries = {};
+for (const lang of ALL_LANGS) dictionaries[lang] = (await load(`src/i18n/${lang}.ts`))[lang];
 
 function compareShape(base, other, lang, path = '') {
   if (Array.isArray(base)) {
-    if (!Array.isArray(other)) return errors.push(`${lang}.ts: ${path} should be a list`);
+    if (!Array.isArray(other)) return report(lang, `${lang}.ts: ${path} should be a list`);
     if (base.length !== other.length) {
-      errors.push(`${lang}.ts: ${path} has ${other.length} items, ${DEFAULT_LANG}.ts has ${base.length}`);
+      report(lang, `${lang}.ts: ${path} has ${other.length} items, ${DEFAULT_LANG}.ts has ${base.length}`);
     }
     base.slice(0, other.length).forEach((item, i) => compareShape(item, other[i], lang, `${path}[${i}]`));
     return;
   }
   if (base && typeof base === 'object') {
-    if (!other || typeof other !== 'object') return errors.push(`${lang}.ts: ${path} should be an object`);
+    if (!other || typeof other !== 'object') return report(lang, `${lang}.ts: ${path} should be an object`);
     for (const key of Object.keys(base)) {
-      if (!(key in other)) errors.push(`${lang}.ts: missing key ${path}${path ? '.' : ''}${key}`);
+      if (!(key in other)) report(lang, `${lang}.ts: missing key ${path}${path ? '.' : ''}${key}`);
       else compareShape(base[key], other[key], lang, `${path}${path ? '.' : ''}${key}`);
     }
     for (const key of Object.keys(other)) {
-      if (!(key in base)) errors.push(`${lang}.ts: extra key ${path}${path ? '.' : ''}${key} (not in ${DEFAULT_LANG}.ts)`);
+      if (!(key in base)) report(lang, `${lang}.ts: extra key ${path}${path ? '.' : ''}${key} (not in ${DEFAULT_LANG}.ts)`);
     }
     return;
   }
-  if (typeof base !== typeof other) errors.push(`${lang}.ts: ${path} should be a ${typeof base}`);
+  if (typeof base !== typeof other) report(lang, `${lang}.ts: ${path} should be a ${typeof base}`);
 }
 
 for (const lang of others) compareShape(dictionaries[DEFAULT_LANG], dictionaries[lang], lang);
@@ -54,8 +69,8 @@ const byId = new Map();
 for (const file of files) {
   const match = /^(.+?)(?:\.([a-z]{2}))?\.mdx$/.exec(file);
   const [, id, lang = DEFAULT_LANG] = match;
-  if (!LANGS.includes(lang)) {
-    errors.push(`${file}: unknown language "${lang}" (known: ${LANGS.join(', ')})`);
+  if (!ALL_LANGS.includes(lang)) {
+    errors.push(`${file}: unknown language "${lang}" (known: ${ALL_LANGS.join(', ')})`);
     continue;
   }
   if (!byId.has(id)) byId.set(id, new Map());
@@ -90,17 +105,17 @@ function keysOf(frontmatter) {
 // Case study titles are set in Patriot (the h1 face), which has no ß/ẞ:
 // it would fall back to another font mid-word. Write "ss" instead.
 for (const [, versions] of byId) {
-  for (const file of versions.values()) {
+  for (const [lang, file] of versions) {
     const { frontmatter } = await inspect(file);
-    if (/[ßẞ]/.test(frontmatter.title ?? '')) errors.push(`${file}: title contains ß, which the title font (Patriot) lacks; write "ss"`);
+    if (/[ßẞ]/.test(frontmatter.title ?? '')) report(lang, `${file}: title contains ß, which the title font (Patriot) lacks; write "ss"`);
   }
 }
 
 for (const [id, versions] of [...byId].sort()) {
-  for (const lang of LANGS) {
+  for (const lang of ALL_LANGS) {
     if (!versions.has(lang)) {
       const expected = lang === DEFAULT_LANG ? `${id}.mdx` : `${id}.${lang}.mdx`;
-      errors.push(`case study "${id}": missing ${expected}`);
+      report(lang, `case study "${id}": missing ${expected}`);
     }
   }
   const base = versions.get(DEFAULT_LANG);
@@ -110,15 +125,21 @@ for (const [id, versions] of [...byId].sort()) {
     if (lang === DEFAULT_LANG) continue;
     const other = await inspect(file);
     if (other.h2 !== reference.h2) {
-      errors.push(`case study "${id}": ${file} has ${other.h2} "##" headings, ${base} has ${reference.h2}`);
+      report(lang, `case study "${id}": ${file} has ${other.h2} "##" headings, ${base} has ${reference.h2}`);
     }
     const a = keysOf(reference.frontmatter);
     const b = keysOf(other.frontmatter);
     const missing = a.filter((k) => !b.includes(k));
     const extra = b.filter((k) => !a.includes(k));
-    if (missing.length) errors.push(`case study "${id}": ${file} frontmatter lacks ${missing.join(', ')}`);
-    if (extra.length) errors.push(`case study "${id}": ${file} frontmatter has extra ${extra.join(', ')}`);
+    if (missing.length) report(lang, `case study "${id}": ${file} frontmatter lacks ${missing.join(', ')}`);
+    if (extra.length) report(lang, `case study "${id}": ${file} frontmatter has extra ${extra.join(', ')}`);
   }
+}
+
+const disabled = ALL_LANGS.filter((lang) => !enabled(lang));
+if (warnings.length) {
+  console.warn(`check:i18n — ${warnings.length} warning${warnings.length > 1 ? 's' : ''} in disabled languages (not failing):`);
+  for (const warning of warnings) console.warn(`  ! ${warning}`);
 }
 
 if (errors.length) {
@@ -126,4 +147,5 @@ if (errors.length) {
   for (const error of errors) console.error(`  ✗ ${error}`);
   process.exit(1);
 }
-console.log(`check:i18n — OK (${LANGS.join(', ')}; ${byId.size} case studies)`);
+const note = disabled.length ? `; checked but disabled: ${disabled.join(', ')}${warnings.length ? '' : ', no issues'}` : '';
+console.log(`check:i18n — OK (${ENABLED_LOCALES.join(', ')}; ${byId.size} case studies${note})`);

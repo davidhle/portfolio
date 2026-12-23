@@ -1,10 +1,19 @@
-/** Site languages. English is the default and lives at the root; every other language under /<lang>/. */
-export const LANGS = ['en', 'de'] as const;
-export type Lang = (typeof LANGS)[number];
+import { ALL_LANGS, ENABLED_LOCALES, type Lang } from './locales';
+
+export type { Lang } from './locales';
+export { ALL_LANGS } from './locales';
+
+/**
+ * The site's live languages (ENABLED_LOCALES in ./locales.ts, in
+ * ALL_LANGS order). English is the default and lives at the root; every
+ * other language under /<lang>/. Routes, the language switch, hreflang,
+ * the sitemap and the prerender all iterate over this.
+ */
+export const LANGS: readonly Lang[] = ALL_LANGS.filter((lang) => ENABLED_LOCALES.includes(lang));
 export const DEFAULT_LANG: Lang = 'en';
 
 /** Native names, used by the language switch (same in every language) */
-export const LANG_NAMES: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
+export const LANG_NAMES: Record<Lang, string> = { en: 'English', de: 'Deutsch', es: 'Español' };
 
 /**
  * The shape of a dictionary, with every string literal widened to `string`:

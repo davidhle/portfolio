@@ -1,12 +1,18 @@
 import { createContext, Fragment, useContext, type ReactNode } from 'react';
 import { de } from './de';
 import { en, type Dictionary } from './en';
+import { es } from './es';
 import { DEFAULT_LANG, LANGS, type Lang } from './types';
 
-export { DEFAULT_LANG, LANG_NAMES, LANGS, type Lang } from './types';
+export { ALL_LANGS, DEFAULT_LANG, LANG_NAMES, LANGS, type Lang } from './types';
 export type { Dictionary } from './en';
 
-export const dictionaries: Record<Lang, Dictionary> = { en, de };
+/**
+ * Dictionaries of the enabled languages. __ES_ENABLED__ is a build-time
+ * constant (vite.config.ts, from ENABLED_LOCALES), so a disabled Spanish
+ * dictionary isn't bundled at all. Only ever indexed with an enabled Lang.
+ */
+export const dictionaries = { en, de, ...(__ES_ENABLED__ ? { es } : {}) } as Record<Lang, Dictionary>;
 
 // The language comes from the URL (see src/router.ts); App provides it here
 // for everything below. A plain context: two languages and a few hundred
@@ -27,7 +33,7 @@ export function isLang(value: string | undefined): value is Lang {
   return (LANGS as readonly string[]).includes(value ?? '');
 }
 
-/** URL prefix for a language: '' for English (the root), '/de' for German */
+/** URL prefix for a language: '' for English (the root), '/de' for German, '/es' for Spanish */
 export function langPrefix(lang: Lang) {
   return lang === DEFAULT_LANG ? '' : `/${lang}`;
 }

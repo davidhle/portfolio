@@ -862,6 +862,11 @@ only).
 
 ### How to add a language (e.g. `es`)
 
+*(Dec 2026: step 1 is now `ALL_LANGS` + `ENABLED_LOCALES` in
+`src/i18n/locales.ts`, and step 2 also needs a build-time switch like
+`__ES_ENABLED__`; see "Spanish (es): locale flag" below. The rest
+still applies.)*
+
 1. Add it to `LANGS` (and `LANG_NAMES`) in `src/i18n/types.ts`.
 2. Create `src/i18n/es.ts` typed as `Dictionary` (copy `de.ts`, translate)
    and register it in `dictionaries` in `src/i18n/index.tsx`. Set
@@ -870,6 +875,49 @@ only).
 4. Routing, the switch, hreflang, sitemap, prerender and `check:i18n`
    all iterate over `LANGS`, so nothing else changes. Check the layout
    with the longer strings (nav tabs, ribbon, pager).
+
+### Spanish (es): locale flag
+
+Added December 2026 as a first iteration, for review before it goes
+live. All the Spanish content is in the repo (`src/i18n/es.ts`,
+`<id>.es.mdx` for every case study), but it's **off by default**.
+
+- **One switch:** `src/i18n/locales.ts`. `ALL_LANGS` lists every
+  language with content (`en`, `de`, `es`); `ENABLED_LOCALES` lists the
+  live ones (default `['en', 'de']`). `LANGS` in `src/i18n/types.ts` is
+  derived from it, and routing, the language switch, hreflang, the
+  sitemap, the prerender and `LanguageHint` all iterate over `LANGS`.
+- **To enable Spanish:** add `'es'` to `ENABLED_LOCALES`, then
+  `npm run build` (and `npm run dev` restarts on its own, since
+  `vite.config.ts` imports the file). Nothing else changes.
+- **Disabled means not built:** `vite.config.ts` turns
+  `ENABLED_LOCALES.includes('es')` into the build-time constant
+  `__ES_ENABLED__` (typed in `src/globals.d.ts`). While it's false, the
+  Spanish dictionary and the `*.es.mdx` chunks are dropped as dead code
+  (`src/i18n/index.tsx`, `src/content/case-studies/index.ts`), so no
+  unreviewed Spanish ships in the JS. There are no `/es/` pages, no ES
+  option in the switch, no `hreflang="es"` and no sitemap entries, and
+  `/es/…` URLs fall back to the English page.
+- **`check:i18n`** checks every language in `ALL_LANGS` (dictionary
+  keys and list lengths, case study counterparts, `##` heading counts,
+  frontmatter keys). Problems in an enabled language fail the build; in
+  a disabled one they're printed as warnings only.
+- **SEO:** `/es/` and `/es/work/<id>` with `<html lang="es">`, hreflang
+  alternates `en`, `de`, `es` and `x-default` (English), `og:locale`
+  `es_ES` and `og:locale:alternate` for the others, JSON-LD and meta
+  description from `es.ts`.
+- **Dates:** `LAST_UPDATED` is formatted with `Intl.DateTimeFormat('es')`
+  ("23 de diciembre de 2026"). Periods in the CV and case study
+  frontmatter are strings, as in the other languages: "sep. 2022 – abr.
+  2025", "desde sep. 2026" (Intl's own short form would be "sept 2022").
+- **Hyphenation:** `:lang(es)` gets `hyphens: auto` like German
+  (`hyphenate-limit-chars: 9 4 3`), with the same never-hyphenate list
+  (title face, nav tabs, chips, ribbon, CV lines, Work note), which now
+  also covers the elements inside them.
+- **Fonts:** Patriot (every weight), Unbounded and Sora all have
+  ñ Ñ ¿ ¡ á é í ó ú ü, their capitals and « », checked Dec 2026.
+- **LanguageHint** now suggests whichever enabled language the browser
+  prefers (German or Spanish), in that language.
 
 ## Working conventions
 

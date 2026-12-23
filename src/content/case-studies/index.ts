@@ -3,7 +3,8 @@ import type { CaseStudyMeta, CaseStudyModule } from './types';
 
 // One .mdx per case study and language, named after its project id (see
 // src/data/projects.ts): `<id>.mdx` is English, `<id>.<lang>.mdx` another
-// language (e.g. `hey-siri.de.mdx`). Images are shared: assets/<id>/.
+// language (e.g. `hey-siri.de.mdx`, `hey-siri.es.mdx`). Images are shared:
+// assets/<id>/.
 // Loaded lazily so each case study is its own chunk.
 
 /** './hey-siri.de.mdx' → { id: 'hey-siri', lang: 'de' } */
@@ -15,8 +16,15 @@ function parseFile(path: string) {
 
 const key = (id: string, lang: string) => `${lang}:${id}`;
 
+// Spanish only when enabled (src/i18n/locales.ts): __ES_ENABLED__ is a
+// build-time constant, so the unused glob below and its chunks are dropped.
+// import.meta.glob takes literal patterns only, hence the two spellings.
+const modules = __ES_ENABLED__
+  ? import.meta.glob<CaseStudyModule>('./*.mdx')
+  : import.meta.glob<CaseStudyModule>(['./*.mdx', '!./*.es.mdx']);
+
 const loaders = new Map(
-  Object.entries(import.meta.glob<CaseStudyModule>('./*.mdx')).map(([path, load]) => {
+  Object.entries(modules).map(([path, load]) => {
     const { id, lang } = parseFile(path);
     return [key(id, lang), load];
   }),
@@ -25,10 +33,12 @@ const loaded = new Map<string, CaseStudyModule>();
 
 // Frontmatter only, bundled up front for the Work cards (tags etc.); the
 // content itself stays in the lazy chunks above.
+const frontmatterModules = __ES_ENABLED__
+  ? import.meta.glob<CaseStudyMeta>('./*.mdx', { query: '?frontmatter', import: 'default', eager: true })
+  : import.meta.glob<CaseStudyMeta>(['./*.mdx', '!./*.es.mdx'], { query: '?frontmatter', import: 'default', eager: true });
+
 const frontmatters = new Map(
-  Object.entries(
-    import.meta.glob<CaseStudyMeta>('./*.mdx', { query: '?frontmatter', import: 'default', eager: true }),
-  ).map(([path, meta]) => {
+  Object.entries(frontmatterModules).map(([path, meta]) => {
     const { id, lang } = parseFile(path);
     return [key(id, lang), meta];
   }),

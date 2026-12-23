@@ -3,7 +3,7 @@ import { LANG_NAMES, LANGS, useLang, useT } from '../i18n';
 import { handleLinkClick, routePath, switchLanguage, translateRoute, useRoute } from '../router';
 import './LanguageSwitch.css';
 
-// EN | DE segmented control, beside the theme toggle. Each option is a real
+// EN | DE | ES segmented control (enabled languages only, src/i18n/locales.ts), beside the theme toggle. Each option is a real
 // link to the same page in that language (crawlable, works without JS,
 // opens in a new tab on a modified click); a plain click switches in place
 // and keeps the reading position.

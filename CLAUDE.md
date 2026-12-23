@@ -57,6 +57,12 @@ glance" block from frontmatter `summary`. See `docs/SPEC.md` → "Languages
 (EN/DE) and prerendering", and `docs/design-suggestions.md` for open
 design items.
 
+**Spanish (same branch, Dec 2026, first iteration, off by default).**
+All Spanish copy exists (`src/i18n/es.ts`, `<id>.es.mdx`), but `es` is
+only built once it's added to `ENABLED_LOCALES` in
+`src/i18n/locales.ts`. See `docs/SPEC.md` → "Spanish (es): locale flag"
+and "Spanish style guide".
+
 Milestone 2 (real About copy, static stickers, confirmed palette hex
 values) is intentionally deferred since it doesn't block Milestone 3 — see
 `docs/SPEC.md` → Roadmap for the full breakdown.

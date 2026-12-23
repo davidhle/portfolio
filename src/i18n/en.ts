@@ -198,7 +198,7 @@ export const en = {
     updatedThemes: 'Updated themes',
   },
 
-  /** Shown (in German, from de.ts) on English pages to visitors whose browser prefers German */
+  /** Shown on English pages, in the visitor's preferred site language (from de.ts, es.ts…), when their browser prefers it */
   languageHint: {
     text: 'This page is also available in English.',
     link: 'Switch to English',

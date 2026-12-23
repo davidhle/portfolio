@@ -58,6 +58,7 @@ h3 {
 
 /* German runs ~30% longer and has long compounds: let the browser
    hyphenate them (needs the lang attribute, set per page/element).
+   Spanish gets the same below.
    Not in the title face, nav tabs or chips, where a break reads as a typo. */
 :lang(de) {
   hyphens: auto;
@@ -66,20 +67,28 @@ h3 {
   hyphenate-limit-chars: 10 4 4;
 }
 
+/* Spanish runs ~15–25% longer than English, in longer words
+   ("investigación", "participativo"): same treatment, a little earlier */
+:lang(es) {
+  hyphens: auto;
+  hyphenate-limit-chars: 9 4 3;
+}
+
 /* Headings: only really long compounds */
-:lang(de) :is(h2, h3) {
+:is(:lang(de), :lang(es)) :is(h2, h3) {
   hyphenate-limit-chars: 14 6 5;
 }
 
-/* Never: the title face, nav tabs, chips, and CV lines (names, places,
-   official degree titles that German rules would split badly) */
-:lang(de) :is(h1, .side-nav__tab, .language-switch, .case-study__tags, .project-thumbnail__tags, .project-thumbnail__ribbon, .cv__entry) {
-  hyphens: manual;
-}
-
-/* Short notes that wrap fine on whole words (and their inner spans, which
-   :lang(de) above would otherwise match directly) */
-:lang(de) :is(.work__note, .work__note *) {
+/* Never: the title face, nav tabs, chips, CV lines (names, places,
+   official degree titles that German or Spanish rules would split badly)
+   and short notes that wrap fine on whole words. The `*` half matters:
+   :lang() matches every element inside too, so without it the inner
+   spans and links would turn hyphenation back on. */
+:is(:lang(de), :lang(es))
+  :is(h1, .side-nav__tab, .language-switch, .case-study__tags, .project-thumbnail__tags, .project-thumbnail__ribbon, .cv__entry, .work__note),
+:is(:lang(de), :lang(es))
+  :is(h1, .side-nav__tab, .language-switch, .case-study__tags, .project-thumbnail__tags, .project-thumbnail__ribbon, .cv__entry, .work__note)
+  * {
   hyphens: manual;
 }
 
