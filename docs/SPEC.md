@@ -919,6 +919,48 @@ live. All the Spanish content is in the repo (`src/i18n/es.ts`,
 - **LanguageHint** now suggests whichever enabled language the browser
   prefers (German or Spanish), in that language.
 
+### Spanish style guide
+
+- **Neutral international Spanish**, in David's voice, not a word-for-
+  word translation. No regionalisms, slang or voseo. Where Spain and
+  Latin America use different words, pick one both understand or
+  rephrase: *smartphone* (not móvil/celular), *equipo portátil*,
+  *gimnasio de escalada* (not rocódromo), *pasatiempo*, *automóvil*,
+  *binoculares*, *pizarra blanca*, *adhesivos*, *pausa del mediodía*.
+- **First person singular** throughout ("Diseñé…", "Trabajo junto a
+  comunidades…"). No vosotros/ustedes: write in the first person or
+  impersonally; address the reader with the tú imperative ("Haz clic",
+  "Prueba la aplicación").
+- **Gender-neutral wording**, never @, x or e endings: *personas
+  participantes*, *estudiantes*, *equipo*, *quienes se dedican a la
+  danza*, *una persona experta*, *una persona del equipo*. Don't infer
+  anyone's gender from their name, David included: no adjectives or
+  nouns that would gender David (*realizado*, *usuario*, *bailarín*);
+  rephrase instead ("Bailo", "cuando la uso"). Feminine forms only where
+  the English says so (the female participants of Hey Siri and
+  ChoreoMapper: *las participantes*, *bailarinas*).
+- **Terms:** keep field and method names in English where that's how
+  they're used: Design Thinking, Augmented Reality, Gamification,
+  Personal Informatics, Design Futures, UX, HCI, input visualization.
+  Translate descriptive ones: Diseño especulativo, Diseño participativo,
+  Investigación en diseño, Métodos de diseño, HCI feminista,
+  Visualización de datos, Desarrollo web, Prototipado. Cultural probes
+  are *sondas culturales* (the English term in italics once). Case
+  studies are *casos de estudio*.
+- **Quotes** «…» (RAE), with “…” inside them if needed. Dates "sep.
+  2022 – abr. 2025", "desde sep. 2026", "23 de diciembre de 2026".
+  `EE. UU.` with a non-breaking space.
+- **Untranslated:** proper nouns, institutions, degree titles and course
+  names, project names, participant quotes, and English or German
+  embeds (Figma, Miro, Notion, the German ARobot slides), marked with
+  `lang="en"`/`lang="de"` or a caption note such as "(en inglés)",
+  "(diapositivas en alemán)".
+- **Same wording rules as English:** "aplicación web", never
+  "full-stack" or "vibe coded"; AI-assisted development in plain words
+  ("dirigiendo a Claude Code, revisando y depurando lo que generaba").
+- **TODO(David) comments** stay aligned with the English file, in
+  Spanish.
+
 ## Working conventions
 
 - Build each milestone on its own branch (e.g., `milestone-1-one-page-shell`),
