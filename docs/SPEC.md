@@ -960,6 +960,12 @@ live. All the Spanish content is in the repo (`src/i18n/es.ts`,
   ("dirigiendo a Claude Code, revisando y depurando lo que generaba").
 - **TODO(David) comments** stay aligned with the English file, in
   Spanish.
+- **Role line** (Dec 2026, David's call): in Spanish it's translated,
+  unlike English and German: „Investigador y diseñador de experiencia
+  de usuario“ (hero, `<title>`, JSON-LD `jobTitle`, meta description).
+  Spanish readers here are often outside tech, so the spelled-out
+  Spanish title is clearer than the English one; masculine because
+  David identifies as male.
 
 ## Working conventions
 

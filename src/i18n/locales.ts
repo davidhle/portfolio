@@ -18,4 +18,4 @@ export const ALL_LANGS = ['en', 'de', 'es'] as const;
 
 export type Lang = (typeof ALL_LANGS)[number];
 
-export const ENABLED_LOCALES: readonly Lang[] = ['en', 'de'];
+export const ENABLED_LOCALES: readonly Lang[] = ['en', 'de', 'es'];

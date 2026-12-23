@@ -12,11 +12,11 @@ import type { Dictionary } from './en';
 // Solo se publica si 'es' está en ENABLED_LOCALES (src/i18n/locales.ts).
 export const es: Dictionary = {
   meta: {
-    homeTitle: 'David Lê — User Experience Researcher & Designer',
+    homeTitle: 'David Lê — Investigador y diseñador de experiencia de usuario',
     homeDescription:
-      'David Lê, User Experience Researcher & Designer, trabaja junto a comunidades para entender sus historias y necesidades, y diseña con ellas, desde prototipos probados hasta narrativas visuales claras. Casos de estudio: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot.',
+      'David Lê, investigador y diseñador de experiencia de usuario, trabaja junto a comunidades para entender sus historias y necesidades, y diseña con ellas, desde prototipos probados hasta narrativas visuales claras. Casos de estudio: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot.',
     ogLocale: 'es_ES',
-    jobTitle: 'User Experience Researcher & Designer',
+    jobTitle: 'Investigador y diseñador de experiencia de usuario',
   },
 
   nav: {
@@ -33,9 +33,10 @@ export const es: Dictionary = {
   },
 
   hero: {
-    greeting: 'Hola 👋🏼 me llamo',
+    greeting: 'Hola 👋🏼 yo soy',
     alsoKnownAs: 'también',
-    role: 'User Experience Researcher & Designer',
+    /** In Spanish, unlike en/de: written out for readers outside tech; masculine per David */
+    role: 'Investigador y diseñador de experiencia de usuario',
     intro:
       'Trabajo junto a comunidades para entender sus historias y necesidades, y diseño con ellas, desde prototipos probados hasta narrativas visuales claras.',
     portraitAlt:
