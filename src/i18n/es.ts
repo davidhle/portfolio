@@ -47,7 +47,7 @@ export const es: Dictionary = {
     blocks: [
       {
         heading: 'Me mueven la curiosidad y la creatividad',
-        text: 'Empecé estudiando ciencias de la computación y, después de mis primeras prácticas profesionales, me cambié a [Computational Media](https://computationalmedia.gatech.edu/): quería dedicarme al lado creativo y más cercano al diseño de la computación. Eso, junto con mi curiosidad por otras lenguas y culturas, me llevó al [máster en Human-Computer Interaction de la Bauhaus-Universität Weimar](https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/). Allí seguí explorando lenguas y culturas, prácticas creativas y cómo situar los métodos de HCI en esos contextos.',
+        text: 'Empecé estudiando informática y, después de mis primeras prácticas profesionales, me cambié a [Computational Media](https://computationalmedia.gatech.edu/): quería dedicarme al lado creativo y más cercano al diseño de la informática. Eso, junto con mi curiosidad por otras lenguas y culturas, me llevó al [máster en Human-Computer Interaction de la Bauhaus-Universität Weimar](https://www.uni-weimar.de/de/medien/studium/human-computer-interaction-msc/the-programme/). Allí seguí explorando lenguas y culturas, prácticas creativas y cómo situar los métodos de HCI en esos contextos.',
       },
       {
         heading: 'Lo que más me llena: diseñar e investigar para personas y espacios subrepresentados',
