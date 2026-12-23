@@ -141,9 +141,12 @@
   aspect-ratio: 16 / 9;
 }
 
-/* Aspect ratio comes from MiroEmbed's width/height; keep phones usable */
+/* Aspect ratio comes from MiroEmbed's width/height; keep phones usable.
+   max-width: with an aspect ratio, the min-height also sets a minimum
+   width (360px × 768/496 ≈ 557px), which made phones scroll sideways. */
 .embed--miro {
   min-height: 360px;
+  max-width: 100%;
 }
 
 /* ThemeComparison: a taped-on sticky note */
