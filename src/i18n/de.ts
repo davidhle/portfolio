@@ -8,11 +8,11 @@ import type { Dictionary } from './en';
 // Eigennamen, Kurs- und Abschlussbezeichnungen bleiben im Original.
 export const de: Dictionary = {
   meta: {
-    homeTitle: 'David Lê – UX Researcher',
+    homeTitle: 'David Lê – User Experience Researcher & Designer',
     homeDescription:
-      'David Lê, UX Researcher: qualitative und partizipative Forschung, übersetzt in getestete Prototypen mit Figma und React. Fallstudien: ChoreoMapper, Hey Siri, Seestadt ARobot, Dabble.',
+      'David Lê, User Experience Researcher & Designer, arbeitet mit Communities daran, ihre Geschichten und Bedürfnisse zu verstehen, und gestaltet mit ihnen – von getesteten Prototypen bis zu klarem visuellem Storytelling. Fallstudien: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot.',
     ogLocale: 'de_DE',
-    jobTitle: 'UX Researcher',
+    jobTitle: 'User Experience Researcher & Designer',
   },
 
   nav: {
@@ -31,7 +31,8 @@ export const de: Dictionary = {
   hero: {
     greeting: 'Hallo 👋🏼 ich bin',
     alsoKnownAs: 'auch',
-    headline: 'UX Researcher. Qualitative und partizipative Forschung, übersetzt in getestete Prototypen mit Figma und React.',
+    role: 'User Experience Researcher & Designer',
+    intro: 'Ich arbeite mit Communities daran, ihre Geschichten und Bedürfnisse zu verstehen, und gestalte mit ihnen – von getesteten Prototypen bis zu klarem visuellem Storytelling.',
     portraitAlt:
       'David lächelt und hebt den Daumen neben der projizierten Titelfolie von ChoreoMapper, bei der Verteidigung seiner Masterarbeit',
   },
@@ -69,6 +70,8 @@ export const de: Dictionary = {
     tagsLabel: 'Methoden',
     comingSoon: 'Demnächst',
     underConstruction: 'In Arbeit',
+    statusNote: 'Projekte mit dem Hinweis „{label}“ werden noch fertiggestellt, Texte und Inhalte können sich daher ändern.',
+    lastUpdated: 'Zuletzt aktualisiert:',
   },
 
   projects: {
@@ -173,6 +176,8 @@ export const de: Dictionary = {
     play: 'Abspielen',
     openInNewTab: 'In neuem Tab öffnen ↗',
     openInNewTabLabel: '{label}: in neuem Tab öffnen',
+    viewPresentation: 'Präsentation ansehen ↗',
+    viewPresentationLabel: '{label}: Präsentation in neuem Tab ansehen',
     zoomHint: 'Zum Erkunden klicken',
     zoomOpen: 'Zoombare Ansicht öffnen: {label}',
     zoomableImage: 'Zoombares Bild',

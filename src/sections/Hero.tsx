@@ -11,7 +11,10 @@ export function Hero() {
         <h1 className="hero__name">
           <TypewriterName />
         </h1>
-        {t.hero.headline && <p className="hero__byline">{t.hero.headline}</p>}
+        <div className="hero__byline text-panel">
+          <p className="hero__role">{t.hero.role}</p>
+          <p className="hero__intro">{t.hero.intro}</p>
+        </div>
       </div>
 
       {/* Frame = the blob filled with --hero-blob-border (blue light, yellow dark); the portrait is the same

@@ -39,7 +39,24 @@ texture rather than noise, without hiding the content.
 - **Hero/intro** — "Hi, my name is" greeting, the name as a looping
   typewriter animation between "David Lê" and "Đạt Lê" (see "Hero name
   animation" below), and a byline ("M.Sc. HCI Graduate based in Berlin,
-  Germany" — placeholder, may change). No project cards in the hero itself
+  Germany" — placeholder, may change). *(Dec 2026: the byline is now two
+  paragraphs under the `h1` name: a role line, "User Experience
+  Researcher & Designer" — spelled out on purpose, since "UX" isn't
+  widely known outside tech, and the same in German — and a sentence
+  below it, "I work with communities to understand their stories and
+  needs, then design with them, from tested prototypes to clear visual
+  storytelling." (DE: „Ich arbeite mit Communities daran, ihre
+  Geschichten und Bedürfnisse zu verstehen, und gestalte mit ihnen – von
+  getesteten Prototypen bis zu klarem visuellem Storytelling.“; "with",
+  not "for", on purpose: participatory design),
+  from `hero.role` / `hero.intro` in the dictionaries. Hierarchy: name
+  (Patriot) > role line (Sora 600, 1.25rem, full ink) > sentence (Sora
+  400, 1.0625rem, `--color-ink-soft`, max 50ch). Both use `text-wrap:
+  balance`. Both sit on one `.text-panel` (`src/styles/global.css`), a
+  small glass panel that keeps the dot grid out of the letters. The same role is the home `<title>`, `jobTitle` in the
+  JSON-LD Person and the start of the meta/OG/Twitter description. Sora
+  is loaded as a variable font (100–800), so no extra weights are
+  needed.)* No project cards in the hero itself
   (superseded — see "Open design decisions"); the hero's job is the intro,
   Work is where all projects live. A real portrait (`david-landing.jpg`,
   added to the repo under `/content/` 2026-10-13 — no longer a placeholder)
@@ -193,7 +210,22 @@ view and goes away when the reader returns to the one-pager.
 
 ### Work section layout
 
-*(Dec 2026: order is now ChoreoMapper, Hey Siri, Seestadt ARobot, Dabble;
+*(Dec 2026: a short note sits under the "Selected Work" heading,
+`work.statusNote` + `work.lastUpdated` in the dictionaries: what the
+"Under construction" / „In Arbeit“ ribbon means, and when the work was
+last updated. The label in it is filled from `work.underConstruction`, so
+it always matches the ribbon. The date is one constant, `LAST_UPDATED`
+in `src/data/lastUpdated.ts`, formatted per language with
+`Intl.DateTimeFormat` ("23 December 2026" / "23.12.2026") inside a
+`<time datetime>`. **Bump `LAST_UPDATED` whenever case study content
+changes.** Sora 400, 0.875rem, `--color-ink-soft`, max 60ch, with a
+small caution-stripe swatch as a key to the ribbon. It sits on a
+`.text-panel`, like the hero's role line and sentence. The card ribbon was
+moved further in from the corner (same band, 250px long) so the full
+"Under construction" label fits instead of being clipped at the edges.)*
+
+*(Dec 2026: order is now chronological, most recent first, regardless of
+under-construction status: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot;
 titles and dates follow David's CVs. See "Languages (EN/DE) and
 prerendering".)*
 
@@ -554,6 +586,16 @@ The `--space-1…6` steps (4/8/16/24/40/64) stay for component internals
   it on a new site, check that the site doesn't send `X-Frame-Options` or
   a CSP `frame-ancestors` that blocks embedding; if it does, use
   screenshots instead of shipping a broken embed),
+  `<SlidesEmbed src title label href? />` (new 2026-12-23, first used for
+  ARobot's final presentation — a slide deck, e.g. a Google Slides
+  `…/embed?…` URL, in a 16:9 frame styled like the other embeds. `title`
+  is the iframe's accessible title (say what the deck is and its language
+  if it isn't the page's), `label` the caption. A "View presentation ↗"
+  link (new tab, `rel="noopener noreferrer"`) always follows the caption,
+  pointing at `href` (e.g. the deck's view/share link), or `src` if no
+  `href` is given. The deck must be shared as "Anyone with the link can
+  view" or published to the web; check with `curl -sI` that the embed URL
+  returns 200 rather than redirecting to a Google sign-in),
   `<ThemeComparison previous updated />`
   (a before/after theme-list card, first used for ChoreoMapper's interview
   section — reusable wherever a similar comparison comes up), and
@@ -572,7 +614,7 @@ The `--space-1…6` steps (4/8/16/24/40/64) stay for component internals
   pagination indicator below, matching the reference Framer carousel
   used for the Hey Siri cultural-probe booklet's 16 pages — not
   auto-scrolling, reader-driven instead), `<MediaSplit side image alt
-  placeholderLabel>` (new — wraps a block of prose as its children and
+  placeholderLabel media?>` (new — wraps a block of prose as its children and
   lays it out in two columns against an image: text on one side, image on
   the other (`side="left" | "right"` picks which), collapsing to a single
   stacked column on narrow viewports. Pass `image` for a real asset path,
@@ -583,7 +625,12 @@ The `--space-1…6` steps (4/8/16/24/40/64) stay for component internals
   layout the text sets the row height — the image fills that height with
   `object-fit: cover` (never below 200px) rather than a tall photo
   stretching the row past a short text block; stacked, the image keeps its
-  natural proportions. In ChoreoMapper it's used twice:
+  natural proportions. Media slot (2026-12-23): `media={<SlidesEmbed … />}`
+  (or any other embed/block) takes the image's place and wins over
+  `image`/`placeholderLabel`. Unlike an image it keeps its own aspect
+  ratio and stays top-aligned instead of filling the text's height
+  (`media-split--slot`); stacked, text still comes first. First used in
+  ARobot's "Visual Identity & Final Presentation". In ChoreoMapper it's used twice:
   pairing a real photo (with caption, "Me competing at a shuffle dance
   tournament") against the section's opening research-question blockquote
   in "Project Context & Personal Motivation" (`side="right"`) — moved

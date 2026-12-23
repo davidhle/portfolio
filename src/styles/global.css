@@ -77,6 +77,12 @@ h3 {
   hyphens: manual;
 }
 
+/* Short notes that wrap fine on whole words (and their inner spans, which
+   :lang(de) above would otherwise match directly) */
+:lang(de) :is(.work__note, .work__note *) {
+  hyphens: manual;
+}
+
 /* Text rhythm (Apple-style): space only below, so a block's gap is set by
    what it follows; figures etc. bring their own larger margins, which
    collapse with these. Lists only when unclassed (prose), so nav/tag/flex lists are untouched. */
@@ -113,4 +119,32 @@ button {
 ::view-transition-group(*) {
   animation-duration: 0.45s;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Text panel: a small, quiet glass panel behind short text that sits
+   straight on the dot grid (hero byline, Work note), so the dots don't
+   run through the letters. Lighter than GlassCard: tighter padding, a
+   soft shadow, and only as wide as its text. */
+.text-panel {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: 0 4px 16px rgba(29, 28, 26, 0.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .text-panel {
+    background: var(--glass-bg-solid);
+  }
+}
+
+@media (max-width: 600px) {
+  .text-panel {
+    padding: var(--space-3);
+  }
 }

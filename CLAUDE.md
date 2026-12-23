@@ -48,10 +48,11 @@ the Workers Builds preview before merging to `main`).** The site is
 bilingual (English at `/`, German under `/de/`, EN | DE switch beside the
 theme toggle), every route is prerendered to static HTML at build time
 and hydrated, and each page has its own SEO head, hreflang alternates,
-sitemap entry and JSON-LD. Copy follows David's updated CVs (headline
-"UX Researcher. Qualitative and participatory research, turned into
-tested prototypes in Figma and React.", Work order ChoreoMapper, Hey
-Siri, Seestadt ARobot, Dabble). Every case study opens with an "At a
+sitemap entry and JSON-LD. Copy follows David's updated CVs (hero role
+line "User Experience Researcher & Designer" plus the sentence "I work
+with communities to understand their stories and needs, then design with
+them, from tested prototypes to clear visual storytelling.", Work order chronological, newest
+first: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot). Every case study opens with an "At a
 glance" block from frontmatter `summary`. See `docs/SPEC.md` → "Languages
 (EN/DE) and prerendering", and `docs/design-suggestions.md` for open
 design items.

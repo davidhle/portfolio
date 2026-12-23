@@ -83,9 +83,12 @@
 
 .project-thumbnail__ribbon {
   position: absolute;
-  top: 30px;
-  right: -52px;
-  width: 200px;
+  /* Centred 68px in from the corner on both axes (68 − 33/2, 68 − 250/2):
+     the visible stretch of the band, 2·68·√2 ≈ 192px, fits "Under
+     construction" (~160px), and 250px still runs past both card edges. */
+  top: 51.5px;
+  right: -57px;
+  width: 250px;
   transform: rotate(45deg);
   padding: 9px 0;
   text-align: center;

@@ -18,15 +18,15 @@ export interface Project {
   cover?: { light: string; dark: string };
 }
 
-// Work grid order, also the case studies' prev/next order
+// Work grid order (most recent first, regardless of status), also the case studies' prev/next order
 export const projects: Project[] = [
-  { id: 'choreomapper' },
-  { id: 'hey-siri', titleLang: 'en' },
-  { id: 'arobot' },
   {
     id: 'dabble',
     // Inverted on purpose: Dabble's own default (dark) stands out against the
     // light portfolio, and vice versa.
     cover: { light: 'dabble-thumbnail-dark.png', dark: 'dabble-thumbnail-light.png' },
   },
+  { id: 'choreomapper' },
+  { id: 'hey-siri', titleLang: 'en' },
+  { id: 'arobot' },
 ];

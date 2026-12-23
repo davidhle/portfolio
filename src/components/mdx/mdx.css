@@ -136,6 +136,11 @@
   color: var(--color-blue);
 }
 
+/* SlidesEmbed: a deck's 16:9 slide */
+.embed--slides {
+  aspect-ratio: 16 / 9;
+}
+
 /* Aspect ratio comes from MiroEmbed's width/height; keep phones usable */
 .embed--miro {
   min-height: 360px;
@@ -491,6 +496,18 @@
   .media-split__media .image-placeholder__box {
     height: 100%;
     aspect-ratio: auto;
+  }
+
+  /* `media` slot (e.g. an embed): keeps its own aspect ratio, top-aligned,
+     instead of filling the text's height like an image */
+  .media-split--slot .media-split__media {
+    align-self: start;
+    min-height: 0;
+  }
+
+  .media-split--slot .media-split__media .mdx-figure {
+    position: static;
+    display: block;
   }
 }
 

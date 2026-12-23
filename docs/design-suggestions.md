@@ -60,7 +60,7 @@ first. One line of rationale each.
 
 - **Open Graph image.** Link previews use the hero portrait
   (2115×3173, portrait), which LinkedIn/Slack crop to a 1.91:1 strip
-  through the middle. Make a 1200×630 card (name, "UX Researcher", the
+  through the middle. Make a 1200×630 card (name, "User Experience Researcher & Designer", the
   portrait, the dot grid), one per language if the tagline is on it. Case
   studies already use their 1920×1080 covers, which crop fine.
 
@@ -72,7 +72,7 @@ first. One line of rationale each.
 - Contrast: Work tab in light mode (see above); the at-a-glance heading's
   red lifted in dark mode (4.1 → 5.3:1). Everything else checked passes AA
   (body, soft text, links and tabs on glass and paper, both themes).
-- Prose measure: hero byline capped at 46ch (case study prose, About and
+- Prose measure: hero byline capped at 46ch (Dec 2026: now the intro sentence under the role line, 50ch) (case study prose, About and
   the at-a-glance text were already ≤68ch).
 - Heading scale: case study h3 17px → 19px.
 - Tap targets (WCAG 2.2, 24px minimum): mobile nav tabs 22 → 24px wide;

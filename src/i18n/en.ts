@@ -8,11 +8,11 @@ import type { Widen } from './types';
 export const en = {
   meta: {
     /** <title> of the one-pager; case studies use "<title> — David Lê" */
-    homeTitle: 'David Lê — UX Researcher',
+    homeTitle: 'David Lê — User Experience Researcher & Designer',
     homeDescription:
-      'David Lê, UX researcher: qualitative and participatory research, turned into tested prototypes in Figma and React. Case studies: ChoreoMapper, Hey Siri, Seestadt ARobot, Dabble.',
+      'David Lê, User Experience Researcher & Designer, works with communities to understand their stories and needs, then designs with them, from tested prototypes to clear visual storytelling. Case studies: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot.',
     ogLocale: 'en_US',
-    jobTitle: 'UX Researcher',
+    jobTitle: 'User Experience Researcher & Designer',
   },
 
   nav: {
@@ -32,7 +32,9 @@ export const en = {
     greeting: 'Hi 👋🏼 my name is',
     /** Screen readers hear "David Lê, also Đạt Lê" */
     alsoKnownAs: 'also',
-    headline: 'UX Researcher. Qualitative and participatory research, turned into tested prototypes in Figma and React.',
+    /** Spelled out on purpose: "UX" isn't widely known outside tech */
+    role: 'User Experience Researcher & Designer',
+    intro: 'I work with communities to understand their stories and needs, then design with them, from tested prototypes to clear visual storytelling.',
     portraitAlt:
       "David smiling and giving a thumbs-up beside a projected ChoreoMapper title slide at his master's thesis defense",
   },
@@ -70,6 +72,10 @@ export const en = {
     tagsLabel: 'Methods',
     comingSoon: 'Coming soon',
     underConstruction: 'Under construction',
+    /** Under the heading; {label} is underConstruction, so the two always match */
+    statusNote: 'Projects marked “{label}” are still being finalized, so their copy and content may change.',
+    /** Followed by the date (src/data/lastUpdated.ts) and a full stop */
+    lastUpdated: 'Last updated',
   },
 
   /** Work card title and tagline per project id (see src/data/projects.ts) */
@@ -177,6 +183,8 @@ export const en = {
     play: 'Play',
     openInNewTab: 'Open in new tab ↗',
     openInNewTabLabel: '{label}: open in new tab',
+    viewPresentation: 'View presentation ↗',
+    viewPresentationLabel: '{label}: view presentation in a new tab',
     zoomHint: 'Click to explore',
     zoomOpen: 'Open zoomable view: {label}',
     zoomableImage: 'Zoomable image',
