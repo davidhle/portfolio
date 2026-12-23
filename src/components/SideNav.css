@@ -45,8 +45,14 @@
 }
 
 .side-nav__tab--yellow {
-  --tab-bg: var(--color-yellow);
+  /* Deep yellow: white on --color-yellow is 2.05:1, on this 4.54:1 (AA) */
+  --tab-bg: var(--color-yellow-deep);
   --tab-fg: #fff;
+}
+
+/* Dark mode: navy text on the lighter yellow is 10:1 */
+:root[data-theme='dark'] .side-nav__tab--yellow {
+  --tab-bg: var(--color-yellow);
 }
 
 .side-nav__tab--blue {

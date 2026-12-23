@@ -42,6 +42,27 @@ once `src/content/case-studies/<project id>.mdx` exists; that case study's
 images live in `src/content/case-studies/assets/<project id>/` and MDX `src`
 values are filenames relative to it. See `docs/SPEC.md` → Vision → "Source
 content to port" for each file's status.
+
+**English/German (branch `feat/i18n-de`, Dec 2026, awaiting review on
+the Workers Builds preview before merging to `main`).** The site is
+bilingual (English at `/`, German under `/de/`, EN | DE switch beside the
+theme toggle), every route is prerendered to static HTML at build time
+and hydrated, and each page has its own SEO head, hreflang alternates,
+sitemap entry and JSON-LD. Copy follows David's updated CVs (hero role
+line "User Experience Researcher & Designer" plus the sentence "I work
+with communities to understand their stories and needs, then design with
+them, from tested prototypes to clear visual storytelling.", Work order chronological, newest
+first: Dabble, ChoreoMapper, Hey Siri, Seestadt ARobot). Every case study opens with an "At a
+glance" block from frontmatter `summary`. See `docs/SPEC.md` → "Languages
+(EN/DE) and prerendering", and `docs/design-suggestions.md` for open
+design items.
+
+**Spanish (same branch, Dec 2026, first iteration, off by default).**
+All Spanish copy exists (`src/i18n/es.ts`, `<id>.es.mdx`), but `es` is
+only built once it's added to `ENABLED_LOCALES` in
+`src/i18n/locales.ts`. See `docs/SPEC.md` → "Spanish (es): locale flag"
+and "Spanish style guide".
+
 Milestone 2 (real About copy, static stickers, confirmed palette hex
 values) is intentionally deferred since it doesn't block Milestone 3 — see
 `docs/SPEC.md` → Roadmap for the full breakdown.
@@ -53,7 +74,10 @@ Update this section as these land.
 Cloudflare Workers (static assets, via Workers Builds — not classic Pages),
 connected to this repo for continuous deployment on push to `main`. Build
 command `npm run build`, output dir `dist`, deploy command
-`npx wrangler deploy`. Domain: ledavid.me (already on Cloudflare).
+`npx wrangler deploy`. `npm run build` runs `check:i18n`, the client
+build, an SSR build of `src/entry-server.tsx` and `scripts/prerender.mjs`,
+which writes one static HTML file per route and language
+(`dist/de/work/<id>.html` etc.) plus `sitemap.xml`. Domain: ledavid.me (already on Cloudflare).
 SPA fallback is handled by `not_found_handling: single-page-application`
 in `wrangler.jsonc` — **no `_redirects` file**, it causes a redirect-loop
 deploy failure. See `docs/SPEC.md` → Tech stack decisions → Deployment.
@@ -73,12 +97,24 @@ deploy failure. See `docs/SPEC.md` → Tech stack decisions → Deployment.
 - Transitions: native View Transitions API + custom CSS 3D page-curl, for
   the Work ↔ case-study transition
 - Framer Motion for supporting animation
+- i18n: in-house, no library. `src/i18n/en.ts` defines the dictionary
+  shape and `de.ts` must match it; case studies are `<id>.mdx` +
+  `<id>.de.mdx`; the language comes from the URL (`/de/…`)
+- Prerendering: custom Vite SSR script (`vite build --ssr` +
+  `scripts/prerender.mjs`, `react-dom/server`), no extra dependency. Keep
+  code SSR-safe: no `window`/`document` at import time or in render
 
 ## Conventions
 
 - Each milestone gets its own branch; merge to `main` only when it's
   deployable/demo-able. `main` is shared as a live progress link, so keep
   it in a working state.
+- Any copy change goes into both languages: dictionaries in
+  `src/i18n/`, case studies in `<id>.mdx` and `<id>.de.mdx` (same `##`
+  structure). `npm run check:i18n` (also run by `build`) catches drift.
+  German style rules: `docs/SPEC.md` → "German style guide".
+- Missing facts in copy are `{/* TODO(David): … */}` MDX comments, never
+  visible placeholder text.
 - Check in before big structural decisions (folder layout, deployment
   target, new dependencies) and before resolving any of the "Open design
   decisions" in `docs/SPEC.md` when more than one reasonable option exists.

@@ -1,14 +1,25 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/tokens.css'
 import './styles/global.css'
 import App from './App.tsx'
-import { initialRouteReady } from './router.ts'
+import { getRoute, initialRouteReady, routePath } from './router.ts'
 
-initialRouteReady.then(() =>
-  createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!
+
+initialRouteReady.then(() => {
+  const app = (
     <StrictMode>
       <App />
-    </StrictMode>,
-  ),
-)
+    </StrictMode>
+  )
+  // Prerendered pages say which route they hold. Hydrate when that's the
+  // route being opened; otherwise (dev server, or the SPA fallback serving
+  // index.html for another URL) render from scratch.
+  if (container.dataset.prerendered === routePath(getRoute())) {
+    hydrateRoot(container, app)
+  } else {
+    container.replaceChildren()
+    createRoot(container).render(app)
+  }
+})

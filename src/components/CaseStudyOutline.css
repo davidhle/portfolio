@@ -13,8 +13,21 @@
   view-transition-name: case-study-outline;
 }
 
-.outline:not([data-open='true']) {
+.outline[data-open='false'] {
   transform: translateX(var(--outline-width));
+}
+
+/* Before hydration (data-open="auto"): docked open from 1024px, closed below */
+@media not all and (min-width: 1024px) {
+  .outline[data-open='auto'] {
+    transform: translateX(var(--outline-width));
+  }
+}
+
+@media (min-width: 1024px) {
+  .outline[data-open='auto'] .outline__arrow--back {
+    transform: none;
+  }
 }
 
 .outline__toggle {
@@ -104,7 +117,8 @@
 
 .outline__link {
   display: block;
-  padding: 2px 0;
+  /* ≥24px tall per entry (WCAG 2.2 target size) */
+  padding: 4px 0;
   text-decoration: none;
   color: var(--color-ink-soft);
 }

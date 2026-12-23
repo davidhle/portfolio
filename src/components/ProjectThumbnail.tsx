@@ -2,6 +2,7 @@ import type { Project } from '../data/projects';
 import { getCaseStudyMeta, hasCaseStudy } from '../content/case-studies';
 import { isUnderConstruction } from '../content/case-studies/types';
 import { caseStudyAssetUrl } from '../content/case-studies/assets';
+import { useLang, useT } from '../i18n';
 import { caseStudyPath, handleLinkClick, pageTurnName } from '../router';
 import { GlassCard } from './GlassCard';
 import './ProjectThumbnail.css';
@@ -13,8 +14,11 @@ interface ProjectThumbnailProps {
 // Cards with a case study (an .mdx in src/content/case-studies) open it with
 // the page-turn transition; the rest stay visually present but inert.
 export function ProjectThumbnail({ project }: ProjectThumbnailProps) {
+  const t = useT();
+  const lang = useLang();
+  const copy = t.projects[project.id];
   const linked = !project.comingSoon && hasCaseStudy(project.id);
-  const meta = getCaseStudyMeta(project.id);
+  const meta = getCaseStudyMeta(project.id, lang);
   const tags = meta?.tags ?? [];
   const underConstruction = linked && isUnderConstruction(meta);
   const cover = meta?.coverImage && caseStudyAssetUrl(project.id, meta.coverImage);
@@ -60,29 +64,29 @@ export function ProjectThumbnail({ project }: ProjectThumbnailProps) {
       ) : (
         <div className="project-thumbnail__image" aria-hidden="true" />
       )}
-      {project.comingSoon && <span className="project-thumbnail__badge">Coming soon</span>}
+      {project.comingSoon && <span className="project-thumbnail__badge">{t.work.comingSoon}</span>}
       {/* Heads-up only: clicks pass through to the card's link */}
       {underConstruction && (
         <span className="project-thumbnail__ribbon-clip">
-          <span className="project-thumbnail__ribbon">Under construction</span>
+          <span className="project-thumbnail__ribbon">{t.work.underConstruction}</span>
         </span>
       )}
-      <h3 className="project-thumbnail__title">
+      <h3 className="project-thumbnail__title" lang={project.titleLang !== lang ? project.titleLang : undefined}>
         {linked ? (
           <a
-            href={caseStudyPath(project.id)}
+            href={caseStudyPath(project.id, lang)}
             className="project-thumbnail__link"
             onClick={(event) => handleLinkClick(event)}
           >
-            {project.title}
+            {copy.title}
           </a>
         ) : (
-          project.title
+          copy.title
         )}
       </h3>
-      <p className="project-thumbnail__tagline">{project.tagline}</p>
+      <p className="project-thumbnail__tagline">{copy.tagline}</p>
       {tags.length > 0 && (
-        <ul className="project-thumbnail__tags" aria-label="Methods">
+        <ul className="project-thumbnail__tags" aria-label={t.work.tagsLabel}>
           {tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}

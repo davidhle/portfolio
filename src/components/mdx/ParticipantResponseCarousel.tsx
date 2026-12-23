@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCaseStudyAsset } from '../../content/case-studies/assets';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useT } from '../../i18n';
 
 interface CarouselItem {
   /** Filename in this case study's assets folder (src/content/case-studies/assets/<id>/) */
@@ -14,7 +16,6 @@ interface ParticipantResponseCarouselProps {
   speed?: number;
 }
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** After a touch/wheel/keyboard scroll, wait this long before auto-scrolling again */
 const RESUME_DELAY = 2500;
 
@@ -25,9 +26,10 @@ const RESUME_DELAY = 2500;
 // scroller underneath, and the Pause button covers keyboard and touch
 // readers. With reduced motion it's just the scrollable row.
 export function ParticipantResponseCarousel({ label, items, speed = 30 }: ParticipantResponseCarouselProps) {
+  const t = useT();
   const resolve = useCaseStudyAsset();
   const scroller = useRef<HTMLDivElement>(null);
-  const [autoplay] = useState(() => !prefersReducedMotion() && items.length > 1);
+  const autoplay = !useReducedMotion() && items.length > 1;
   const [paused, setPaused] = useState(false);
   // Read by the animation loop, which shouldn't restart on every toggle
   const pausedRef = useRef(paused);
@@ -152,7 +154,7 @@ export function ParticipantResponseCarousel({ label, items, speed = 30 }: Partic
             aria-pressed={paused}
             onClick={() => setPaused((value) => !value)}
           >
-            {paused ? 'Play' : 'Pause'}
+            {paused ? t.media.play : t.media.pause}
           </button>
         )}
       </figcaption>

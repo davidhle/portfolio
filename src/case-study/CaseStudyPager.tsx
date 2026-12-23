@@ -1,6 +1,7 @@
 import { hasCaseStudy } from '../content/case-studies';
 import { projects } from '../data/projects';
-import { caseStudyPath, goHome, handleLinkClick } from '../router';
+import { useLang, useT } from '../i18n';
+import { caseStudyPath, goHome, handleLinkClick, homePath } from '../router';
 
 // Case studies in Work-grid order: every project that has an .mdx page and
 // isn't marked comingSoon. New pages join the sequence automatically.
@@ -13,6 +14,8 @@ interface CaseStudyPagerProps {
 
 // ← Previous · Back to Work · Next →  (prev/next only render when they exist)
 export function CaseStudyPager({ id, label }: CaseStudyPagerProps) {
+  const t = useT();
+  const lang = useLang();
   const index = sequence.findIndex((project) => project.id === id);
   const previous = index > 0 ? sequence[index - 1] : undefined;
   const next = index >= 0 ? sequence[index + 1] : undefined;
@@ -21,25 +24,25 @@ export function CaseStudyPager({ id, label }: CaseStudyPagerProps) {
     <nav className="case-study__pager" aria-label={label}>
       {previous && (
         <a
-          href={caseStudyPath(previous.id)}
+          href={caseStudyPath(previous.id, lang)}
           className="case-study__back"
           rel="prev"
           onClick={(event) => handleLinkClick(event)}
         >
-          ← {previous.title}
+          ← <span lang={previous.titleLang !== lang ? previous.titleLang : undefined}>{t.projects[previous.id].title}</span>
         </a>
       )}
-      <a href="/#work" className="case-study__back" onClick={(event) => handleLinkClick(event, goHome)}>
-        Back to Work
+      <a href={`${homePath(lang)}#work`} className="case-study__back" onClick={(event) => handleLinkClick(event, goHome)}>
+        {t.caseStudy.backToWork}
       </a>
       {next && (
         <a
-          href={caseStudyPath(next.id)}
+          href={caseStudyPath(next.id, lang)}
           className="case-study__back"
           rel="next"
           onClick={(event) => handleLinkClick(event)}
         >
-          {next.title} →
+          <span lang={next.titleLang !== lang ? next.titleLang : undefined}>{t.projects[next.id].title}</span> →
         </a>
       )}
     </nav>

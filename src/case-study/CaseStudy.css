@@ -43,6 +43,9 @@
 }
 
 .case-study__back {
+  /* At least 24px tall to tap (WCAG 2.2 target size) */
+  display: inline-block;
+  padding-block: var(--space-1);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -164,7 +167,8 @@
 
 .case-study__body h3 {
   margin-top: var(--flow-block);
-  font-size: 1.0625rem;
+  /* One step above body text (17px), so h3 reads as a heading by size, not weight alone */
+  font-size: 1.1875rem;
 }
 
 /* Clear of the viewport top when jumped to from the outline */
@@ -203,4 +207,70 @@
 
 .case-study__footer {
   padding-top: var(--space-2);
+}
+
+/* At a glance: the five-field summary that opens every case study */
+.glance {
+  container-type: inline-size;
+  margin-bottom: var(--flow-block);
+  padding: var(--space-4);
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+  background: color-mix(in srgb, var(--color-paper) 55%, transparent);
+}
+
+.case-study__body .glance__heading {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+/* The dark theme's red is 4.1:1 on the glass; lifted to 5.3:1 */
+:root[data-theme='dark'] .case-study__body .glance__heading {
+  color: color-mix(in srgb, var(--color-red) 80%, white);
+}
+
+.glance__list {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.glance__item dt {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.glance__item dd {
+  margin: 2px 0 0;
+  max-width: 68ch;
+}
+
+/* Wide enough: label column beside the text */
+@container (min-width: 560px) {
+  .glance__item {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .glance__item dd {
+    margin: 0;
+  }
+}
+
+/* Phones: the card already has padding; a second full inset leaves ~190px of text */
+@media (max-width: 600px) {
+  .glance {
+    padding: var(--space-3);
+    margin-inline: calc(-1 * var(--space-2));
+  }
 }

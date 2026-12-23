@@ -5,10 +5,11 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import { defineConfig } from 'vite'
 import { mdxFrontmatterOnly } from './plugins/mdx-frontmatter-only.ts'
 import { remarkHeadings } from './plugins/remark-headings.ts'
+import { ENABLED_LOCALES } from './src/i18n/locales.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Served from the root of ledavid.me via Cloudflare Pages, so the
+  // Served from the root of ledavid.me via Cloudflare Workers, so the
   // default base ('/') is correct. Don't reintroduce a repo-name prefix.
   plugins: [
     // `*.mdx?frontmatter` → metadata only, for the Work cards
@@ -22,6 +23,15 @@ export default defineConfig({
     },
     react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
   ],
+  define: {
+    // Build-time switch for Spanish (src/i18n/locales.ts → ENABLED_LOCALES):
+    // when false, its dictionary and case study chunks are dropped as dead code
+    __ES_ENABLED__: JSON.stringify(ENABLED_LOCALES.includes('es')),
+  },
+  build: {
+    // Read by scripts/prerender.mjs (to preload each case study's chunk), then deleted
+    manifest: true,
+  },
   optimizeDeps: {
     // The dep scanner can't load `*.mdx?frontmatter` imports (it doesn't run
     // mdxFrontmatterOnly's load hook), so the scan fails and deps get found

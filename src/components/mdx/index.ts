@@ -1,6 +1,6 @@
 import type { MDXComponents } from 'mdx/types';
 import { Columns } from './Columns';
-import { FigmaEmbed, LiveAppEmbed, MiroEmbed, NotionEmbed, VideoEmbed } from './Embeds';
+import { FigmaEmbed, LiveAppEmbed, MiroEmbed, NotionEmbed, SlidesEmbed, VideoEmbed } from './Embeds';
 import { Figure } from './Figure';
 import { ImagePlaceholder } from './ImagePlaceholder';
 import { ImageSlideshow } from './ImageSlideshow';
@@ -18,6 +18,7 @@ export const mdxComponents: MDXComponents = {
   NotionEmbed,
   MiroEmbed,
   LiveAppEmbed,
+  SlidesEmbed,
   ThemeComparison,
   ParticipantResponseCarousel,
   ImageSlideshow,

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { fmt, useT } from '../../i18n';
 
 interface EmbedProps {
   src: string;
@@ -6,7 +7,9 @@ interface EmbedProps {
 }
 
 interface EmbedFrameProps extends EmbedProps {
-  variant: 'video' | 'figma' | 'notion' | 'miro' | 'app';
+  variant: 'video' | 'figma' | 'notion' | 'miro' | 'app' | 'slides';
+  /** The iframe's accessible title, when it should say more than the caption. Defaults to `label`. */
+  title?: string;
   allow?: string;
   style?: CSSProperties;
   /** Extra caption content after the label */
@@ -16,12 +19,12 @@ interface EmbedFrameProps extends EmbedProps {
 }
 
 // Lazy-loaded iframe in a captioned figure; sizing per embed type lives in mdx.css.
-function EmbedFrame({ src, label, variant, allow, style, children, note }: EmbedFrameProps) {
+function EmbedFrame({ src, label, title, variant, allow, style, children, note }: EmbedFrameProps) {
   return (
     <figure className="mdx-figure">
       {note && <p className="embed-note">{note}</p>}
       <div className={`embed embed--${variant}`} style={style}>
-        <iframe src={src} title={label} loading="lazy" allow={allow} allowFullScreen />
+        <iframe src={src} title={title ?? label} loading="lazy" allow={allow} allowFullScreen />
       </div>
       <figcaption>
         {label}
@@ -117,11 +120,43 @@ export function MiroEmbed({ src, label, width = 768, height = 496 }: MiroEmbedPr
  * controls.
  */
 export function LiveAppEmbed({ src, label, note }: EmbedProps & { note?: ReactNode }) {
+  const t = useT();
   return (
     <EmbedFrame src={src} label={label} variant="app" note={note}>
       {' · '}
-      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${label}: open in new tab`}>
-        Open in new tab ↗
+      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={fmt(t.media.openInNewTabLabel, { label })}>
+        {t.media.openInNewTab}
+      </a>
+    </EmbedFrame>
+  );
+}
+
+interface SlidesEmbedProps extends EmbedProps {
+  /** The iframe's accessible title: what the deck is (and its language, if not the page's) */
+  title: string;
+  /** Where "View presentation ↗" goes, e.g. the deck's view/share link. Defaults to `src`. */
+  href?: string;
+}
+
+/**
+ * A slide deck at 16:9, e.g. a Google Slides `…/embed?…` URL (File → Share →
+ * Publish to web, or the deck shared as "Anyone with the link can view";
+ * otherwise visitors get a Google sign-in instead of the slides). A "View
+ * presentation ↗" link under it is always shown, as a fallback and for
+ * full-screen reading.
+ */
+export function SlidesEmbed({ src, label, title, href }: SlidesEmbedProps) {
+  const t = useT();
+  return (
+    <EmbedFrame src={src} label={label} title={title} variant="slides">
+      {' · '}
+      <a
+        href={href ?? src}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={fmt(t.media.viewPresentationLabel, { label })}
+      >
+        {t.media.viewPresentation}
       </a>
     </EmbedFrame>
   );

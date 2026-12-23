@@ -1,0 +1,382 @@
+---
+title: "Dabble"
+subtitle: "Eine Web-App, um die Momente festzuhalten, zu visualisieren und zu reflektieren, die eine Praxis prägen – und wie sie im Rückblick aussehen"
+tags:
+  - Datenvisualisierung
+  - Personal Informatics
+  - Prototyping
+  - Webentwicklung
+affiliations: "Eigenes Projekt, Fortsetzung meiner Masterarbeit (ChoreoMapper)"
+period: "seit Sep. 2026"
+status: "under-construction"
+summary:
+  problem: "Mit Tools wie Instagram kann ich Momente aus meinen Praktiken archivieren, aber nicht erkunden, wie sie über die Zeit zusammenhängen oder wie sich mein Blick auf sie im Rückblick verändert."
+  role: "Einzelprojekt. Alle Entscheidungen zu UX, Datenmodell und Architektur habe ich getroffen; gebaut habe ich die Web-App, indem ich Claude Code angeleitet und seinen Output geprüft und debuggt habe."
+  methods: "Autobiografisches Design mit meiner eigenen Tanzgeschichte, iteratives Prototyping mit React und D3.js und Input Visualization (Bressa et al., CHI 2024)."
+  decisions: "Ein Datenmodell für unvollkommene Erinnerungen (ungefähre Daten, unvollständige Orte), Reflexionen als eigene datierte Notizen statt Bearbeitungen und Filter, die Einträge abblenden statt ausblenden."
+  outcome: "Eine funktionierende Web-App mit drei verknüpften Ansichten (Konstellation, linearer und spiralförmiger Zeitstrahl), live unter davidhle.github.io/dabble, mit meiner eigenen Geschichte als Daten."
+---
+
+{/* TODO(David): summary.outcome – aktuelle Zahl der Einträge ergänzen
+(siehe „über 40“ unten, wie in der englischen Fassung). */}
+
+Dabble ist eine Web-App, die ich gestaltet und gebaut habe, um die Momente
+meiner eigenen Tanzpraxis zu archivieren und zu visualisieren, dazu die
+Aktivitäten drumherum, die meinen Weg bis heute prägen. Sie nimmt den
+Spiral-Zeitstrahl, den ich für meine Masterarbeit
+[ChoreoMapper](/de/work/choreomapper) mitentwickelt habe, und macht aus dem
+Prototyp ein funktionierendes Werkzeug: drei verknüpfte Visualisierungen,
+ein Datenmodell, das Erinnerungen so unvollkommen annimmt, wie sie nun mal
+sind, und Raum, um einen Moment später wieder aufzurufen und zu sagen, wie
+er heute aussieht. Vorab befüllt ist sie mit meiner eigenen Geschichte:
+über 40 Momente von 2009 bis heute.
+
+> Welchen Wert hat es, die Momente einer Praxis zu visualisieren, die sich
+> über verschiedene Stile und Aktivitäten darüber hinaus erstreckt – und
+> wie verändert sich ihre Bedeutung, wenn ich später auf sie zurückblicke?
+>
+> — Leitfrage
+
+<a href="https://davidhle.github.io/dabble" target="_blank" rel="noopener noreferrer">Die Live-App ausprobieren</a>
+· <a href="https://github.com/davidhle/dabble" target="_blank" rel="noopener noreferrer">Den Code auf GitHub ansehen</a>
+
+<LiveAppEmbed
+  src="https://davidhle.github.io/dabble/#/constellation"
+  label="Dabble live – die Ansicht Constellation (App auf Englisch)"
+  note={<>💡 Oben zwischen den Ansichten <strong lang="en">Constellation</strong>, <strong lang="en">Linear Timeline</strong> und <strong lang="en">Spiral Timeline</strong> wechseln ↓</>}
+/>
+
+## Projektkontext & Motivation
+
+### Von ChoreoMapper zu Dabble
+
+In meiner Masterarbeit, betreut von Eva Hornecker und Sarah Fdili Alaoui,
+habe ich partizipativ mit Choreografinnen und Tänzerinnen geforscht und mit
+ihnen ChoreoMapper entwickelt, ein interaktives digitales Tool, mit dem
+Tanzende ihre Karriere nachzeichnen können. Datenpunkte waren Momente aus
+ihrem Leben, mit und ohne Bezug zum Tanz, dargestellt in einer Spirale.
+
+Das Endprodukt war ein High-Fidelity-Prototyp, die Idee war also nie
+wirklich im Alltag erprobt worden. Dabble führt sie fort: dieselbe Idee als
+echte App, die ich mit meinen eigenen Daten nutze und die alle anderen
+erkunden oder mit ihren eigenen Praktiken ausprobieren können.
+
+### Persönliche Motivation
+
+Ich tanze, und meine Praxis passt in keine Schublade. Sie reicht vom
+C-Walk in asiatischen Diaspora-Communities auf YouTube als Teenager über
+Shuffle, House, Pole Dance, Ballett und Yoga, begleitet von einer
+Forschungslaufbahn in Tanz und HCI. Mit Tools wie Instagram kann ich
+Momente aus verschiedenen Praktiken dokumentieren und archivieren, aber sie
+bieten wenig Vielfalt darin, wie man sie visualisiert und erkundet.
+
+Ich möchte herausfinden, wie sich Momente aus meinen Tanz- und
+Bewegungspraktiken nicht linear darstellen lassen und wie man sie so
+visualisiert, dass die Verbindungen zwischen meinen Aktivitäten sichtbar
+werden. Außerdem interessiert mich, wie die Dokumentation selbst und das
+Ineinandergreifen mehrerer Bewegungsarchive wiederum auf mich
+zurückwirken, wenn ich die App nutze: auf mein Nachdenken und meine
+Entwicklung.
+
+### Die Visualisierung ist auch die Eingabe
+
+Die meisten Tools für persönliche Daten trennen den Ort, an dem man Daten
+eingibt, von dem, an dem man sie sieht. Dabble behandelt beides als eins.
+Einträge lassen sich direkt in den Visualisierungen hinzufügen, bearbeiten
+und reflektieren, das Bild der eigenen Praxis ist also zugleich der Weg,
+in sie hineinzuschreiben. Das folgt der Idee der <span lang="en">*Input
+Visualization*</span> (Bressa et al., CHI 2024): Visualisierungen, die das
+Erfassen von Daten unterstützen, nicht nur das spätere Lesen. Das ist hier
+wichtig, weil die Einträge Erinnerungen sind, und eine Erinnerung lässt
+sich leichter einordnen, wenn man sieht, was um sie herum liegt.
+
+## Gestalten für unvollkommene Erinnerungen
+
+Ein Hobby im Nachhinein festzuhalten, passt selten in ein ordentliches
+Formular. Viel Designarbeit floss in ein Datenmodell, das Einträge so
+annimmt, wie man sich an sie erinnert: unvollkommen und/oder ungenau.
+
+### Flexible Datumsgenauigkeit
+
+Einträge brauchen kein exaktes Datum. Etwas kann so vage wie
+„Oktober – November 2021“ festgehalten werden, als echter Zeitraum für ein
+mehrtägiges Ereignis oder ohne Uhrzeit, wenn nur der Tag in Erinnerung ist.
+Anzeigetext und Zeitstempel werden getrennt gespeichert, sodass sich auch
+eine verschwommene Erinnerung auf einem Zeitstrahl platzieren lässt, ohne
+Genauigkeit vorzutäuschen.
+
+### Unvollständige Orte
+
+Orte gliedern sich in Land, Stadt und Ort, und jeder Teil ist optional.
+„Irgendwo in Paris“ ist eine gültige Antwort, ebenso „ein House-Club
+nicht weit von meiner damaligen Wohnung“.
+
+### Dynamische Kategorien
+
+Kategorien stehen nicht im Voraus fest. Wenn ich eine neue Praxis anfange,
+kann ich eine Kategorie dafür anlegen, und sie fließt sofort mit eigener
+Farbe in jede Visualisierung ein. Kategorien lassen sich später umbenennen
+oder umfärben, und die vorgeschlagenen Farben verteilen sich über den
+Farbkreis, damit eine neue Kategorie von den bestehenden unterscheidbar
+bleibt.
+
+### Reflexionen
+
+Jeder vergangene Eintrag kann datierte, auch rückdatierbare Folgenotizen
+bekommen, jede mit eigener Stimmung, eigenem Text und eigenen Medien. Ein
+Eintrag hält fest, was ich damals gefühlt habe; eine Reflexion, wie ich es
+heute sehe, und beide bleiben verknüpft. Einträge öffnen sich als kleine
+Lesezeichen-Tabs in der Seitenleiste, eingefärbt nach Kategorie, mit einem
+Umschalter zwischen Original und Reflexionen.
+
+<ImagePlaceholder label="Eintragsansicht mit einer Reflexion und Lesezeichen-Tabs" />
+
+## Drei Ansichten einer Praxis
+
+Dieselben Einträge lassen sich in drei Visualisierungen erkunden, alle
+gesteuert über einen gemeinsamen Zeitraum-Regler. Wer ein Zeitfenster
+eingrenzt, sieht es in jeder Ansicht.
+
+### Konstellation
+
+Einträge erscheinen als Sterne, nach Aktivität gruppiert, wie ein
+Nachthimmel. Ein Klick auf einen Stern öffnet seinen Eintrag; die Ansicht
+lässt sich nach Kategorie filtern oder durch die Zeit scrubben.
+
+### Linearer Zeitstrahl
+
+Eine chronologische Ansicht, in der mehrtägige Ereignisse als Kapseln
+erscheinen und überlappende Zeiträume auf getrennten Bahnen liegen, damit
+sie lesbar bleiben. Durch Ziehen verschiebt man das gewählte Zeitfenster.
+
+### Spiral-Zeitstrahl
+
+Die Zeit windet sich von einem Mittelpunkt nach außen: der früheste Eintrag
+im Zentrum, der jüngste am äußeren Rand. Diese Ansicht stammt direkt aus
+dem ChoreoMapper-Prototyp. Jahresmarken sind kleine Sternsymbole; fährt man
+mit der Maus darüber, hebt sich das Band dieses Jahres hervor, ein Klick
+zoomt hinein.
+
+### Ein Tagebuch, kein Dashboard
+
+Jede Ansicht gibt es in einer dunklen Nachthimmel-Palette und einem warmen
+Hellmodus wie Skizzenbuchpapier. Das Ziel war etwas, das sich eher wie ein
+Tagebuch anfühlt, zu dem man zurückkehrt, als wie ein Dashboard, das man
+kontrolliert – denn die Inhalte sind persönlich, und man öffnet die App, um
+nachzudenken, nicht um Leistung zu messen.
+
+<ImagePlaceholder label="Dieselbe Ansicht im dunklen und im hellen Modus" count={2} />
+
+## Die Praxis und ihr Umfeld
+
+Der Weg einer tanzenden Person besteht nicht nur aus Tanz. Ein
+Forschungspraktikum, ein Umzug in eine neue Stadt, eine lange Zeit mit
+gesundheitlichen Problemen oder ein Studiowechsel prägen, was und wie
+jemand praktiziert. Dabble gibt diesen Dingen einen Platz, ohne dass sie
+die Praxis selbst verdrängen.
+
+Jede Kategorie gehört zu einer von zwei Domänen. **Movement**-Kategorien
+sind die Praktiken selbst (Shuffle, Pole Dance, Yoga). **Orbit**-Kategorien
+sind das, was um sie kreist: Tanzforschung, Gesundheit und anderer
+Lebenskontext. Movement-Einträge werden als volle Markierungen gezeichnet,
+Orbit-Einträge als hohle, und in der Konstellation sammeln sie sich zu
+einem weichen Polarlicht-Band um die Sterne, statt zwischen ihnen zu
+liegen.
+
+Die beiden Domänen lesen sich auf einen Blick als verschiedene Arten von
+Dingen, liegen aber auf demselben Zeitstrahl. So sehe ich zum Beispiel, wie
+eine Phase mit weniger Training mit dem zusammenhängt, was gerade um mich
+herum los war.
+
+<ImagePlaceholder label="Konstellation mit dem Polarlicht-Band der Orbit-Einträge" />
+
+{/* 
+## Wendepunkte
+
+Das finale Design ist das Ergebnis vieler Entscheidungen, oft getroffen,
+nachdem ich die App mit meiner eigenen Geschichte benutzt und etwas
+gefunden hatte, das nicht stimmte. Diese haben sie am stärksten verändert.
+
+### 💡 Das Datenmodell ist durch Nutzung gewachsen
+
+Die erste Version fragte nach Titel, Datum, Kategorie und Notizen. Als ich
+meine eigene Geschichte eingetragen habe, zeigte sich, was sie nicht fassen
+konnte: Ereignisse, an die ich mich nur als Jahreszeit erinnere, Reisen
+über mehrere Tage, Orte, die ich nur als Stadt benennen konnte, Stimmungen,
+die erst im Rückblick Sinn ergaben. Jedes davon wurde ein Feld
+(`dateDisplay`, Enddaten, unvollständige Orte, Stimmung, Reflexionen). Das
+Modell ist entstanden, indem ich versucht habe, eine echte Vergangenheit
+hineinzulegen.
+
+### 💡 Abblenden statt ausblenden
+
+Beim Filtern nach Kategorie war der erste Impuls, alles Unpassende zu
+entfernen. Aber wer Einträge entfernt, entfernt Kontext: Man sieht nicht
+mehr, was sonst gerade passiert ist. Nicht passende Einträge treten jetzt
+zurück, statt zu verschwinden, und ein Filter liest sich als „schau hier
+hin“ statt als „mehr gibt es nicht“.
+
+### 💡 Die Fläche ändert nie ihre Größe
+
+Anfangs schrumpfte die Visualisierung, sobald die Seitenleiste aufging.
+Jedes Öffnen und Schließen ordnete die Ansicht neu an, und das, was ich
+gerade betrachtete, verrutschte. Jetzt füllt die Visualisierung die ganze
+Fläche, und die Seitenleiste legt sich darüber, mit veränderbarer Breite
+und wählbarer Seite. Beim Lesen eines Eintrags verschiebt sich nichts.
+
+### 💡 Die Spirale ehrlich zeichnen
+
+Meine erste Spirale zeichnete Zeitraum-Bänder als Bögen mit festem Radius.
+Auf den ersten Blick sahen sie richtig aus, im Detail waren sie falsch: Die
+Bänder drifteten von der Kurve weg und passten nicht zu den Daten, die sie
+abdecken sollten. Ich habe sie neu gebaut, indem ich Punkte entlang der
+echten Spirale abtaste, sodass Anfang und Ende eines Bands genau auf dem
+Zeitabschnitt liegen, den es darstellt. Bahnen für überlappende Ereignisse
+werden lückenlos vergeben, die längsten zuerst, sodass gestapelte Bänder
+wie eine durchgehende Struktur wirken.
+
+### 💡 Von Jahreszahlen zu Wegmarken
+
+Jahreszahlen als Text überfrachteten die Spirale und konkurrierten mit den
+Einträgen. Kleine Sternsymbole an ihrer Stelle machen sie zu Wegmarken
+statt Text: unauffällig, bis man mit der Maus darüberfährt, dann leuchtet
+ihr Band auf, und ein Klick zoomt in dieses Jahr.
+
+### 💡 Transparenz war schon vergeben
+
+Transparenz bedeutet bereits „herausgefiltert“, also konnte sie nicht auch
+„Orbit“ bedeuten. Orbit musste sich durch die Form unterscheiden, nicht
+durch Verblassen. Daraus wurde die Unterscheidung zwischen voll und hohl,
+und in der Konstellation das Polarlicht-Band, gebaut mit SVG-Turbulenz und
+-Verschiebung statt mit WebGL. Ein Shader-basiertes Polarlicht hatte ich
+ausprobiert: wunderschön, aber schwer und kaum stimmig zu halten mit dem
+Rest der SVG-Szene und ihrem hellen und dunklen Modus.
+
+### 💡 Reflexionen als Haftnotizen
+
+Ich habe überlegt, Einträge bearbeitbar zu machen, um zu aktualisieren, wie
+man sich fühlt. Damit würde genau das überschrieben, worum es in der App
+geht: was ich *damals* gedacht habe. Reflexionen sind deshalb eigene,
+datierte Notizen an einem Eintrag, wie eine Haftnotiz auf einer alten
+Tagebuchseite. Das Original bleibt unverändert, und der Perspektivwechsel
+wird sichtbar.
+
+### 💡 Zwei Wege zurück
+
+Escape und der Zurücksetzen-Button auf dem Bildschirm tun bewusst
+Verschiedenes. Escape nimmt eine Ebene nach der anderen zurück (Auswahl
+aufheben, dann schließen, dann die Ansicht zurücksetzen), man kann die
+Taste also gefahrlos aus Gewohnheit drücken. Der Button springt direkt
+zurück zur Gesamtansicht, für den Fall, dass ich mich verirrt habe. Eine
+kurze Bestätigung zeigt, was sich geändert hat.
+
+### Was ich verworfen habe
+
+- Orbit-Einträge in der Konstellation nach Domäne zu gruppieren: Dadurch
+  wirkte das Polarlicht wie eine weitere Kategorie statt wie eine andere
+  Art von Ding, also habe ich es zurückgenommen.
+- Einen formularbasierten, mehrstufigen Ablauf zum Hinzufügen: Ein Klick
+  auf „Weiter“ hat den Eintrag abgeschickt. Ich habe das Formular durch
+  einfache, kontrollierte Eingabefelder ersetzt.
+*/}
+<ImagePlaceholder label="Vorher/nachher: Bögen mit festem Radius vs. abgetastete Spiralbänder" count={2} />
+
+## Arbeiten mit KI
+
+Dabble ist mit React, TypeScript und D3.js gebaut. Alle Entscheidungen zu
+UX, Datenmodell und Architektur habe ich getroffen; gebaut habe ich die App,
+indem ich Claude Code angeleitet und seinen Output geprüft und debuggt
+habe. In einer separaten Unterhaltung mit Claude habe ich geplant,
+Designentscheidungen durchdacht und die Prompts entworfen. Jede Änderung
+habe ich an meinen eigenen Daten getestet. Ein wiederkehrendes Muster: Eine
+Änderung sah für sich genommen gut aus und war falsch, sobald sie auf meine
+echte Geschichte traf. Daraus sind die meisten der Wendepunkte oben
+entstanden.
+
+## Selbst ausprobieren
+
+### Mit eigenen Daten
+
+Dabble läuft komplett im Browser. Alle Besuchenden können die App auf einen
+leeren Stand zurücksetzen und ihre eigene Konstellation aus ihren eigenen
+Praktiken anlegen, wie ein digitales Tagebuch für Fortschritte und
+Momente. Einträge lassen sich als portable JSON-Datei exportieren und
+später wieder importieren.
+
+## Ausblick
+
+Dabble ist ein funktionierendes Werkzeug und zugleich ein erster Schritt.
+Im Moment enthält es die Geschichte einer einzigen Person.
+
+### Bisherige Grenzen
+
+- **Eine Person, ein Datensatz.** Alles, was ich darüber weiß, stammt aus
+  meiner eigenen Nutzung. Was davon für andere Menschen oder andere
+  Praktiken trägt, kann ich noch nicht sagen.
+- **Die Daten liegen im Browser.** Export und Import sind die einzige
+  Möglichkeit, Daten umzuziehen oder zu sichern.
+- **Reflexion ist Handarbeit.** Die App ermöglicht es, einen Moment wieder
+  aufzurufen, hilft mir aber nicht zu erkennen, welche Momente es wert
+  sind.
+
+### Wie es weitergeht
+
+- **Verbindungen zwischen Einträgen:** Verknüpfungen zwischen Ereignissen
+  visualisieren, etwa gemeinsame Orte, Gefühle oder Lebensereignisse
+- **Materielle Artefakte:** Gegenstände, die zu einer Praxis oder Phase
+  gehören statt zu einem einzelnen Datum (ein Paar Schuhe, ein Song, ein
+  Video, das einen Stil geprägt hat), verknüpft mit den passenden Momenten
+- **Einträge mit mehreren Kategorien:** z. B. eine Reise mit Shuffle und
+  Pole-Training, vielleicht als Mischung der Kategoriefarben dargestellt
+- **Mehr Medien und Orte:** Foto- und Sprachnotiz-Anhänge, Vorschauen
+  verlinkter Videos und Orte auf einer Karte
+- **Eine Listen- oder Tabellenansicht**, um Einträge außerhalb der
+  Visualisierungen zu durchsuchen
+- **Konten und Synchronisierung über Geräte hinweg**, statt Export und
+  Import als wichtigstem Weg, Daten zu sichern
+
+### Richtungen für Langzeitforschung
+
+Weil Reflexionen getrennt von den Momenten datiert werden, auf die sie sich
+beziehen, hält Dabble etwas fest, was die meisten Tracker nicht erfassen:
+*wie sich meine Erzählung desselben Ereignisses über die Zeit verändert*.
+Das macht die App zu einem naheliegenden Instrument für Langzeitforschung.
+
+**Fragen, denen ich nachgehen möchte**
+
+- Wenn Menschen denselben Moment Monate oder Jahre später wieder aufrufen,
+  was ändert sich: die Fakten, die Gefühle oder die Bedeutung, die sie ihm
+  geben?
+- Verändert es das Verständnis des eigenen Wegs, eine Praxis über die Zeit
+  ausgebreitet zu sehen – und verändert es, was man als Nächstes tut?
+- Verschiebt sich im Lauf einer Praxis, welche Momente Menschen festhalten,
+  von ersten Malen und Meilensteinen über Community bis zu Rückschlägen und
+  Zweifeln?
+- Wie hängen Lebensereignisse außerhalb der Praxis mit Veränderungen darin
+  zusammen, und was fällt erst auf, wenn man beides auf einem Zeitstrahl
+  sieht?
+
+**Ein möglicher Weg**
+
+1. *Langzeit-Selbststudie.* Dabble weiter für meine eigene Praxis nutzen,
+   als autobiografische Designstudie, mit festen Terminen, an denen ich
+   frühere Einträge wieder aufrufe, und die wachsenden Reflexionen als
+   Daten darüber behandeln, wie Rückblick funktioniert.
+2. *Tagebuchstudie mit anderen Tanzenden.* Eine kleine Gruppe Tanzender
+   aus verschiedenen Stilen einladen, über mehrere Monate ihr eigenes
+   Dabble zu führen, mit regelmäßigen Interviews dazu, was sie festgehalten
+   haben, wozu sie zurückgekehrt sind und was die Ansichten ihnen gezeigt
+   haben.
+3. *Designiteration aus den Erkenntnissen.* Mit beidem entscheiden, welche
+   der geplanten Funktionen (Verbindungen, Artefakte, Einträge mit mehreren
+   Kategorien) ihren Platz verdienen.
+
+**Zu bedenken**
+
+Die Einträge sind persönlich und handeln manchmal von Gesundheit,
+Beziehungen oder Konflikten in einer Community. Dabble speichert derzeit
+nichts außerhalb des Browsers, und für diese Art von Arbeit ist das ein
+Vorteil. Jede Studie würde das standardmäßig beibehalten: Die
+Teilnehmenden entscheiden, was sie exportieren und teilen, und ihre
+Einwilligung umfasst sowohl, was erhoben wird, als auch, wie es dargestellt
+wird.

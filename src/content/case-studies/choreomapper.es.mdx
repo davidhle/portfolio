@@ -1,0 +1,328 @@
+---
+title: "ChoreoMapper"
+subtitle: "Diseño de una herramienta digital interactiva para que las bailarinas archiven y visualicen sus trayectorias profesionales en la danza"
+tags:
+  - Investigación en diseño
+  - Métodos de diseño
+  - Diseño participativo
+  - Prototipado
+supervisors:
+  - Eva Hornecker
+  - Sarah Fdili Alaoui
+affiliations: "Bauhaus-Universität Weimar (tesis de máster) y Ex)Situ, Université Paris-Saclay (prácticas de investigación)"
+location: "París, Francia y Weimar, Alemania"
+period: "sep. 2022 – abr. 2025"
+coverImage: "hero.png"
+summary:
+  problem: "Las trayectorias en la danza, sobre todo en los estilos urbanos y de club, no son lineales y se reparten entre varias comunidades, y quienes se dedican a la danza no tienen ninguna herramienta que las documente y archive de forma adecuada."
+  role: "Responsable principal de la investigación y el diseño de mi tesis de máster: hice las entrevistas y los talleres, analicé los datos y diseñé y evalué los prototipos."
+  methods: "Entrevistas semiestructuradas con análisis temático, dos talleres de ideación, un prototipo en papel, iteraciones de alta fidelidad en Figma y una sonda híbrida en Notion para la evaluación."
+  decisions: "Acoté el alcance de un mapa compartido de muchas bailarinas a la trayectoria de una sola persona, y elegí una línea de tiempo en espiral porque encajaba con las trayectorias no lineales que describieron las entrevistadas."
+  outcome: "Un prototipo interactivo de alta fidelidad con una línea de tiempo en espiral, y tres temas para orientar futuras herramientas: funciones de comunidad, personalización y flexibilidad de expresión."
+---
+
+{/* TODO(David): summary.outcome: añadir cuántas bailarinas participaron
+en la evaluación con la sonda de Notion y algún resultado concreto que
+quieras mencionar (por ejemplo, cuántas usarían la herramienta en su
+propia práctica de archivo). */}
+
+{/* NOTA: el título y el subtítulo vienen de la extracción anterior de la
+página de Framer; confirma que la redacción sigue siendo la que quieres
+(igual que en la versión inglesa). */}
+
+## Resumen
+
+El resultado final de esta tesis fue un prototipo de alta fidelidad en
+Figma: una línea de tiempo interactiva en espiral que permite a
+profesionales de la danza documentar y visualizar su propia trayectoria,
+destacando los temas que la atraviesan, las comunidades por las que pasó y
+cómo cambió todo eso con el tiempo.
+
+Además, a partir de una evaluación del prototipo con mujeres que se
+dedican a la danza, propuse consideraciones para seguir desarrollando una
+herramienta así, en cuanto a sus funciones y a su diseño de interacción.
+
+Surgieron tres temas que apuntan hacia futuros trabajos en este campo:
+
+- El deseo de funciones de conexión y comunidad
+- La personalización de la visualización y del espacio en el que existe
+- La flexibilidad de expresión (es decir, móvil frente a escritorio, y el
+  esfuerzo necesario para crear su línea de tiempo y su estética visual)
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/WQcZZ50GZfs3ZVdrpWmorS/ChoreoMapper?page-id=0%3A1&node-id=3347-20&viewport=195%2C389%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Prototipo de la línea de tiempo, con eventos reales (prototipo en inglés)" />
+
+El resto de este caso de estudio cuenta cómo llegó el proyecto hasta aquí:
+desde sus orígenes en una colaboración de investigación sobre danza entre
+comunidades, pasando por entrevistas, talleres de codiseño y varias
+iteraciones del prototipo, hasta este diseño final y lo que aprendí al
+probarlo.
+
+Este proyecto respondía a la falta de herramientas para que quienes se
+dedican a la danza documenten y archiven de forma adecuada unas
+trayectorias complejas y, a menudo, no lineales. Con él codiseñé una línea
+de tiempo interactiva en espiral, una propuesta nueva de modelo de
+visualización de datos personales para el campo de la danza y la HCI.
+
+> ¿Cómo puede una herramienta de visualización interactiva y codiseñada
+> captar, archivar y comunicar de forma eficaz las trayectorias
+> profesionales complejas, multifacéticas y no lineales de las mujeres que
+> se dedican a la danza?
+>
+> — Pregunta de investigación de la tesis
+
+## Contexto del proyecto y motivación personal
+
+<MediaSplit
+  side="right"
+  image="personal motivation.JPG"
+  alt="David en plena actuación en el escenario de un torneo de shuffle, con los brazos abiertos, una chaqueta negra sobre una camiseta blanca sin mangas y, detrás, el público mirando y grabando."
+  label="Yo, compitiendo en un torneo de shuffle"
+>
+
+> ¿Cómo se comparan las narrativas personales de las mujeres que se
+> dedican a las danzas urbanas y de club con las de quienes siguen
+> trayectorias más institucionalizadas?
+
+</MediaSplit>
+
+{/* Esta pregunta aparecía dos veces seguidas en el texto pegado: aquí va
+una sola vez, como lo que parece una pregunta de investigación
+secundaria. Dime si la repetición era intencionada o solo un duplicado
+(igual que en la versión inglesa). */}
+
+### Contexto del proyecto
+
+El proyecto empezó en el País Vasco, en Biarritz (Francia). Bertha
+Martinez, bailarina e investigadora, se dio cuenta de que las comunidades
+francesa y española de danza tradicional vasca apenas se comunicaban.
+Practicaban la misma danza en comunidades parecidas, pero no compartían su
+práctica.
+
+Se puso en contacto con mi supervisora y con una persona que hacía el
+doctorado con ella para empezar un proyecto que tendiera puentes entre
+esas comunidades y diera visibilidad a las mujeres que se dedican a la
+danza.
+
+### Motivación personal
+
+Yo también bailo, en estilos de club como el shuffle y el house. Cómo
+documento mi propia práctica, y cómo he reflexionado sobre mi propia
+trayectoria, marcaron mi motivación y mi posición como responsable
+principal de la investigación.
+
+## Entrevistas
+
+### Entrevistas semiestructuradas
+
+<MediaSplit
+  side="right"
+  image="interview-setup.JPG"
+  alt="Vista cenital de una pequeña mesa blanca preparada para una entrevista: un equipo portátil, dos tazas, un plato con waffles y manzanas, una botella de agua, una grabadora de audio en un minitrípode y una tableta que muestra una grabación de voz."
+  label="Preparación de la entrevista"
+>
+
+Hice dos entrevistas semiestructuradas con mujeres que se dedican a
+estilos urbanos y de club: dancehall y shuffle.
+
+Con una guía de entrevista, seguí el recorrido de cada bailarina, desde su
+primer interés por la danza hasta el momento de la entrevista, indagando
+en datos objetivos y subjetivos.
+
+- **Objetivos:** eventos de la danza y de la vida (año y duración, lugar,
+  compañía o institución de danza, personas implicadas, financiación, rol,
+  objeto de interés, …)
+- **Subjetivos:** relato de la trayectoria, esencia artística,
+  intenciones, inspiraciones, deseos
+
+</MediaSplit>
+
+<ThemeComparison
+  previous={["Cambios de estilo", "Cambios de trayectoria", "Cambios de pertenencia", "Transformación corporal"]}
+  updated={["Estilo de danza", "Pertenencia/comunidad", "Cambios corporales", "Modo de transmisión", "Rol"]}
+/>
+
+### Ideas clave
+
+Transcribí las entrevistas y las codifiqué con los códigos que ya tenía el
+proyecto, que describían los temas que compartían los relatos de vida y de
+trayectoria de las personas entrevistadas.
+
+Aunque venían de comunidades de danza distintas, las mujeres que entrevisté
+compartían rasgos con las entrevistadas anteriores, y añadí un tema común
+más.
+
+## Taller de codiseño 1: idear la cartografía
+
+### Taller de ideación con el equipo interno
+
+Dirigí un taller con nuestro equipo interno (yo, una persona doctoranda en
+HCI, otra con un posdoctorado en HCI, mi supervisora y una persona
+investigadora en visualización de información) para **idear una
+visualización de un espacio de diseño compartido entre varias
+trayectorias de danza**, centrado en cómo:
+
+- Distinguir los distintos temas
+- Presentar y adjuntar distintos medios
+
+<ImageSlideshow
+  label="Artefactos del taller 1"
+  items={[
+    { src: "DW1.1.png", alt: "Una hoja grande dividida en cuatro cuadrantes numerados con ideas de mapas dibujadas a mano (puntos dispersos, anillos topográficos agrupados y una forma 3D parecida a una cúpula), cada una con una nota adhesiva que describe la idea." },
+    { src: "DW1.2.png", alt: "Boceto número 4: el recorrido de una figura esquemática serpentea entre elementos multimedia (video, texto, imágenes), con garabatos de colores que marcan distintos temas, sobre una línea de tiempo con las etiquetas «option» y «time»." },
+    { src: "DW1.3.png", alt: "Boceto número 2: un círculo dividido en segmentos de colores, atravesado por caminos fluidos entre puntos, con líneas y marcas rojas que trazan conexiones." },
+    { src: "DW1.4.png", alt: "Boceto de dos islas topográficas dibujadas como curvas de nivel concéntricas, unidas por caminos naranjas discontinuos; una nota adhesiva rosa dice «1 note → 1 person, w/ lines of connections out to others / other notes, topography lines with different categories», y una leyenda enumera style, career, bodily transformations, belonging, venue/media." },
+  ]}
+/>
+
+### Prototipo de baja fidelidad
+
+Seguí con una estética cartográfica, con círculos concéntricos que imitan
+los mapas topográficos.
+
+En esta metáfora, los círculos concéntricos representaban eventos
+concretos de la trayectoria de una bailarina, y cada tema tenía su propia
+señal visual (por ejemplo, un color). Las bailarinas cuyos eventos
+implicaban estilos parecidos quedaban más cerca entre sí.
+
+En este punto acoté la tesis a la trayectoria de una sola persona, tanto
+su diseño visual como su diseño de interacción. Para preparar un taller de
+ideación sobre eso, hice rápidamente un prototipo de baja fidelidad del
+concepto cartográfico más amplio con papel, bolígrafo y el editor de video
+CapCut.
+
+<Figure
+  src="paper-prototype-setup.jpeg"
+  alt="Cómo se grabó el video del prototipo en papel: un teléfono graba desde una viga de madera sobre una mesa, mirando hacia abajo a un mapa cartográfico impreso, recortes de papel y un puntero, entre bloques de madera pintados de colores."
+  label="Prototipo en papel: cómo se grabó"
+/>
+
+<VideoEmbed src="https://youtu.be/lJsWh4lWI8E" label="Recorrido por el prototipo en papel (en inglés)" />
+
+## Taller de codiseño 2: definir la visualización individual
+
+<ImageSlideshow
+  label="Creaciones de las personas participantes, taller 2"
+  items={[
+    { src: "DW2.1.jpg", alt: "Una persona participante sostiene un disco plano de arcilla con anillos concéntricos blancos, azules, rojos y amarillos; al lado, un boceto de formas de arcilla y lana de colores con la anotación «influence between two dancers»." },
+    { src: "DW2.2.jpg", alt: "Una página de ideas dibujada a mano por una persona participante: bailarinas representadas como círculos concéntricos cortados en porciones, gráficos 2D y 3D de bailarinas, una red esférica, un collar poliédrico en el que cada cara es una porción, e interacciones al pasar el cursor que muestran los medios asociados." },
+    { src: "DW2.3.jpg", alt: "Dos palitos de madera pintados, uno naranja y otro verde, salpicados de adhesivos de colores, con anillos de arcilla roja enlazados en el verde y unidos al naranja con un hilo amarillo." },
+    { src: "DW2.4.jpg", alt: "Primer plano de una mano que sostiene por un hilo un pequeño cono en espiral de arcilla blanca, salpicado de marcas naranjas, verdes y rojas." },
+  ]}
+/>
+
+### Taller de ideación con un grupo más amplio de investigación
+
+Para idear la visualización de una sola persona, dirigí un segundo taller
+con todo el grupo de investigación Ex)Situ: 17 personas, las del taller
+anterior y más personas investigadoras en HCI con sus estudiantes de
+doctorado.
+
+Presenté el proyecto y la metáfora propuesta, un mapa topográfico de
+bailarinas construido a partir de sus trayectorias. Después pedí a las
+personas participantes que crearan artefactos que reflejaran los eventos
+de la línea de tiempo de una bailarina, teniendo en cuenta:
+
+- Los distintos temas
+- Los distintos medios adjuntos a los eventos (por ejemplo, notas, videos)
+- Las conexiones de los eventos con otras bailarinas
+
+## Las dos primeras iteraciones del prototipo en Figma
+
+### Construir la espiral
+
+El segundo taller produjo muchas metáforas visuales para la trayectoria de
+una bailarina. Elegí una línea de tiempo en espiral porque encajaba con la
+falta de linealidad de las experiencias de las entrevistadas.
+
+Abajo está la primera iteración de alta fidelidad en Figma, que permite:
+
+- Explorar los eventos
+- Destacar un periodo concreto para mostrarlo
+- Cambiar a una vista lineal
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/EwbWpbTHhqBtQCNqO77NmQ/Choreographas?page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Línea de tiempo en espiral, primera iteración (prototipo en inglés)" />
+
+### La espiral en su contexto
+
+El siguiente prototipo sitúa la trayectoria de la bailarina en su
+contexto.
+
+Retoma la metáfora original de un mapa compartido para mostrar el contexto
+más amplio de los relatos de las bailarinas: las comunidades en las que
+ocupan un lugar a través de su práctica. Los colores y las formas de los
+eventos reflejan temas y datos subjetivos de sus relatos (por ejemplo, una
+forma roja y puntiaguda puede representar una lesión).
+
+<FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/EwbWpbTHhqBtQCNqO77NmQ/Choreographas?page-id=0%3A1&node-id=376-682&viewport=321%2C611%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Línea de tiempo en espiral en su contexto, segunda iteración (prototipo en inglés)" />
+
+## Tercera iteración del prototipo en Figma
+
+### Una iteración más antes de las pruebas
+
+Antes de que las bailarinas evaluaran el prototipo, añadí una maqueta de
+lo que podrían hacer al agregar un evento a su línea de tiempo:
+
+- Añadir información (título, lugar, fecha, notas)
+- Personalizar el aspecto del evento en la línea de tiempo (forma y color)
+- Adjuntar medios al evento
+
+Llené la línea de tiempo con eventos de mi propia trayectoria en la danza.
+
+*(Puedes ver el prototipo interactivo al principio de esta página.)*
+
+## Pruebas con usuarias, análisis y trabajo futuro
+
+### Prueba con una página de Notion
+<Columns>
+  <div>
+  Para evaluar el diseño, y hasta qué punto encajaba con cómo ven las
+  bailarinas su propia trayectoria, creé una sonda híbrida: una página de
+  Notion con cuestionarios y el prototipo interactivo integrado.
+
+  Lo que quería averiguar:
+
+  - Sus primeras impresiones de la visualización
+  - Qué partes de su recorrido en la danza querrían documentar
+  - Qué opinan de tener toda la documentación de su danza en un solo lugar
+  - Sus reacciones al diseño, la estética y el simbolismo de la línea de tiempo
+  - Sugerencias para mejorar la herramienta
+  - Si la usarían o no en su propia práctica de archivo
+  </div>
+  <Figure
+    src="probe-previews-mobile.png"
+    alt="Tres capturas de pantalla de teléfono de la sonda de Notion en modo oscuro: un formulario «Getting to know you» con una casilla de consentimiento de datos, el prototipo de la línea de tiempo en espiral integrado y un formulario «Prototype Feedback & Insights» que pide las primeras impresiones."
+    label="La sonda híbrida en el teléfono (en inglés)"
+  />
+
+</Columns>
+
+<NotionEmbed src="https://davidle.notion.site/ebd/193269cdfa4680809f68d89e71a8cc10" label="Sonda híbrida: página de Notion (en inglés)" />
+
+### Ideas de la sonda híbrida
+
+{/* TODO(David): número de participantes de la sonda */}
+Con un análisis temático, generé tres temas para orientar el trabajo
+futuro sobre visualización de datos personales para profesionales de la
+danza:
+
+- El deseo de funciones de conexión y comunidad
+- La personalización de la visualización y del espacio en el que existe
+- La flexibilidad de expresión (es decir, móvil frente a escritorio, y el
+  esfuerzo necesario para crear su línea de tiempo)
+
+<MiroEmbed
+  src="https://miro.com/app/live-embed/uXjVIQWkZO0=/?focusWidget=3458764621905001320&embedMode=view_only_without_ui&embedId=172868239254"
+  width={768}
+  height={496}
+  label="Mapa de afinidad de las respuestas de la sonda en Miro (en inglés)"
+/>
+
+### Posible trabajo futuro
+
+- Llevar el trabajo de vuelta a Biarritz (Francia)
+- Una vista de mapa de la comunidad
+- Plantillas y creación libre de líneas de tiempo
+- Volver a explorar las fisicalizaciones de datos
+- Más métodos participativos con bailarinas en las siguientes iteraciones
+- Un diseño pensado primero para móviles para la aplicación web (por
+  ejemplo, una PWA)

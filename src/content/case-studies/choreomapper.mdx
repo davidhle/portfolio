@@ -6,11 +6,24 @@ tags:
   - Design Methods
   - Participatory Design
   - Prototyping
-affiliations: "Ex)Situ, Université Paris-Saclay & Bauhaus-Universität Weimar"
+supervisors:
+  - Eva Hornecker
+  - Sarah Fdili Alaoui
+affiliations: "Bauhaus-Universität Weimar (master's thesis) & Ex)Situ, Université Paris-Saclay (research internship)"
 location: "Paris, France & Weimar, Germany"
-year: "2023–2025"
+period: "Sep 2022 – Apr 2025"
 coverImage: "hero.png"
+summary:
+  problem: "Dance careers, especially in club and urban styles, are non-linear and spread across communities, and dance practitioners have no tool that documents and archives them adequately."
+  role: "Primary researcher and designer of my master's thesis: I ran the interviews and workshops, analyzed the data, and designed and evaluated the prototypes."
+  methods: "Semi-structured interviews with thematic analysis, two ideation workshops, a paper prototype, high-fidelity Figma iterations, and a hybrid Notion probe for evaluation."
+  decisions: "I narrowed the scope from a shared map of many dancers to one practitioner's trajectory, and chose a spiral timeline because it fit the non-linear careers interviewees described."
+  outcome: "An interactive high-fidelity spiral-timeline prototype, and three themes to guide future tools: community features, customizability, and flexibility of expression."
 ---
+
+{/* TODO(David): summary.outcome: add how many dancers took part in the
+Notion probe evaluation, and any concrete result you want to name (e.g.
+how many would use the tool in their own archival practice). */}
 
 {/* NOTE: title/subtitle above are carried over from the earlier structural
 pull of the live Framer page — they weren't in this latest paste, so
@@ -76,23 +89,21 @@ paste duplicate. */}
 
 ### Project Context
 
-The inception of this project took place in Basque Country, specifically
-Biarritz, France. Bertha Martinez, dancer and researcher, noticed and
-addressed a lack of communication between the French and the Spanish
-communities of traditional Basque dancers. Though practicing the same
-dance and being a part of similar communities, there was no active sharing
-of their practice.
+The project began in the Basque Country, in Biarritz, France. Bertha
+Martinez, a dancer and researcher, noticed that the French and Spanish
+communities of traditional Basque dancers barely talked to each other.
+They practiced the same dance in similar communities, yet didn't share
+their practice.
 
-She reached out to my supervisor and her PhD student to start
-collaborating on a project to bridge gaps and bring visibility to female
-dance practitioners.
+She reached out to my supervisor and her PhD student to start a project
+that would bridge these gaps and bring visibility to female dance
+practitioners.
 
 ### Personal Motivation
 
-I myself am a dancer who practices styles from club dances (e.g., shuffle
-dance, house dance) and my experience with documenting my dance practice
-and my reflections throughout my own dance trajectory influenced my
-motivation and positioning as the primary researcher.
+I'm a dancer myself, in club styles such as shuffle and house. How I
+document my own practice, and how I've reflected on my own trajectory,
+shaped my motivation and my positioning as the primary researcher.
 
 ## Interviews
 
@@ -106,12 +117,11 @@ motivation and positioning as the primary researcher.
 >
 
 I conducted two semi-structured interviews with dance practitioners from
-urban/club dance styles: dancehall and shuffle dance.
+urban and club styles: dancehall and shuffle.
 
-As the interviewer, I used an interview guide to hear and learn about
-their journey as a dancer — from their first interests in dance to where
-they were at the time of interviewing — while probing for objective and
-subjective data.
+With an interview guide, I followed each dancer's journey, from their
+first interest in dance to where they were at the time of the interview,
+probing for objective and subjective data.
 
 - **Objective:** dance & life-related events (year & duration, location,
   dance company/institution, people involved, funding, role, object of
@@ -137,20 +147,20 @@ final — easy to restyle once you see it in place. */}
 
 ### Key Insights
 
-Then, I transcribed the interviews and coded them in comparison to
-previous codes, which described what themes the interviewee's personal
-life- and career narratives shared with each other.
+I transcribed the interviews and coded them against the project's
+existing codes, which described the themes that interviewees' life and
+career narratives had in common.
 
-Despite coming from different dance communities, the women I interviewed
-shared characteristics in their trajectories to the other interviewees,
-and I added another theme that was shared.
+Although they came from different dance communities, the women I
+interviewed shared characteristics with the earlier interviewees, and I
+added one more shared theme.
 
 ## Co-Design Workshop 1: Ideating the Cartography
 
 ### Ideation Workshop with an Internal Team
 
-I led a workshop with our internal team (me, 1 HCI PhD student, 1 HCI
-Postdoc, my supervisor, and an information visualization researcher) to
+I led a workshop with our internal team (me, an HCI PhD student, an HCI
+postdoc, my supervisor and an information visualization researcher) to
 **ideate a visualization for a shared design space across multiple dance
 trajectories**, focusing on how to:
 
@@ -169,20 +179,18 @@ trajectories**, focusing on how to:
 
 ### Low Fidelity Prototype
 
-I decided to continue with a cartographic aesthetic for the visualization,
-using concentric circles that mimic topographic cartographies.
+I continued with a cartographic aesthetic, using concentric circles that
+mimic topographic maps.
 
-In this metaphor, concentric circles represented individual events in a
-dancer's career timeline, and the themes would be distinguished visually
-(e.g., a different color for each theme). Dancers with events associated
-with similar dance styles would be clustered closer together.
+In this metaphor, concentric circles stood for individual events in a
+dancer's career, and each theme had its own visual cue (e.g., a color).
+Dancers whose events involved similar styles clustered closer together.
 
-At this point in the thesis project, I scoped down the focus of my work to
-an individual dance practitioner's career trajectory — both its visual and
-interaction design. To quickly contextualize this next goal for an
-ideation workshop focused on that, I quickly prototyped a low-fidelity
-concept of the larger cartographic design, using paper, pen and a video
-editing software, CapCut.
+At this point I narrowed the thesis to an individual dance practitioner's
+career trajectory, both its visual and its interaction design. To set up
+an ideation workshop on that, I quickly prototyped a low-fidelity version
+of the larger cartographic concept with paper, pen and the video editor
+CapCut.
 
 <Figure
   src="paper-prototype-setup.jpeg"
@@ -207,15 +215,14 @@ editing software, CapCut.
 ### Ideation Workshop with a Larger Group of Researchers
 
 To ideate on the visualization for an individual dance practitioner, I led
-another workshop with the Ex)Situ research group as a whole, which
-involved 17 people (those from the previous workshop, and more HCI
-researchers and their PhD students).
+a second workshop with the whole Ex)Situ research group: 17 people, the
+previous workshop's participants plus more HCI researchers and their PhD
+students.
 
-The workshop began with a brief introduction to the project and the
-proposed visual metaphor of a topographically inspired cartography of
-dancers, represented by a visualization of their career trajectories. I
-then prompted participants to create artifacts with the goal of
-encapsulating the events of a dancer's timeline, all while considering:
+I introduced the project and the proposed metaphor, a topographic map of
+dancers built from their career trajectories. Then I asked participants
+to create artifacts that capture the events of a dancer's timeline, while
+considering:
 
 - The different themes
 - Various media attached to events (e.g., notes, videos)
@@ -225,13 +232,11 @@ encapsulating the events of a dancer's timeline, all while considering:
 
 ### Building the Spiral
 
-The second workshop produced a variety of visual metaphors to represent a
-dancer's trajectory. The one that I chose due to its alignment with the
-nonlinearity of the interviewees' experiences was a spiral-shaped
-timeline.
+The second workshop produced many visual metaphors for a dancer's
+trajectory. I chose a spiral-shaped timeline because it fit the
+non-linearity of the interviewees' experiences.
 
-Below is the first iteration of a high-fidelity prototype made with Figma,
-supporting the following experiences:
+Below is the first high-fidelity iteration in Figma, which supports:
 
 - Exploration of events
 - Highlighting a specific time period to display
@@ -241,15 +246,13 @@ supporting the following experiences:
 
 ### Putting the Spiral in Context
 
-To further extend the previous prototype, I created another prototype
-which highlights the context in which the dancer's trajectory is placed.
+The next prototype places the dancer's trajectory in its context.
 
-I did so by calling back to the original metaphor of the shared
-cartographic space to bring visibility to the larger context of the
-dancers' narratives: the communities in which they take space in through
-their practice. Other visual cues such as colors and shapes of the
-events' representations are meant to reflect themes in their narratives
-and subjective data (e.g., a spiky red shape may represent an injury).
+It calls back to the original metaphor of a shared map to show the larger
+context of the dancers' narratives: the communities they take up space in
+through their practice. The colors and shapes of events reflect themes and
+subjective data from their narratives (e.g., a spiky red shape may stand
+for an injury).
 
 <FigmaEmbed frameWidth={1440} frameHeight={1024} src="https://embed.figma.com/proto/EwbWpbTHhqBtQCNqO77NmQ/Choreographas?page-id=0%3A1&node-id=376-682&viewport=321%2C611%2C0.08&scaling=fit-width&content-scaling=fixed&starting-point-node-id=3347%3A20&embed-host=share" label="Spiral timeline in context — second iteration" />
 
@@ -257,16 +260,14 @@ and subjective data (e.g., a spiky red shape may represent an injury).
 
 ### Another Iteration Before Testing
 
-Before presenting the prototype to female dancers to evaluate, I iterated
-on the design of the individual's timeline to include a mockup of what
+Before female dancers evaluated the prototype, I added a mockup of what
 they could do when adding an event to their timeline:
 
 - Adding information (title, location, date, notes)
 - Customizing the appearance of the event on the timeline (shape & color)
 - Adding media to the event
 
-The timeline prototype was populated with events from my own dance
-career's trajectory.
+I populated the timeline with events from my own dance career.
 
 *(See the interactive prototype at the top of this page.)*
 
@@ -274,11 +275,10 @@ career's trajectory.
 
 ### User Test with a Notion Page
 <Columns>
-  <p>
-  To evaluate the prototype's design and its alignment on female dancers'
-  perception of their career trajectories, I created a hybrid probe using a
-  Notion page with questionnaires and the interactive prototype embedded
-  into the page.
+  <div>
+  To evaluate the design, and how well it matched how female dancers see
+  their own careers, I created a hybrid probe: a Notion page with
+  questionnaires and the interactive prototype embedded in it.
 
   What I probed for:
 
@@ -288,7 +288,7 @@ career's trajectory.
   - Reactions to the timeline's design, aesthetics, symbolism
   - Suggestions on improving the tool
   - Whether or not they'd use it in their own archival practice
-  </p>
+  </div>
   <Figure
     src="probe-previews-mobile.png"
     alt="Three phone screenshots of the Notion probe in dark mode: a 'Getting to know you' form with a data consent checkbox, the embedded spiral timeline prototype, and a 'Prototype Feedback & Insights' form asking for first impressions."
@@ -301,8 +301,9 @@ career's trajectory.
 
 ### Insights from the Hybrid Probe
 
-Using thematic analysis, I generated 3 themes that guide future proposals
-for future work for personal data visualization for dance practitioners:
+{/* TODO(David): number of probe participants */}
+Through thematic analysis, I generated three themes to guide future work
+on personal data visualization for dance practitioners:
 
 - Desire for connection/community features
 - Customizability of the visualization and the space it exists in
@@ -323,5 +324,5 @@ for future work for personal data visualization for dance practitioners:
 - Templates & sandbox timeline creation
 - Re-exploration into data physicalizations
 - More participatory methods with dancers on further design iterations
-- A mobile-first design for the web-app (e.g., a PWA app)
+- A mobile-first design for the web app (e.g., a PWA)
 

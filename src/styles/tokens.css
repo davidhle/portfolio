@@ -163,7 +163,8 @@
 
 @media (max-width: 639px) {
   :root {
-    --nav-tab-width: 22px;
+    /* 24px: WCAG 2.2 minimum target size */
+    --nav-tab-width: 24px;
   }
 }
 

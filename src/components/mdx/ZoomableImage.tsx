@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { useCaseStudyAsset } from '../../content/case-studies/assets';
+import { fmt, useT } from '../../i18n';
 import { ImagePlaceholder } from './ImagePlaceholder';
 
 interface ZoomableImageProps {
@@ -24,12 +25,13 @@ const MAX_ZOOM = 8; // × the fit-to-screen scale
 // lightbox to explore: wheel / pinch / +− buttons to zoom, drag to pan,
 // double-click to zoom in, Esc or × to close.
 export function ZoomableImage({ src, alt = '', label, placeholderLabel }: ZoomableImageProps) {
+  const t = useT();
   const resolve = useCaseStudyAsset();
   const url = src ? resolve(src) : undefined;
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
-  if (!url) return <ImagePlaceholder label={placeholderLabel ?? label ?? 'Zoomable image'} />;
+  if (!url) return <ImagePlaceholder label={placeholderLabel ?? label ?? t.media.zoomableImage} />;
 
   const show = () => {
     dialog.current?.showModal();
@@ -38,10 +40,10 @@ export function ZoomableImage({ src, alt = '', label, placeholderLabel }: Zoomab
 
   return (
     <figure className="mdx-figure zoomable">
-      <button type="button" className="zoomable__trigger" onClick={show} aria-label={`Open zoomable view: ${alt || label || 'image'}`}>
+      <button type="button" className="zoomable__trigger" onClick={show} aria-label={fmt(t.media.zoomOpen, { label: alt || label || t.media.image })}>
         <img className="mdx-image" src={url} alt={alt} loading="lazy" decoding="async" />
         <span className="zoomable__hint" aria-hidden="true">
-          <ZoomIcon /> Click to explore
+          <ZoomIcon /> {t.media.zoomHint}
         </span>
       </button>
       {label && <figcaption>{label}</figcaption>}
@@ -49,7 +51,7 @@ export function ZoomableImage({ src, alt = '', label, placeholderLabel }: Zoomab
       <dialog
         ref={dialog}
         className="zoomable__dialog"
-        aria-label={alt || label || 'Zoomable image'}
+        aria-label={alt || label || t.media.zoomableImage}
         onClose={() => setOpen(false)}
       >
         {open && <PanZoom src={url} alt={alt} onClose={() => dialog.current?.close()} />}
@@ -59,6 +61,7 @@ export function ZoomableImage({ src, alt = '', label, placeholderLabel }: Zoomab
 }
 
 function PanZoom({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  const t = useT();
   const stage = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View | null>(null);
   const fit = useRef<View>({ scale: 1, x: 0, y: 0 });
@@ -174,16 +177,16 @@ function PanZoom({ src, alt, onClose }: { src: string; alt: string; onClose: () 
         />
       </div>
       <div className="zoomable__controls">
-        <button type="button" onClick={() => zoomCenter(1.5)} aria-label="Zoom in">
+        <button type="button" onClick={() => zoomCenter(1.5)} aria-label={t.media.zoomIn}>
           +
         </button>
-        <button type="button" onClick={() => zoomCenter(1 / 1.5)} aria-label="Zoom out">
+        <button type="button" onClick={() => zoomCenter(1 / 1.5)} aria-label={t.media.zoomOut}>
           −
         </button>
         <button type="button" onClick={fitToStage}>
-          Fit
+          {t.media.zoomFit}
         </button>
-        <button type="button" onClick={onClose} aria-label="Close" autoFocus>
+        <button type="button" onClick={onClose} aria-label={t.media.close} autoFocus>
           ×
         </button>
       </div>

@@ -1,0 +1,391 @@
+---
+title: "Dabble"
+subtitle: "Una aplicación web para registrar, visualizar y reflexionar sobre los momentos que dan forma a una práctica, y sobre cómo se ven en retrospectiva"
+tags:
+  - Visualización de datos
+  - Personal Informatics
+  - Prototipado
+  - Desarrollo web
+affiliations: "Proyecto personal, continuación de mi tesis de máster (ChoreoMapper)"
+period: "desde sep. 2026"
+status: "under-construction"
+summary:
+  problem: "Herramientas como Instagram me permiten archivar momentos de mis prácticas, pero no explorar cómo se conectan con el tiempo ni cómo cambia mi mirada sobre ellos en retrospectiva."
+  role: "Proyecto individual. Tomé todas las decisiones de UX, de modelo de datos y de arquitectura, y construí la aplicación web dirigiendo a Claude Code, revisando y depurando lo que generaba."
+  methods: "Diseño autobiográfico con mi propia historia en la danza, prototipado iterativo en React y D3.js, e input visualization (Bressa et al., CHI 2024)."
+  decisions: "Un modelo de datos para recuerdos imperfectos (fechas aproximadas, lugares incompletos), reflexiones como notas fechadas aparte en lugar de ediciones, y filtros que atenúan las entradas en lugar de ocultarlas."
+  outcome: "Una aplicación web funcional con tres vistas enlazadas (constelación, línea de tiempo lineal y en espiral), disponible en davidhle.github.io/dabble con mi propia historia como datos."
+---
+
+{/* TODO(David): summary.outcome: añadir el número actual de entradas
+(ver la nota de «más de 40» abajo) y lo que hayas aprendido usándola
+hasta ahora. */}
+
+{/* NOTA: igual que en la versión inglesa, revisa antes de publicar:
+- «más de 40 momentos» en la introducción: actualizar al número actual
+- la sección «Límites hasta ahora» es franca a propósito; recórtala si es
+  demasiado
+- «Trabajar con IA» es opcional; borra la sección entera si lo prefieres
+- las descripciones de funciones de «Puntos de inflexión» salen de
+  nuestras conversaciones de diseño; compruébalas con la aplicación real
+No hay coverImage a propósito: la tarjeta de Proyectos usa las miniaturas
+por tema definidas en src/data/projects.ts. */}
+
+Dabble es una aplicación web que diseñé y construí para archivar y
+visualizar los momentos de mi propia práctica de danza, y las actividades
+a su alrededor que siguen marcando mi trayectoria. Toma la línea de tiempo
+en espiral que codiseñé para mi tesis de máster,
+[ChoreoMapper](/es/work/choreomapper), y convierte el prototipo en una
+herramienta que funciona: tres visualizaciones enlazadas, un modelo de
+datos que acepta los recuerdos tan imperfectos como realmente son, y
+espacio para volver a un momento más adelante y contar cómo se ve ahora.
+Viene cargada con mi propia historia: más de 40 momentos desde 2009 hasta
+hoy.
+
+> ¿Qué aporta visualizar los momentos de una práctica que abarca distintos
+> estilos, y actividades más allá de ella, y cómo cambia su significado
+> cuando los miro más adelante?
+>
+> — Pregunta guía
+
+<a href="https://davidhle.github.io/dabble" target="_blank" rel="noopener noreferrer">Prueba la aplicación</a>
+· <a href="https://github.com/davidhle/dabble" target="_blank" rel="noopener noreferrer">Ver el código en GitHub</a>
+
+<LiveAppEmbed
+  src="https://davidhle.github.io/dabble/#/constellation"
+  label="Dabble en vivo: la vista Constellation (aplicación en inglés)"
+  note={<>💡 Cambia arriba entre las vistas <strong lang="en">Constellation</strong>, <strong lang="en">Linear Timeline</strong> y <strong lang="en">Spiral Timeline</strong> ↓</>}
+/>
+
+## Contexto y motivación del proyecto
+
+### De ChoreoMapper a Dabble
+
+Para mi tesis de máster, con la supervisión de Eva Hornecker y Sarah
+Fdili Alaoui, hice una investigación participativa con coreógrafas y
+mujeres que se dedican a la danza para codiseñar ChoreoMapper, una
+herramienta digital interactiva para que las bailarinas sigan el rastro de
+su trayectoria. Usaba momentos de la vida de las bailarinas, relacionados
+con la danza o no, como datos y los visualizaba en una espiral.
+
+El resultado final fue un prototipo de alta fidelidad, así que nadie había
+llegado a convivir con la idea. Dabble la continúa: la misma idea como una
+aplicación real que uso con mis propios datos y que cualquiera puede
+explorar o probar con sus propias prácticas.
+
+### Motivación personal
+
+Bailo, y mi práctica no cabe en una sola categoría. Ha ido desde el
+C-walk en comunidades de la diáspora asiática en YouTube durante mi
+adolescencia, pasando por el shuffle, el house, el pole, el ballet y el
+yoga, en paralelo a una carrera de investigación en danza y HCI.
+Herramientas como Instagram me permiten documentar y archivar momentos de
+distintas prácticas, pero ofrecen poca variedad para visualizarlos y
+explorarlos.
+
+Quiero explorar cómo pueden mostrarse de forma no lineal los momentos de
+mis prácticas de danza y movimiento, y visualizarse de manera que se vean
+las conexiones entre mis actividades. También me interesa cómo la propia
+documentación, y el entrelazarse de varios archivos de movimiento, influyen
+a su vez en mí cuando la uso: en mi reflexión y en mi crecimiento.
+
+### La visualización también es la entrada de datos
+
+La mayoría de las herramientas de datos personales separan el lugar donde
+se introducen los datos del lugar donde se ven. Dabble los trata como uno
+solo. Se pueden añadir, editar y comentar entradas desde dentro de las
+propias visualizaciones, así que la imagen de tu práctica es también la
+forma de escribir en ella. Esto sigue la idea de la <span lang="en">*input
+visualization*</span> (Bressa et al., CHI 2024): visualizaciones que apoyan
+el acto de registrar datos, no solo de leerlos después. Aquí importa
+porque las entradas son recuerdos, y un recuerdo es más fácil de situar
+cuando ves lo que hay a su alrededor.
+
+## Diseñar para recuerdos imperfectos
+
+Registrar una afición a posteriori rara vez encaja en un formulario
+ordenado. Buena parte del trabajo de diseño se dedicó a un modelo de datos
+que acepta las entradas tal como la gente las recuerda: imperfectas o
+imprecisas.
+
+### Precisión de fecha flexible
+
+Las entradas no necesitan una fecha exacta. Algo puede registrarse de
+forma tan vaga como «octubre – noviembre de 2021», como un rango de fechas
+real para un evento de varios días, o sin hora si solo se recuerda el día.
+El texto que se muestra y las marcas de tiempo internas se guardan por
+separado, así que un recuerdo difuso puede situarse en una línea de tiempo
+sin aparentar una precisión que no tiene.
+
+### Lugares incompletos
+
+Los lugares se estructuran en país, ciudad y sitio, y cada parte es
+opcional. «En algún lugar de París» es una respuesta válida, y también
+«una discoteca de house no muy lejos de donde vivía».
+
+### Categorías dinámicas
+
+Las categorías no están fijadas de antemano. Cuando empiezo una práctica
+nueva puedo añadirle una categoría, y se integra al instante en todas las
+visualizaciones con su propio color. Las categorías pueden renombrarse o
+cambiar de color más adelante, y los colores sugeridos se reparten por la
+rueda cromática para que una categoría nueva se distinga de las que ya
+existen.
+
+### Reflexiones
+
+Cualquier entrada pasada puede recibir notas de seguimiento fechadas,
+también con fecha anterior, cada una con su propio estado de ánimo, texto
+y medios. Una entrada conserva lo que sentí en su momento; una reflexión
+recoge cómo lo veo ahora, y las dos quedan enlazadas. Las entradas se
+abren en pequeñas pestañas de marcapáginas en la barra lateral, con el
+color de su categoría y un selector Original / Reflexiones dentro de cada
+una.
+
+<ImagePlaceholder label="Panel de una entrada con una reflexión y pestañas de marcapáginas" />
+
+## Tres vistas de una misma práctica
+
+Las mismas entradas pueden explorarse con tres visualizaciones, todas
+controladas por un mismo selector de rango de tiempo, así que acotar una
+ventana de tiempo se aplica a todas las vistas.
+
+### Constelación
+
+Las entradas aparecen como estrellas agrupadas por actividad, como un
+cielo nocturno. Al hacer clic en una estrella se abre su entrada; la vista
+puede filtrarse por categoría o recorrerse en el tiempo.
+
+### Línea de tiempo lineal
+
+Una vista cronológica en la que los eventos de varios días se muestran
+como cápsulas y los periodos que se solapan se colocan en carriles
+distintos para que sigan siendo legibles. Al arrastrar se mueve la ventana
+de tiempo seleccionada.
+
+### Línea de tiempo en espiral
+
+El tiempo se enrolla hacia fuera desde un punto central: la entrada más
+antigua en el centro, la más reciente en el borde exterior. Esta vista
+viene directamente del prototipo de ChoreoMapper. Los años se marcan con
+pequeños glifos de estrella; al pasar el cursor por uno se resalta la
+franja de ese año, y al hacer clic se amplía.
+
+### Un diario, no un panel de control
+
+Todas las vistas funcionan con una paleta oscura de cielo nocturno y con
+un modo claro cálido, de papel de cuaderno de bocetos. La idea era algo
+más parecido a un diario al que vuelves que a un panel de control que
+consultas, porque el contenido es personal y el motivo para abrirlo es la
+reflexión, no el rendimiento.
+
+<ImagePlaceholder label="La misma vista en modo oscuro y en modo claro" count={2} />
+
+## La práctica y su contexto
+
+La trayectoria de una persona que baila no es solo danza. Unas prácticas
+de investigación, una mudanza a otra ciudad, una larga temporada de mala
+salud o un cambio de estudio influyen en qué practica y cómo. Dabble les
+da un lugar sin dejar que desplacen a la práctica en sí.
+
+Cada categoría pertenece a uno de dos dominios. Las categorías
+**Movement** son las prácticas en sí (shuffle, pole, yoga). Las categorías
+**Orbit** son lo que gira a su alrededor: la investigación en danza, la
+salud y otros contextos de vida. Las entradas de Movement se dibujan como
+marcas sólidas; las de Orbit, huecas, y en la constelación se reúnen en
+una suave cinta de aurora alrededor de las estrellas en lugar de
+mezclarse con ellas.
+
+Los dos dominios se distinguen a simple vista como cosas de distinto tipo,
+pero siguen en la misma línea de tiempo, así que puedo ver, por ejemplo,
+cómo una temporada de menos práctica coincide con lo que pasaba a su
+alrededor.
+
+<ImagePlaceholder label="Constelación con la cinta de aurora de las entradas Orbit" />
+
+{/*
+## Puntos de inflexión
+
+El diseño final es el resultado de una serie de decisiones, muchas tomadas
+después de usar la aplicación con mi propia historia y encontrar algo que
+no funcionaba. Estas son las que más la cambiaron.
+
+### 💡 El modelo de datos creció con el uso
+
+La primera versión pedía un título, una fecha, una categoría y notas. Al
+introducir mi propia historia se vio lo que no podía contener: eventos que
+solo recordaba como una temporada, viajes de varios días, lugares de los
+que solo sabía la ciudad, estados de ánimo que solo tenían sentido en
+retrospectiva. Cada uno se convirtió en un campo (`dateDisplay`, fechas de
+fin, lugares incompletos, estado de ánimo, reflexiones). El modelo tomó
+forma al intentar meter en él un pasado real.
+
+### 💡 Atenuar, no ocultar
+
+Al filtrar por categoría, el primer instinto fue quitar todo lo que no
+coincidía. Pero quitar entradas quita contexto: no se ve qué más estaba
+pasando. Ahora las entradas que no coinciden se atenúan en lugar de
+desaparecer, así que un filtro se lee como «mira aquí» y no como «esto es
+todo lo que hay».
+
+### 💡 El lienzo nunca cambia de tamaño
+
+Al principio, abrir la barra lateral encogía la visualización para hacerle
+sitio. Cada vez que se abría o se cerraba, la vista se recolocaba y lo que
+estaba mirando se movía. Lo cambié para que la visualización ocupe todo el
+espacio y la barra lateral se superponga, con un ancho ajustable y un lado
+intercambiable. Nada se mueve mientras lees una entrada.
+
+### 💡 Dibujar la espiral con honestidad
+
+Mi primera espiral dibujaba las franjas de duración como arcos de radio
+fijo. A simple vista parecían correctas, pero fallaban en los detalles:
+las franjas se salían de la curva y no coincidían con las fechas que
+decían cubrir. Las reconstruí tomando puntos a lo largo de la espiral
+real, para que el inicio y el fin de cada franja caigan exactamente en el
+tramo de tiempo que representa. Los carriles de los eventos que se solapan
+se asignan del más largo al más corto, sin huecos, para que las franjas
+apiladas se lean como una sola estructura continua.
+
+### 💡 De etiquetas de año a puntos de referencia
+
+Las etiquetas de texto de los años saturaban la espiral y competían con
+las entradas. Al sustituirlas por pequeños glifos de estrella se
+convirtieron en puntos de referencia en lugar de texto: discretos hasta
+pasar el cursor, cuando iluminan su franja, y con un clic se amplía ese
+año.
+
+### 💡 La opacidad ya estaba ocupada
+
+La opacidad ya significaba «filtrado», así que no podía significar
+también «Orbit». Orbit tenía que distinguirse por la forma, no por la
+atenuación. De ahí salió la distinción entre sólido y hueco y, en la
+constelación, la cinta de aurora, hecha con turbulencia y desplazamiento
+de SVG en lugar de WebGL. Probé una aurora con shaders, y era preciosa,
+pero pesada y difícil de mantener coherente con el resto de la escena SVG
+y sus modos claro y oscuro.
+
+### 💡 Reflexiones como notas adhesivas
+
+Pensé en dejar que se editara una entrada para actualizar cómo se sentía
+alguien. Eso sobrescribe justo aquello para lo que sirve la aplicación: lo
+que pensaba *entonces*. Las reflexiones son notas aparte, fechadas y
+unidas a una entrada, como una nota adhesiva en una página antigua de un
+diario. El original queda intacto y el cambio de perspectiva se hace
+visible.
+
+### 💡 Dos formas de reiniciar
+
+Escape y el botón de reinicio de la pantalla hacen cosas distintas a
+propósito. Escape retira una capa cada vez (quitar la selección, después
+cerrar, después limpiar la vista), así que se puede usar por costumbre
+sin riesgo. El botón de reinicio vuelve directamente a la vista completa,
+para cuando me pierdo. Un aviso de confirmación dice qué ha cambiado.
+
+### Lo que descarté
+
+- Agrupar las entradas Orbit por dominio en la constelación: hacía que la
+  aurora pareciera otra categoría en lugar de algo de otro tipo, así que
+  lo revertí.
+- Un flujo para añadir entradas en varios pasos basado en un formulario:
+  al hacer clic en Siguiente se enviaba la entrada. Sustituí el formulario por
+  campos controlados sencillos.
+*/}
+<ImagePlaceholder label="Antes y después: arcos de radio fijo frente a franjas tomadas de la espiral" count={2} />
+
+## Trabajar con IA
+
+Dabble está hecha con React, TypeScript y D3.js. Tomé todas las decisiones
+de UX, de modelo de datos y de arquitectura, y la construí dirigiendo a
+Claude Code, revisando y depurando lo que generaba. En otra conversación
+con Claude planifiqué, razoné las decisiones de diseño y redacté las
+instrucciones. Probé cada cambio con mis propios datos. Un patrón que se
+repetía: un cambio parecía correcto por sí solo y resultaba equivocado al
+aplicarlo a mi historia real. De ahí salieron la mayoría de los puntos de
+inflexión de arriba.
+
+## Pruébala
+
+### Usa tus propios datos
+
+Dabble funciona por completo en el navegador. Cualquier persona que la
+visite puede dejarla en blanco y empezar su propia constelación con sus
+propias prácticas, como un diario digital para seguir su progreso y sus
+momentos. Las entradas pueden exportarse como un archivo JSON portable y
+volver a importarse más adelante.
+
+## Trabajo futuro
+
+Dabble es una herramienta que funciona y también un primer paso. Por
+ahora contiene la historia de una sola persona.
+
+### Límites hasta ahora
+
+- **Una persona, un conjunto de datos.** Todo lo que he aprendido sobre
+  ella viene de mi propio uso, así que todavía no puedo decir qué se
+  sostiene para otras personas u otras prácticas.
+- **Los datos viven en el navegador.** Exportar e importar es la única
+  forma de mover los datos o hacer una copia de seguridad.
+- **La reflexión es manual.** La aplicación permite volver a un momento,
+  pero no me ayuda a notar qué momentos vale la pena revisitar.
+
+### Lo que viene
+
+- **Conexiones entre entradas**: visualizar vínculos entre eventos, como
+  lugares, sentimientos o acontecimientos vitales compartidos
+- **Artefactos materiales**: objetos ligados a una práctica o a una época
+  más que a una fecha concreta (un par de zapatos, una canción, un video
+  que marcó un estilo), enlazados con los momentos con los que se relacionan
+- **Entradas con varias categorías**: por ejemplo, un viaje que incluyó
+  tanto shuffle como entrenamiento de pole, quizá mostrado como una mezcla
+  de los colores de cada categoría
+- **Medios y lugares más ricos**: fotos y notas de voz adjuntas, vistas
+  previas de los videos enlazados y lugares que se puedan mostrar en un
+  mapa
+- **Una vista de lista o tabla** para recorrer las entradas fuera de las
+  visualizaciones
+- **Cuentas y sincronización entre dispositivos**, en lugar de
+  exportar/importar como forma principal de guardar los datos
+
+### Líneas de investigación longitudinal
+
+Como las reflexiones llevan una fecha distinta de la de los momentos a los
+que se refieren, Dabble registra algo que la mayoría de los registros no
+recogen: *cómo cambia con el tiempo mi relato de un mismo hecho*. Eso la
+convierte en un instrumento natural para la investigación longitudinal.
+
+**Preguntas que me gustaría explorar**
+
+- Cuando alguien vuelve a un mismo momento meses o años después, ¿qué
+  cambia: los hechos, las emociones o el significado que le da?
+- ¿Ver una práctica desplegada en el tiempo cambia cómo entiende alguien
+  su propia trayectoria, y cambia lo que hace después?
+- ¿Cambian los tipos de momentos que se registran a lo largo de la vida
+  de una práctica, de las primeras veces y los hitos a la comunidad, y a
+  los reveses y las dudas?
+- ¿Cómo se relacionan los acontecimientos vitales fuera de la práctica con
+  los cambios dentro de ella, y qué se nota solo después de ver ambos en
+  una misma línea de tiempo?
+
+**Un camino posible**
+
+1. *Autoestudio a largo plazo.* Seguir usando Dabble con mi propia
+   práctica como estudio de diseño autobiográfico, con revisiones
+   programadas de entradas anteriores, y tratar las reflexiones que se
+   acumulan como datos sobre cómo funciona la mirada retrospectiva.
+2. *Estudio de diario con otras personas que bailan.* Invitar a un grupo
+   pequeño de distintos estilos a llevar su propio Dabble durante varios
+   meses, con entrevistas periódicas sobre lo que registraron, a qué
+   volvieron y qué les mostraron las vistas.
+3. *Iteración de diseño a partir de lo aprendido.* Usar ambos para decidir
+   cuáles de las funciones previstas (conexiones, artefactos, entradas con
+   varias categorías) se ganan su lugar.
+
+**Consideraciones**
+
+Las entradas son personales y a veces tratan de salud, relaciones o
+conflictos en la comunidad. Por ahora, Dabble no guarda nada fuera del
+navegador de quien la usa, y eso es una ventaja para este tipo de trabajo.
+Cualquier estudio lo mantendría así por defecto: las personas
+participantes deciden qué exportar y compartir, y el consentimiento cubre
+tanto lo que se recoge como la forma en que se va a representar.

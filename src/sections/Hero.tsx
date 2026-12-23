@@ -1,16 +1,20 @@
 import { TypewriterName } from '../components/TypewriterName';
 import portrait from '../content/david-landing.jpg';
+import { useT } from '../i18n';
 
 export function Hero() {
+  const t = useT();
   return (
     <header id="top" className="hero">
       <div className="hero__text">
-        <p className="hero__greeting">Hi 👋🏼 my name is</p>
+        <p className="hero__greeting">{t.hero.greeting}</p>
         <h1 className="hero__name">
           <TypewriterName />
         </h1>
-        {/* Placeholder byline, may change */}
-        {/* <p className="hero__byline">A designer and researcher based in Berlin, Germany</p> */}
+        <div className="hero__byline text-panel">
+          <p className="hero__role">{t.hero.role}</p>
+          <p className="hero__intro">{t.hero.intro}</p>
+        </div>
       </div>
 
       {/* Frame = the blob filled with --hero-blob-border (blue light, yellow dark); the portrait is the same
@@ -19,7 +23,7 @@ export function Hero() {
         <img
           className="hero__portrait"
           src={portrait}
-          alt="David smiling and giving a thumbs-up beside a projected ChoreoMapper title slide at his master's thesis defense"
+          alt={t.hero.portraitAlt}
           decoding="async"
         />
       </div>

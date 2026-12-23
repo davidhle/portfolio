@@ -1,18 +1,14 @@
 import { useTheme } from '../hooks/useTheme';
+import { useT } from '../i18n';
 import './ThemeToggle.css';
 
 export function ThemeToggle() {
+  const t = useT();
   const { theme, toggleTheme } = useTheme();
-  const next = theme === 'dark' ? 'light' : 'dark';
+  const label = theme === 'dark' ? t.controls.themeToLight : t.controls.themeToDark;
 
   return (
-    <button
-      type="button"
-      className="theme-toggle"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
-    >
+    <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={label} title={label}>
       {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
     </button>
   );
